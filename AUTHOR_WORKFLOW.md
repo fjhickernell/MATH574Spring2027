@@ -4,7 +4,7 @@
 
 Initialize the recorded dependencies with `git submodule update --init --recursive`, then run `python3 classlib/tools/bootstrap_consumer.py check .`. Never use `git submodule update --remote` for a routine build.
 
-Use `quarto preview` for the website. The standard notebook runtime is the `qmcpy` environment/kernel at `/opt/miniconda3/envs/qmcpy`; the skeleton has no executable notebook dependencies. When notebooks are added, document their packages, validate full local execution and timing output, and record instructor review.
+Use `quarto preview` for the website. The *Why Bayesian?* deck generates its likelihood plot with NumPy and Matplotlib in the standard `qmcpy` Jupyter kernel at `/opt/miniconda3/envs/qmcpy`. The Python setup below supplies both packages. When notebooks are added, document their packages, validate full local execution and timing output, and record instructor review.
 
 ## Complete Build
 

@@ -6,7 +6,7 @@ MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories w
 
 ## Immediate Next Task
 
-Review the Welcome-page unit outline, Schedule's proposed teaching-week plan, and Deck 00, then develop Foundations as the first substantive chapter deck and a validated Python demonstration. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
+Review the revised [Why Bayesian? opener](../slides/00-why-bayesian.qmd) with the instructor, especially the transition from predicting toss eleven to interpreting the two kinds of interval. The coin and normal examples are worked through in the slides and speaker notes. Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
 
 ## Questions to Resolve
 

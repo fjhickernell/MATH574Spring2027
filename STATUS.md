@@ -24,7 +24,7 @@
 - [ ] Confirm Canvas course, staffing, and assessment policies.
 - [x] Carry forward the Spring 2026 MATH 563 project requirements and peer assessment form for both Spring courses.
 - [x] Sketch a 15-teaching-week roadmap blending Agresti and the earlier syllabus, with 40-hour and 37.5-hour budgets on Schedule and collapsible unit outlines on Welcome.
-- [x] Draft the short Why Bayesian? introduction with Bayesian, frequentist, and Fisherian perspectives.
+- [x] Draft *Why Bayesian?* with a coin-toss prediction, a likelihood plot, and worked comparisons of Bayesian and frequentist intervals. The instructor review is pending.
 - [ ] Review the proposed roadmap and develop the chapter outlines with the instructor.
 - [ ] Develop and review instructional decks and computational notebooks.
 

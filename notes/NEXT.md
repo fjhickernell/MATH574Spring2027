@@ -6,7 +6,7 @@ MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories w
 
 ## Immediate Next Task
 
-Review the revised [Why Bayesian? opener](../slides/00-why-bayesian.qmd) with the instructor, especially the transition from predicting toss eleven to interpreting the two kinds of interval. The coin and normal examples are worked through in the slides and speaker notes. Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
+Review the revised [Why Bayesian? opener](../slides/00-why-bayesian.qmd) with the instructor. The coin example now starts with the sample mean and shows that it also maximizes the likelihood. In the next review, check the transitions from estimating the head probability to testing fairness, predicting toss eleven, and interpreting confidence and credible intervals. Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
 
 ## Questions to Resolve
 

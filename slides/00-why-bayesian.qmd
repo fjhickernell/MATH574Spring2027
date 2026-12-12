@@ -56,6 +56,7 @@ One count gives us evidence about the coin and a prediction for its next toss
 
 We agreed to toss a coin ten times. We got eight heads and two tails
 
+- [What would you estimate for the chance of heads?](#what-would-you-estimate-for-the-chance-of-heads)
 - [Which head probabilities fit these data?](#which-head-probabilities-fit-these-data)
 - [How often would a fair coin give eight or more heads?](#how-often-would-a-fair-coin-give-eight-or-more-heads)
 - [What chance would you give heads on toss eleven?](#what-chance-would-you-give-heads-on-toss-eleven)
@@ -64,19 +65,36 @@ We agreed to toss a coin ten times. We got eight heads and two tails
 Open with a show of hands. Who would quote 80% on the next toss? Who would quote something closer to 50%? Ask what each person assumed about the coin before seeing it. Keep those answers on the board. Throughout, the tosses are independent given the same unknown head probability $\theta$, and ten was the sample size chosen in advance.
 :::
 
+## What would you estimate for the chance of heads?
+
+Code toss $i$ as $Y_i=1$ for heads and $Y_i=0$ for tails
+
+- [Population mean]{.alert} $\theta=\Ex(Y_i)=\Prob(Y_i=1)$, the chance of heads
+- [Sample mean]{.alert} $\bar Y$, the proportion of tosses that came up heads
+
+With $X$ the number of heads in ten tosses, our estimate is
+
+\begin{gather*}
+\hat\theta=\bar Y=\frac{X}{10}=\frac{8}{10}=0.8
+\end{gather*}
+
+::: {.notes}
+Each head contributes one and each tail contributes zero, so the sum of the ten observations is the number of heads. The sample mean estimates the population mean, which is the head probability for a 0–1 outcome. Ask how well a fair coin or a coin with head probability 0.8 could explain the same eight heads.
+:::
+
 ## Which head probabilities fit these data?
 
 ::: {.columns}
 ::: {.column width="47%"}
-With $X$ the number of heads in ten independent tosses,
+The [likelihood function]{.alert} holds $X=8$ fixed and varies $\theta$
 
 \begin{gather*}
 L(\theta)=\Prob_\theta(X=8)\\
 =\binom{10}{8}\theta^8(1-\theta)^2
 \end{gather*}
 
-- At $\theta=0.5$, $L=0.0439$
-- At $\theta=0.8$, $L=0.3020$
+- Fair coin $\theta=0.5$ gives $L=0.0439$
+- [Maximum likelihood estimate]{.alert} $\hat\theta=0.8$ gives $L=0.3020$
 :::
 ::: {.column width="6%"}
 :::
@@ -110,54 +128,54 @@ with plt.rc_context({"font.size": 15, "mathtext.fontset": "stix"}):
 :::
 
 ::: {.key-point}
-Eight heads is $6.87$ times as likely under $\theta=0.8$ as under $\theta=0.5$
+In this [Fisherian]{.alert} comparison, eight heads is $6.87$ times as likely under $\theta=0.8$ as under $\theta=0.5$
 :::
 
 ::: {.notes}
-Keep the observed count fixed and move along the horizontal axis. The 45 possible orders of eight heads and two tails contribute the same factor at every $\theta$, so it cancels in the likelihood ratio. The peak is the maximum-likelihood estimate $\hat\theta=8/10$. Fisherian likelihood compares how well parameter values explain the observed outcome. A statement about the odds of the parameter values themselves would require a prior model for those alternatives.
+For each $\theta$, the count $X$ has a binomial sampling distribution because the ten tosses are independent at that common head probability. Keep the observed count fixed and move along the horizontal axis. The 45 possible orders of eight heads and two tails contribute the same factor at every $\theta$, so it cancels in the likelihood ratio. The sample mean we found first also maximizes the likelihood. Fisherian likelihood compares how well parameter values explain the observed outcome. A statement about the odds of the parameter values themselves would require a prior model for those alternatives.
 :::
 
 ## How often would a fair coin give eight or more heads?
 
-Suppose our rule flags a coin whenever at least eight of its ten tosses are heads
+A [frequentist]{.alert} calculation fixes $\theta=0.5$ and lets $X$ vary across repetitions of the ten tosses
 
 | Heads under a fair coin | 8 | 9 | 10 |
 |:---|---:|---:|---:|
 | Sequences out of $2^{10}$ | 45 | 10 | 1 |
 
 \begin{gather*}
-\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
+p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
 \end{gather*}
 
-- A one-sided test for excess heads gives $p=0.0547$
-- Counting both extremes, $X\le 2$ or $X\ge 8$, gives $p=0.1094$
+- The one-sided [$p$-value]{.alert} counts outcomes at least as high as the observed eight under a fair coin
+- The two-sided $p$-value counts $X\le 2$ or $X\ge 8$ and is $0.1094$
 
 ::: {.notes}
-Imagine each person in a large class repeating the ten-toss experiment with a fair coin. About 55 per 1,000 would flag their coin under the stated rule. Use the one-sided calculation when excess heads is the alternative chosen in advance. For a fair coin symmetry gives the displayed two-sided exact binomial p-value. At a 5% level the observed outcome clears neither threshold. Fisher can use the tail area to gauge incompatibility with fairness. A Neyman–Pearson frequentist can use the same sampling calculation to calibrate a decision rule before the experiment. Neither calculation assigns a probability to fairness after the data.
+Imagine each person in a large class repeating the ten-toss experiment with a fair coin. Under a rule that flags a coin when $X\ge 8$, about 55 per 1,000 would flag their coin. The null hypothesis is fairness, $\theta=0.5$. Use the one-sided calculation when excess heads is the alternative chosen in advance. For a fair coin symmetry gives the displayed two-sided exact binomial p-value. At a 5% level the observed outcome clears neither threshold. Fisher can use the tail area to gauge incompatibility with fairness. A Neyman–Pearson frequentist can use the same sampling calculation to calibrate a decision rule before the experiment. Both calculations hold fairness fixed.
 :::
 
 ## What chance would you give heads on toss eleven?
 
-Start with a uniform prior on the head probability $\theta$
+[Bayesian updating]{.alert} combines the prior for $\theta$ with the likelihood to get the posterior
 
 \begin{gather*}
-\theta\sim\Beta(1,1)
+\underbrace{\theta\sim\Beta(1,1)}_{\text{uniform prior}}
 \quad\xrightarrow{\;8\ \text{heads},\ 2\ \text{tails}\;}\quad
-\theta\mid X=8\sim\Beta(9,3)\\
+\underbrace{\theta\mid X=8\sim\Beta(9,3)}_{\text{posterior}}\\
 \varrho(\theta\mid X=8)=495\,\theta^8(1-\theta)^2,\qquad 0<\theta<1
 \end{gather*}
 
 | Question after seeing eight heads | Answer under this prior |
 |:---|---:|
 | What is the probability that $\theta>0.5$? | $\int_{0.5}^1 \varrho(\theta\mid X=8)\,\dif\theta = 0.9673$ |
-| What is the probability that toss eleven is heads? | $9/(9+3)=0.75$ |
+| What is the probability that toss eleven is heads? | $\Ex(\theta\mid X=8)=9/12=0.75$ |
 
 ::: {.key-point}
-Even a coin that favors heads can land tails on the next toss
+The [posterior predictive probability]{.alert} averages the chance of heads $\theta$ over the posterior
 :::
 
 ::: {.notes}
-Under the uniform prior the posterior density is proportional to $\theta^8(1-\theta)^2$. Integrating that density above one half gives 0.9673. For the next toss, average its conditional chance of heads, $\theta$, over that same posterior. The result is the posterior mean, 0.75. Return to the class's opening predictions. If a student trusts coins to be nearly fair, try a $\Beta(10,10)$ prior centered at one half. After exactly the same data the posterior is $\Beta(18,12)$ and the prediction is $18/30=0.60$. Ask which information would justify that prior.
+The prior describes uncertainty about $\theta$ before these tosses. The posterior updates that uncertainty after seeing eight heads. Multiply the prior density by the likelihood and normalize to get the posterior density. Under the uniform prior it is proportional to $\theta^8(1-\theta)^2$. Integrating that density above one half gives 0.9673. For each possible $\theta$, the conditional chance of heads on toss eleven is $\theta$. Averaging it over the posterior gives the posterior mean, 0.75. Return to the class's opening predictions. If a student trusts coins to be nearly fair, try a $\Beta(10,10)$ prior centered at one half. After exactly the same data the posterior is $\Beta(18,12)$ and the prediction is $18/30=0.60$. Ask which information would justify that prior.
 :::
 
 # What a Flat Prior Recovers
@@ -171,9 +189,9 @@ With a uniform prior on $\theta$, the posterior density has the shape of the lik
 
 | 95% interval for the same eight heads | Lower | Upper |
 |:---|---:|---:|
-| Bayesian, equal posterior tails | $0.482$ | $0.940$ |
-| Frequentist, Wilson score | $0.490$ | $0.943$ |
-| Frequentist, exact binomial (Clopper–Pearson) | $0.444$ | $0.975$ |
+| Bayesian credible interval, equal-tailed | $0.482$ | $0.940$ |
+| Frequentist confidence interval, Wilson score | $0.490$ | $0.943$ |
+| Frequentist confidence interval, Clopper–Pearson | $0.444$ | $0.975$ |
 
 ::: {.key-point}
 Compare what the $95\%$ measures in each row

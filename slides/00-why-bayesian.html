@@ -683,6 +683,7 @@ In this deck
 <h1>Eight Heads in Ten Tosses</h1>
 <p>We agreed to toss a coin ten times. We got eight heads and two tails</p>
 <ul>
+<li><a href="#/what-would-you-estimate-for-the-chance-of-heads">What would you estimate for the chance of heads?</a></li>
 <li><a href="#/which-head-probabilities-fit-these-data">Which head probabilities fit these data?</a></li>
 <li><a href="#/how-often-would-a-fair-coin-give-eight-or-more-heads">How often would a fair coin give eight or more heads?</a></li>
 <li><a href="#/what-chance-would-you-give-heads-on-toss-eleven">What chance would you give heads on toss eleven?</a></li>
@@ -701,23 +702,48 @@ In this deck
           display:block!important;
       }</style></aside>
 </section>
+<section id="what-would-you-estimate-for-the-chance-of-heads" class="slide level2">
+<h2>What would you estimate for the chance of heads?</h2>
+<p>Code toss <span class="math inline">\(i\)</span> as <span class="math inline">\(Y_i=1\)</span> for heads and <span class="math inline">\(Y_i=0\)</span> for tails</p>
+<ul>
+<li><span class="alert">Population mean</span> <span class="math inline">\(\theta=\Ex(Y_i)=\Prob(Y_i=1)\)</span>, the chance of heads</li>
+<li><span class="alert">Sample mean</span> <span class="math inline">\(\bar Y\)</span>, the proportion of tosses that came up heads</li>
+</ul>
+<p>With <span class="math inline">\(X\)</span> the number of heads in ten tosses, our estimate is</p>
+<p><span class="math display">\[\begin{gather*}
+\hat\theta=\bar Y=\frac{X}{10}=\frac{8}{10}=0.8
+\end{gather*}\]</span></p>
+<aside class="notes">
+<p>Each head contributes one and each tail contributes zero, so the sum of the ten observations is the number of heads. The sample mean estimates the population mean, which is the head probability for a 0–1 outcome. Ask how well a fair coin or a coin with head probability 0.8 could explain the same eight heads.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="which-head-probabilities-fit-these-data" class="slide level2">
 <h2>Which head probabilities fit these data?</h2>
 <div class="columns">
 <div class="column" style="width:47%;">
-<p>With <span class="math inline">\(X\)</span> the number of heads in ten independent tosses,</p>
+<p>The <span class="alert">likelihood function</span> holds <span class="math inline">\(X=8\)</span> fixed and varies <span class="math inline">\(\theta\)</span></p>
 <p><span class="math display">\[\begin{gather*}
 L(\theta)=\Prob_\theta(X=8)\\
 =\binom{10}{8}\theta^8(1-\theta)^2
 \end{gather*}\]</span></p>
 <ul>
-<li>At <span class="math inline">\(\theta=0.5\)</span>, <span class="math inline">\(L=0.0439\)</span></li>
-<li>At <span class="math inline">\(\theta=0.8\)</span>, <span class="math inline">\(L=0.3020\)</span></li>
+<li>Fair coin <span class="math inline">\(\theta=0.5\)</span> gives <span class="math inline">\(L=0.0439\)</span></li>
+<li><span class="alert">Maximum likelihood estimate</span> <span class="math inline">\(\hat\theta=0.8\)</span> gives <span class="math inline">\(L=0.3020\)</span></li>
 </ul>
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:47%;">
-<div id="91c58028" class="cell" data-execution_count="1">
+<div id="66817d30" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -728,10 +754,10 @@ L(\theta)=\Prob_\theta(X=8)\\
 </div>
 </div></div>
 <div class="key-point">
-<p>Eight heads is <span class="math inline">\(6.87\)</span> times as likely under <span class="math inline">\(\theta=0.8\)</span> as under <span class="math inline">\(\theta=0.5\)</span></p>
+<p>In this <span class="alert">Fisherian</span> comparison, eight heads is <span class="math inline">\(6.87\)</span> times as likely under <span class="math inline">\(\theta=0.8\)</span> as under <span class="math inline">\(\theta=0.5\)</span></p>
 </div>
 <aside class="notes">
-<p>Keep the observed count fixed and move along the horizontal axis. The 45 possible orders of eight heads and two tails contribute the same factor at every <span class="math inline">\(\theta\)</span>, so it cancels in the likelihood ratio. The peak is the maximum-likelihood estimate <span class="math inline">\(\hat\theta=8/10\)</span>. Fisherian likelihood compares how well parameter values explain the observed outcome. A statement about the odds of the parameter values themselves would require a prior model for those alternatives.</p>
+<p>For each <span class="math inline">\(\theta\)</span>, the count <span class="math inline">\(X\)</span> has a binomial sampling distribution because the ten tosses are independent at that common head probability. Keep the observed count fixed and move along the horizontal axis. The 45 possible orders of eight heads and two tails contribute the same factor at every <span class="math inline">\(\theta\)</span>, so it cancels in the likelihood ratio. The sample mean we found first also maximizes the likelihood. Fisherian likelihood compares how well parameter values explain the observed outcome. A statement about the odds of the parameter values themselves would require a prior model for those alternatives.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -746,7 +772,7 @@ L(\theta)=\Prob_\theta(X=8)\\
 </section>
 <section id="how-often-would-a-fair-coin-give-eight-or-more-heads" class="slide level2">
 <h2>How often would a fair coin give eight or more heads?</h2>
-<p>Suppose our rule flags a coin whenever at least eight of its ten tosses are heads</p>
+<p>A <span class="alert">frequentist</span> calculation fixes <span class="math inline">\(\theta=0.5\)</span> and lets <span class="math inline">\(X\)</span> vary across repetitions of the ten tosses</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -766,14 +792,14 @@ L(\theta)=\Prob_\theta(X=8)\\
 </tbody>
 </table>
 <p><span class="math display">\[\begin{gather*}
-\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
+p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
 \end{gather*}\]</span></p>
 <ul>
-<li>A one-sided test for excess heads gives <span class="math inline">\(p=0.0547\)</span></li>
-<li>Counting both extremes, <span class="math inline">\(X\le 2\)</span> or <span class="math inline">\(X\ge 8\)</span>, gives <span class="math inline">\(p=0.1094\)</span></li>
+<li>The one-sided <span class="alert"><span class="math inline">\(p\)</span>-value</span> counts outcomes at least as high as the observed eight under a fair coin</li>
+<li>The two-sided <span class="math inline">\(p\)</span>-value counts <span class="math inline">\(X\le 2\)</span> or <span class="math inline">\(X\ge 8\)</span> and is <span class="math inline">\(0.1094\)</span></li>
 </ul>
 <aside class="notes">
-<p>Imagine each person in a large class repeating the ten-toss experiment with a fair coin. About 55 per 1,000 would flag their coin under the stated rule. Use the one-sided calculation when excess heads is the alternative chosen in advance. For a fair coin symmetry gives the displayed two-sided exact binomial p-value. At a 5% level the observed outcome clears neither threshold. Fisher can use the tail area to gauge incompatibility with fairness. A Neyman–Pearson frequentist can use the same sampling calculation to calibrate a decision rule before the experiment. Neither calculation assigns a probability to fairness after the data.</p>
+<p>Imagine each person in a large class repeating the ten-toss experiment with a fair coin. Under a rule that flags a coin when <span class="math inline">\(X\ge 8\)</span>, about 55 per 1,000 would flag their coin. The null hypothesis is fairness, <span class="math inline">\(\theta=0.5\)</span>. Use the one-sided calculation when excess heads is the alternative chosen in advance. For a fair coin symmetry gives the displayed two-sided exact binomial p-value. At a 5% level the observed outcome clears neither threshold. Fisher can use the tail area to gauge incompatibility with fairness. A Neyman–Pearson frequentist can use the same sampling calculation to calibrate a decision rule before the experiment. Both calculations hold fairness fixed.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -788,11 +814,11 @@ L(\theta)=\Prob_\theta(X=8)\\
 </section>
 <section id="what-chance-would-you-give-heads-on-toss-eleven" class="slide level2">
 <h2>What chance would you give heads on toss eleven?</h2>
-<p>Start with a uniform prior on the head probability <span class="math inline">\(\theta\)</span></p>
+<p><span class="alert">Bayesian updating</span> combines the prior for <span class="math inline">\(\theta\)</span> with the likelihood to get the posterior</p>
 <p><span class="math display">\[\begin{gather*}
-\theta\sim\Beta(1,1)
+\underbrace{\theta\sim\Beta(1,1)}_{\text{uniform prior}}
 \quad\xrightarrow{\;8\ \text{heads},\ 2\ \text{tails}\;}\quad
-\theta\mid X=8\sim\Beta(9,3)\\
+\underbrace{\theta\mid X=8\sim\Beta(9,3)}_{\text{posterior}}\\
 \varrho(\theta\mid X=8)=495\,\theta^8(1-\theta)^2,\qquad 0&lt;\theta&lt;1
 \end{gather*}\]</span></p>
 <table class="caption-top">
@@ -813,15 +839,15 @@ L(\theta)=\Prob_\theta(X=8)\\
 </tr>
 <tr class="even">
 <td style="text-align: left;">What is the probability that toss eleven is heads?</td>
-<td style="text-align: right;"><span class="math inline">\(9/(9+3)=0.75\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\Ex(\theta\mid X=8)=9/12=0.75\)</span></td>
 </tr>
 </tbody>
 </table>
 <div class="key-point">
-<p>Even a coin that favors heads can land tails on the next toss</p>
+<p>The <span class="alert">posterior predictive probability</span> averages the chance of heads <span class="math inline">\(\theta\)</span> over the posterior</p>
 </div>
 <aside class="notes">
-<p>Under the uniform prior the posterior density is proportional to <span class="math inline">\(\theta^8(1-\theta)^2\)</span>. Integrating that density above one half gives 0.9673. For the next toss, average its conditional chance of heads, <span class="math inline">\(\theta\)</span>, over that same posterior. The result is the posterior mean, 0.75. Return to the class’s opening predictions. If a student trusts coins to be nearly fair, try a <span class="math inline">\(\Beta(10,10)\)</span> prior centered at one half. After exactly the same data the posterior is <span class="math inline">\(\Beta(18,12)\)</span> and the prediction is <span class="math inline">\(18/30=0.60\)</span>. Ask which information would justify that prior.</p>
+<p>The prior describes uncertainty about <span class="math inline">\(\theta\)</span> before these tosses. The posterior updates that uncertainty after seeing eight heads. Multiply the prior density by the likelihood and normalize to get the posterior density. Under the uniform prior it is proportional to <span class="math inline">\(\theta^8(1-\theta)^2\)</span>. Integrating that density above one half gives 0.9673. For each possible <span class="math inline">\(\theta\)</span>, the conditional chance of heads on toss eleven is <span class="math inline">\(\theta\)</span>. Averaging it over the posterior gives the posterior mean, 0.75. Return to the class’s opening predictions. If a student trusts coins to be nearly fair, try a <span class="math inline">\(\Beta(10,10)\)</span> prior centered at one half. After exactly the same data the posterior is <span class="math inline">\(\Beta(18,12)\)</span> and the prediction is <span class="math inline">\(18/30=0.60\)</span>. Ask which information would justify that prior.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -855,17 +881,17 @@ L(\theta)=\Prob_\theta(X=8)\\
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Bayesian, equal posterior tails</td>
+<td style="text-align: left;">Bayesian credible interval, equal-tailed</td>
 <td style="text-align: right;"><span class="math inline">\(0.482\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(0.940\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Frequentist, Wilson score</td>
+<td style="text-align: left;">Frequentist confidence interval, Wilson score</td>
 <td style="text-align: right;"><span class="math inline">\(0.490\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(0.943\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Frequentist, exact binomial (Clopper–Pearson)</td>
+<td style="text-align: left;">Frequentist confidence interval, Clopper–Pearson</td>
 <td style="text-align: right;"><span class="math inline">\(0.444\)</span></td>
 <td style="text-align: right;"><span class="math inline">\(0.975\)</span></td>
 </tr>

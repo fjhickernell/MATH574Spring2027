@@ -24,4 +24,4 @@ Both courses use the Spring 2026 MATH 563 article-review or computational-study 
 
 ## End-of-Fall Preparation
 
-Review the final Fall2026 Teaching guidance and update Spring2027Teaching guidance at the end of Fall 2026. The definite `classlib`, `qmcpy`, and `assets/tests/archive` submodules are initialized and pinned; their initial commits match MATH 565 Fall 2026.
+The December transition updated the Spring author workflows after reviewing MATH 332 and MATH 565. The initialized `classlib`, `qmcpy`, and `assets/tests/archive` Git links match MATH 565 Fall 2026 as reviewed on December 11. Confirm Spring-specific course destinations, schedules, and policies during the course preparation above.

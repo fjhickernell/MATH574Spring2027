@@ -11,7 +11,7 @@
 
 ## End-of-Fall Transition
 
-- [ ] At the end of Fall 2026, review Fall2026 Teaching guidance and update Spring2027Teaching guidance in both repositories.
+- [x] Review Fall2026 Teaching guidance and update the author workflow in both Spring repositories.
 - [x] Confirm and initialize definite `classlib` and `assets/tests/archive` submodules at exact published commits.
 - [x] Initialize QMCPy at the MATH 565 Fall 2026 pin and integrate its installation into setup and CI.
 

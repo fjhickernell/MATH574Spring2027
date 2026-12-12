@@ -10,9 +10,9 @@ Only MATH563Spring2027 and MATH574Spring2027 are writable for this project. MATH
 
 Use `563` and `574` as this workspace's current-course shorthand. Identify references by semester and year. Do not adopt Fall 2026 shorthand, Canvas IDs, staffing, deadlines, lecture ledgers, or Dashboard-edit requirements into this project.
 
-## End-of-Fall Guidance Review
+## Spring Teaching Workflows
 
-At the end of Fall 2026, review the current Fall2026 Teaching guidance in MATH565Fall2026 and MATH332Fall2026, including their agent instructions, author workflows, project handoffs, and relevant Obsidian teaching guidance. Use the completed semester's lessons to update Spring2027Teaching guidance in both Spring 2027 repositories before teaching begins. Keep the Fall repositories read-only; adapt semester-specific routing and workflows rather than copying old course identities, Canvas links, deadlines, or staffing. This scheduled review does not authorize running it during the current head start.
+The December transition reviewed the Fall2026 Teaching instructions, author workflows, and handoffs in MATH565Fall2026 and MATH332Fall2026 alongside the Obsidian teaching guidance. Follow [the Spring author workflow](AUTHOR_WORKFLOW.md) for assignment publication, grade release, and lecture pacing in the selected Spring repository. Verify current Spring course destinations and instructor decisions before applying these workflows.
 
 The definite teaching dependencies are HickernellAcademicLib at `classlib/`, QMCSoftware/QMCPy at `qmcpy/`, and HickernellTestArchive at `assets/tests/archive/`; all three are initialized and pinned. Use exact published commits, initialize recursively, keep QMCPy and the test archive read-only, and validate local and CI builds with the recorded pins. QMCSoftware uses the `develop` branch for deliberate version selection; routine builds never advance dependency pointers.
 

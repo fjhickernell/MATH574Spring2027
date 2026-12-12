@@ -4,7 +4,7 @@
 
 Build a coherent Bayesian Computational Statistics course using the current HickernellAcademicLib course-site family. MATH 563 Spring 2026 supplies the MATH 563 content model; MATH 565 Fall 2026 supplies the more recent infrastructure and teaching workflow model.
 
-All prior courses, SharedConfigs, GitTracked, and canonical shared-library repositories are read-only during this head start. Only the two Spring 2027 repositories may be changed.
+Prior courses, SharedConfigs, GitTracked, and canonical shared-library repositories serve as read-only references for Spring course work. Only the two Spring 2027 repositories may be changed.
 
 ## Architecture
 
@@ -40,4 +40,4 @@ Both courses retain the Spring 2026 MATH 563 project structure and assessment fo
 
 ## End-of-Fall Transition
 
-At the end of Fall 2026, review the final Fall2026 Teaching guidance and lessons from MATH 332 and MATH 565, then update Spring2027Teaching guidance in both Spring course repositories. Preserve the public SoftwareRepositories/private OneDrive boundary. Review dependency pins, author workflows, assignment and grade publication procedures, lecture pacing workflows, and project-level routing for the new semester. Keep Fall repositories read-only.
+The December transition carried the relevant Fall 2026 practices into [the Spring author workflow](AUTHOR_WORKFLOW.md). Use the current Spring course's targets and verified policies for publication and lecture pacing. Keep public sources in SoftwareRepositories and private course records in OneDrive. The Fall repositories remain read-only references for Spring preparation.

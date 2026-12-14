@@ -632,7 +632,7 @@
 
 <section id="title-slide" data-background-color="#f5f7fb" data-background-image="../classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" class="quarto-title-block center">
   <h1 class="title">MATH 574 — Spring 2027</h1>
-  <p class="subtitle"><span class="deck-title">Why Bayesian?</span><br> <span class="deck-meta">Eight heads in ten tosses<br>What chance of heads next?</span></p>
+  <p class="subtitle"><span class="deck-title">Why Bayesian?</span><br> <span class="deck-meta">Eight responses in ten patients<br>What chance of response next?</span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -667,9 +667,10 @@ Course decks
 In this deck
 </h3>
 <div class="key-point">
-<p>One count gives us evidence about the coin and a prediction for its next toss</p>
+<p>Use the same data to estimate a response probability, quantify uncertainty, and predict the next response</p>
 </div>
 <ul>
+<li><a href="#/a-small-clinical-trial">A Small Clinical Trial</a></li>
 <li><a href="#/eight-heads-in-ten-tosses">Eight Heads in Ten Tosses</a></li>
 <li><a href="#/what-a-flat-prior-recovers">What a Flat Prior Recovers</a></li>
 <li><a href="#/three-inferential-viewpoints">Three Inferential Viewpoints</a></li>
@@ -678,6 +679,307 @@ In this deck
 </div></div>
 </section>
 
+<section>
+<section id="a-small-clinical-trial" class="title-slide slide level1 center">
+<h1>A Small Clinical Trial</h1>
+<p>In a hypothetical trial, <span class="math inline">\(n=10\)</span> patients receive the same treatment</p>
+<p>Before the trial, we define what counts as a response at two weeks</p>
+<div class="key-point">
+<p>Eight patients responded and two did not</p>
+</div>
+<p>Each perspective will answer all three questions</p>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Three questions
+</h3>
+<ol type="1">
+<li>What is our estimate of the response probability <span class="math inline">\(\theta\)</span>?</li>
+<li>How uncertain is that estimate?</li>
+<li>What chance of response would we give the next comparable patient?</li>
+</ol>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Three perspectives
+</h3>
+<ul>
+<li><span class="alert">Frequentist</span> · Variation across repeated trials</li>
+<li><span class="alert">Likelihood</span> · Support from these data</li>
+<li><span class="alert">Bayesian</span> · Prior information updated by these data <a href="https://hastie.su.domains/CASI/" class="small">(EH Ch. 3)</a></li>
+</ul>
+</div></div>
+<p><a href="#/perspective-readings">Reading references</a></p>
+<aside class="notes">
+<p>Ask for a quick show of hands for a prediction of 80% and for a lower prediction. Keep the reasons on the board. This single-arm example estimates a response probability under treatment. A comparative treatment effect would require additional evidence. Each analysis uses the same data and sampling model and answers all three questions.</p>
+<p>For the Bayesian analysis, Agresti et al.&nbsp;§§2.1.3, 2.2.1, 2.3.2, and 2.3.6 cover the Beta update, posterior mean, credible interval, and prediction. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al., Chapter 2 contents</a>.</p>
+<p>Albert and Hu give a worked treatment of Bayesian inference for a binomial probability in §§7.4–7.5. <a href="https://bayesball.github.io/BOOK/proportion.html">Probability and Bayesian Modeling, Chapter 7</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-model-for-the-response-count" class="slide level2">
+<h2>A model for the response count</h2>
+<ul>
+<li><span class="math inline">\(Y_i=1\)</span> if patient <span class="math inline">\(i\)</span> responds and <span class="math inline">\(Y_i=0\)</span> otherwise</li>
+<li><span class="math inline">\(\theta\)</span> is the common response probability for comparable patients receiving this treatment</li>
+<li>Given <span class="math inline">\(\theta\)</span>, assume independent responses, including the next patient’s</li>
+</ul>
+<p><span class="math display">\[\begin{gather*}
+X=Y_1+\cdots+Y_{10}, \qquad X\mid\theta\sim\Bin(10,\theta)
+\end{gather*}\]</span></p>
+<div class="key-point">
+<p>The outcome we observed was <span class="math inline">\(X=8\)</span></p>
+</div>
+<aside class="notes">
+<p>Ten is the planned sample size. Check whether these patients and the next patient are comparable enough to share the same response probability. The binomial model follows from ten independent Bernoulli outcomes at a common probability.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="frequentist-view-of-repeated-trials" class="slide level2">
+<h2>Frequentist view of repeated trials <a href="https://hastie.su.domains/CASI/" class="small">(EH §2.1)</a></h2>
+<div class="columns">
+<div class="column" style="width:37%;">
+<p>Use the <span class="alert">sample proportion</span> to estimate <span class="math inline">\(\theta\)</span></p>
+<p><span class="math display">\[\begin{gather*}
+\widehat{\theta}_{\mathrm{freq}}=\frac{X}{n}=\frac{8}{10}=0.80
+\end{gather*}\]</span></p>
+<ul>
+<li>The true <span class="math inline">\(\theta\)</span> is fixed and unknown</li>
+<li>Imagine the same trial with ten new comparable patients each time</li>
+<li>Each color shows the probabilities of <span class="math inline">\(X=0,\ldots,10\)</span> for one possible <span class="math inline">\(\theta\)</span></li>
+<li>All eleven counts are possible whenever <span class="math inline">\(0&lt;\theta&lt;1\)</span></li>
+</ul>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:57%;">
+<div id="713fc778" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-2-output-1.svg" alt="Binomial count distributions for ten patients. At response probabilities 0.30, 0.50, and 0.80, the distributions peak at three, five, and eight responses, respectively."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>The repetitions are hypothetical. Each uses the same treatment and two-week response criterion with a fresh group of ten comparable patients. For the cyan bars, suppose every hypothetical trial has the same response probability of 0.80. Each trial produces one count, and the estimate is that count divided by ten. Each set of same-colored bars gives the binomial sampling distribution of <span class="math inline">\(X\)</span> for its indicated <span class="math inline">\(\theta\)</span>. The bar heights of that color add to one. For <span class="math inline">\(0&lt;\theta&lt;1\)</span>, even counts with bars too short to see have positive probability. At <span class="math inline">\(\theta=0\)</span>, the count is always zero, and at <span class="math inline">\(\theta=1\)</span>, it is always ten. Compare the centers and spreads for possible response probabilities of 0.30, 0.50, and 0.80. Ask how this sampling variability could be used to construct an interval for the fixed response probability.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="an-exact-two-sided-95-confidence-interval" class="slide level2">
+<h2>An exact two-sided <span class="math inline">\(95\%\)</span> confidence interval <a href="https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036" class="small">(CB §9.2.1)</a></h2>
+<p>Keep the observed count <span class="math inline">\(X=8\)</span> fixed and vary the hypothetical response probability <span class="math inline">\(\theta\)</span></p>
+<div class="columns">
+<div class="column" style="width:37%;">
+<p>Each endpoint is where one binomial tail equals <span class="math inline">\(0.025\)</span></p>
+<p><span class="math display">\[\begin{align*}
+\Prob_{\theta_{\mathrm{L}}}(X\ge 8)&amp;=0.025\\
+\Prob_{\theta_{\mathrm{U}}}(X\le 8)&amp;=0.025
+\end{align*}\]</span></p>
+<div class="key-point">
+<p>The shaded <span class="math inline">\(\theta\)</span> values form the <span class="alert">Clopper–Pearson interval</span> <span class="math inline">\([0.444,\ 0.975]\)</span></p>
+</div>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:57%;">
+<div id="440023ce" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-3-output-1.svg" alt="Both binomial tail curves run from 0 to 1 on a square-root vertical scale. The upper tail rises through 0.025 at theta 0.444, and the lower tail falls through 0.025 at theta 0.975. The shaded band marks the two-sided 95% confidence interval."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p>Across repeated trials, this procedure covers the true <span class="math inline">\(\theta\)</span> at least <span class="math inline">\(95\%\)</span> of the time in the long run</p>
+<aside class="notes">
+<p>Each plotted tail probability comes from a binomial sampling distribution for the value of <span class="math inline">\(\theta\)</span> on the horizontal axis. The vertical axis uses square-root spacing to make small probabilities easier to read, and the tick labels give the probabilities themselves. At the lower endpoint, eight or more responses has probability 0.025. Smaller response probabilities make that upper tail even rarer. At the upper endpoint, eight or fewer responses has probability 0.025. Larger response probabilities make that lower tail even rarer. The band contains the <span class="math inline">\(\theta\)</span> values for which both tails are at least 0.025. Each hypothetical repetition produces its own count and confidence interval. The endpoint calculations use the exact binomial probabilities, and the discreteness of the count can make coverage higher than 95%.</p>
+<p>Casella and Berger, second edition, §9.2.1 covers confidence sets by test inversion. Exercise 9.21 derives the two-sided Clopper–Pearson interval. Agresti et al.&nbsp;§2.3.1 reviews frequentist inference for a proportion. <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Clopper%E2%80%93Pearson_interval">Wikipedia, Clopper–Pearson interval</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-plug-in-prediction-for-the-next-patient" class="slide level2">
+<h2>A plug-in prediction for the next patient</h2>
+<p>For the next comparable patient, <span class="math inline">\(Y_{11}=1\)</span> means a response</p>
+<p><span class="math display">\[\begin{gather*}
+\Prob_\theta(Y_{11}=1)=\theta
+\end{gather*}\]</span></p>
+<div class="key-point">
+<p>Plug in the sample proportion to estimate the next patient’s chance of response</p>
+<p><span class="math display">\[\begin{gather*}
+\widehat{p}_{\mathrm{next}}=\widehat{\theta}_{\mathrm{freq}}=\frac{8}{10}=0.80
+\end{gather*}\]</span></p>
+</div>
+<p>Both outcomes remain possible, with fitted probabilities <span class="math inline">\(0.20\)</span> for <span class="math inline">\(0\)</span> and <span class="math inline">\(0.80\)</span> for <span class="math inline">\(1\)</span></p>
+<p>The <span class="alert"><span class="math inline">\(95\%\)</span> prediction set</span> is <span class="math inline">\(\{0,1\}\)</span> because each outcome alone has probability below <span class="math inline">\(0.95\)</span></p>
+<aside class="notes">
+<p>The Bernoulli model gives the response probability for a comparable patient at the same fixed <span class="math inline">\(\theta\)</span>. The plug-in probability is a single estimate, obtained by substituting the observed response proportion for <span class="math inline">\(\theta\)</span>. The confidence interval on the preceding slide describes uncertainty about that parameter. A prediction set targets the realization <span class="math inline">\(Y_{11}\)</span>. Given the eight responses in ten patients, the fitted probabilities require both outcomes to reach at least 95%. Including both gives 100% coverage because they exhaust the possible outcomes.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="likelihood-perspective" class="slide level2">
+<h2>Likelihood perspective <a href="https://hastie.su.domains/CASI/" class="small">(EH §4.1)</a></h2>
+<p>Keep the observed count <span class="math inline">\(X=8\)</span> fixed and vary the response probability <span class="math inline">\(\theta\)</span></p>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><span class="alert">Likelihood</span> for exactly eight responses</p>
+<p><span class="math display">\[\begin{gather*}
+L(\theta)=\Prob_\theta(X=8)=\binom{10}{8}\theta^8(1-\theta)^2
+\end{gather*}\]</span></p>
+<p><span class="alert">Maximum likelihood estimate (MLE)</span></p>
+<p><span class="math display">\[\begin{gather*}
+\widehat{\theta}_{\mathrm{MLE}}=\argmax_{\theta\in[0,1]} L(\theta)
+\end{gather*}\]</span></p>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:49%;">
+<div id="0c3d21f5" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-4-output-1.svg" alt="Relative likelihood for eight responses out of ten as a function of theta. The curve starts at zero, peaks at one at the marked maximum likelihood estimate theta equals 0.80, and returns to zero."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<p>Here <span class="math inline">\(\widehat{\theta}_{\mathrm{MLE}}=0.80\)</span>. Divide by <span class="math inline">\(L(0.80)\)</span> to get the <span class="alert">relative likelihood</span></p>
+<p><span class="math display">\[\begin{gather*}
+L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}
+\end{gather*}\]</span></p>
+<p>MLEs can be biased. The Gaussian variance MLE is biased downward when the mean is unknown</p>
+<aside class="notes">
+<p>The confidence interval used binomial tail probabilities. The likelihood uses the probability of the single observed count under each possible <span class="math inline">\(\theta\)</span>. Dividing by the maximum gives a peak of one and preserves every likelihood ratio. For example, <span class="math inline">\(L_{\mathrm{rel}}(\theta)=0.5\)</span> means the observed count is half as likely at that <span class="math inline">\(\theta\)</span> as at the MLE. The binomial MLE is the same numerical value as the sample proportion because it maximizes the probability of the observed count. This is the Fisherian emphasis on likelihood and maximum likelihood estimation discussed in chapter 4. <a href="https://hastie.su.domains/CASI/">Efron and Hastie, Computer Age Statistical Inference</a>.</p>
+<p>The binomial sample proportion is unbiased. For independent Gaussian observations with unknown mean, the variance MLE divides the sum of squared deviations from the sample mean by <span class="math inline">\(n\)</span>. Its expected value is <span class="math inline">\((n-1)\sigma^2/n\)</span>.</p>
+<p>Casella and Berger, second edition, §7.2.2 and Example 7.2.7 give the maximum likelihood method and the Bernoulli calculation. <a href="https://pages.stat.wisc.edu/~shao/stat610/stat610-01.pdf#page=5">UW–Madison lecture notes on the Bernoulli MLE</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-likelihood-support-interval" class="slide level2">
+<h2>A likelihood support interval <a href="https://www.sortie-nd.org/lme/Bayesian%20methods%20in%20ecology/Royall_2004_Likelihood_Paradigm.pdf#page=5" class="small">(Royall, Ch. 5)</a></h2>
+<p>The curve shows how quickly support falls as <span class="math inline">\(\theta\)</span> moves away from the MLE</p>
+<div class="columns">
+<div class="column" style="width:37%;">
+<p>Use the conventional <span class="math inline">\(1/8\)</span> <span class="alert">cutoff</span>, chosen separately from the observed count</p>
+<p><span class="math display">\[\begin{gather*}
+L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge\frac18
+\end{gather*}\]</span></p>
+<div class="key-point">
+<p>The <span class="math inline">\(1/8\)</span> <span class="alert">support interval</span> is <span class="math inline">\([0.488,\ 0.967]\)</span></p>
+</div>
+<p>Each value in the interval gives the observed count at least one eighth of its likelihood at the MLE</p>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:57%;">
+<div id="329ea1d9" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-5-output-1.svg" alt="The relative likelihood peaks at theta 0.80. A dotted horizontal line at one eighth intersects the curve at theta 0.488 and 0.967. The shaded band between those crossings is the support interval."></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>The entire relative-likelihood curve summarizes how well the observed data distinguish among different response probabilities. The <span class="math inline">\(1/8\)</span> interval is one conventional summary of that curve. A different cutoff gives a different support interval. Here the shaded values give the observed count at least <span class="math inline">\(1/8\)</span> of its likelihood at 0.80. This threshold describes relative evidence for this observation. A coverage claim would require calibration over repeated samples. <a href="https://www.sortie-nd.org/lme/Bayesian%20methods%20in%20ecology/Royall_2004_Likelihood_Paradigm.pdf#page=5">Royall, The Likelihood Paradigm for Statistical Evidence</a>.</p>
+<p>For the next patient, plugging <span class="math inline">\(\widehat{\theta}_{\mathrm{MLE}}=0.80\)</span> into the Bernoulli model gives the same prediction as the earlier sample proportion, because the point estimates coincide. Response is the most probable outcome. The 95% prediction set under that fitted model is <span class="math inline">\(\{0,1\}\)</span>. Formal predictive likelihood uses additional constructions to address the future outcome and the unknown parameter. <a href="https://academic.oup.com/jrsssb/article/48/1/1/7027762">Butler, Predictive Likelihood Inference with Applications</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="perspective-readings" class="slide level2">
+<h2>Readings for the three perspectives</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Citation</th>
+<th style="text-align: left;">Book</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><p>EH</p></td>
+<td style="text-align: left;"><a href="https://hastie.su.domains/CASI/">B. Efron &amp; T. Hastie, <em>Computer Age Statistical Inference</em> (2016)</a>, Chapters 2–4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><p>CB</p></td>
+<td style="text-align: left;"><a href="https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036">G. Casella &amp; R. L. Berger, <em>Statistical Inference</em>, 2nd ed.&nbsp;(2002)</a>, §§7.2.2 and 9.2.1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al., Chapter 2</a> covers inference for a proportion in the MATH 574 text</p>
+<ul>
+<li>Frequentist · <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Clopper%E2%80%93Pearson_interval">Exact binomial confidence intervals (Wikipedia)</a></li>
+<li>Likelihood · <a href="https://en.wikipedia.org/wiki/Likelihood_function#Relative_likelihood_function">Relative likelihood and support intervals (Wikipedia)</a></li>
+<li>Bayesian · <a href="https://bayesball.github.io/BOOK/proportion.html">Beta updating, credible intervals, and prediction (Albert &amp; Hu)</a></li>
+</ul>
+</section></section>
 <section>
 <section id="eight-heads-in-ten-tosses" class="title-slide slide level1 center">
 <h1>Eight Heads in Ten Tosses</h1>
@@ -711,7 +1013,7 @@ In this deck
 </ul>
 <p>With <span class="math inline">\(X\)</span> the number of heads in ten tosses, our estimate is</p>
 <p><span class="math display">\[\begin{gather*}
-\hat\theta=\bar Y=\frac{X}{10}=\frac{8}{10}=0.8
+\widehat{\theta}_{\mathrm{freq}}=\bar Y=\frac{X}{10}=\frac{8}{10}=0.8
 \end{gather*}\]</span></p>
 <aside class="notes">
 <p>Each head contributes one and each tail contributes zero, so the sum of the ten observations is the number of heads. The sample mean estimates the population mean, which is the head probability for a 0–1 outcome. Ask how well a fair coin or a coin with head probability 0.8 could explain the same eight heads.</p>
@@ -738,16 +1040,16 @@ L(\theta)=\Prob_\theta(X=8)\\
 \end{gather*}\]</span></p>
 <ul>
 <li>Fair coin <span class="math inline">\(\theta=0.5\)</span> gives <span class="math inline">\(L=0.0439\)</span></li>
-<li><span class="alert">Maximum likelihood estimate</span> <span class="math inline">\(\hat\theta=0.8\)</span> gives <span class="math inline">\(L=0.3020\)</span></li>
+<li><span class="alert">Maximum likelihood estimate</span> <span class="math inline">\(\widehat{\theta}_{\mathrm{MLE}}=0.8\)</span> gives <span class="math inline">\(L=0.3020\)</span></li>
 </ul>
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:47%;">
-<div id="dd6a0658" class="cell" data-execution_count="1">
+<div id="759af286" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-2-output-1.svg" alt="Likelihood of eight heads out of ten as the head probability varies. It reaches 0.044 at one half and peaks at 0.302 at four fifths."></p>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-6-output-1.svg" alt="Likelihood of eight heads out of ten as the head probability varies. It reaches 0.044 at one half and peaks at 0.302 at four fifths."></p>
 </figure>
 </div>
 </div>

@@ -25,7 +25,8 @@
 - [x] Carry forward the Spring 2026 MATH 563 project requirements and peer assessment form for both Spring courses.
 - [x] Sketch a 15-teaching-week roadmap blending Agresti and the earlier syllabus, with 40-hour and 37.5-hour budgets on Schedule and collapsible unit outlines on Welcome.
 - [x] Draft *Why Bayesian?* with a coin-toss prediction, a likelihood plot, and worked comparisons of Bayesian and frequentist intervals.
-- [ ] Revise *Why Bayesian?* around a small clinical trial using the [opener notes](notes/NEXT.md#clinical-trial-opener), then review the revised deck with the instructor.
+- [x] Draft the clinical-trial opening and its frequentist and likelihood slides, with linked readings for all three perspectives.
+- [ ] Develop the Bayesian trial slides and three-way comparison using the [opener notes](notes/NEXT.md#clinical-trial-opener), then review the completed opener with the instructor.
 - [ ] Review the proposed roadmap and develop the chapter outlines with the instructor.
 - [ ] Develop and review instructional decks and computational notebooks.
 

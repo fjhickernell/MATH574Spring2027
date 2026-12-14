@@ -2,23 +2,25 @@
 
 ## Current State
 
-MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories with a local Quarto website, a short Why Bayesian? draft, seven Agresti-aligned chapter outlines, a blank dated schedule, pinned dependencies, and a prepared publishing workflow. Welcome follows the MATH 565 Fall 2026 model with course sections and collapsible unit outlines. Schedule holds the proposed 15-teaching-week plan with a 40-hour content sketch and a 37.5-hour version for 30 75-minute meetings. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official academic calendar is verified; course policies remain provisional. Agresti et al. is the confirmed required textbook; Gelman et al. (BDA), Reich–Ghosh, and Efron–Hastie are additional references, listed on Resources with software and access details. The intended origin is configured and the repository is registered for sync-active. The public GitHub repository and gh-pages publishing target are created. The initial deployment was verified with its UNDER CONSTRUCTION notice. The revised website and all decks render locally and pass assembled link/metadata checks. The revised Welcome, Schedule, and Lecture Slides pages pass desktop and narrow-width browser checks, including expanded sections and table wrapping. Check each new remote deployment independently.
+MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories with a local Quarto website, the [*Why Bayesian?*](../slides/00-why-bayesian.qmd) draft, seven Agresti-aligned chapter outlines, a blank dated schedule, pinned dependencies, and a prepared publishing workflow. Welcome follows the MATH 565 Fall 2026 model with course sections and collapsible unit outlines. Schedule holds the proposed 15-teaching-week plan with a 40-hour content sketch and a 37.5-hour version for 30 75-minute meetings. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official academic calendar is verified; course policies remain provisional. Agresti et al. is the confirmed required textbook; Gelman et al. (BDA), Reich–Ghosh, and Efron–Hastie are additional references, listed on Resources with software and access details. The intended origin is configured and the repository is registered for sync-active. The public GitHub repository and gh-pages publishing target are created. The initial deployment was verified with its UNDER CONSTRUCTION notice. The revised website and all decks render locally and pass assembled link/metadata checks. The revised Welcome, Schedule, and Lecture Slides pages pass desktop and narrow-width browser checks, including expanded sections and table wrapping. Check each new remote deployment independently.
+
+The trial opening now includes the binomial model, repeated-trial sampling plots, the exact two-sided confidence interval, and the fitted prediction for the next patient. The likelihood slides show the MLE, relative likelihood $L_{\mathrm{rel}}(\theta)$, and the $1/8$ support interval. The headings and notes link to Efron and Hastie, Casella and Berger, Agresti et al., and open readings. The earlier coin example remains in the draft.
 
 ## Immediate Next Task
 
-Use the notes below to revise [*Why Bayesian?*](../slides/00-why-bayesian.qmd), then render and review the deck with the instructor. The current deck uses a coin toss. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
+Develop the Bayesian trial slides and the three-way comparison, then render and review the completed opener with the instructor. Use the worked values below. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
+
+Add a short reading list to the *Why Bayesian?* title slide. Include Efron and Hastie (EH), Chapters 2–4, Casella and Berger (CB), §§7.2.2 and 9.2.1, and Agresti et al., §§2.1–2.3. Use the links on [Readings for the three perspectives](../slides/00-why-bayesian.qmd#perspective-readings).
 
 Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
 
 ## Clinical Trial Opener
 
-Use a hypothetical single-arm trial with a prespecified binary response.
-Let $X$ count the patients for whom the treatment was successful, and let
-$\theta$ be the response probability for a comparable patient receiving
-that treatment. Start with a proposed eight successes among ten patients
-and model $X\mid\theta\sim\operatorname{Binomial}(10,\theta)$. Assume
-outcomes are independent given the common $\theta$, including the next
-patient's outcome $Y_{11}$.
+The hypothetical single-arm trial observes eight responses among ten
+patients using a prespecified binary response. The model is
+$X\mid\theta\sim\operatorname{Binomial}(10,\theta)$, with independent
+outcomes given the common response probability $\theta$, including the
+next comparable patient's outcome $Y_{11}$.
 
 Ask the same three questions in each analysis.
 
@@ -26,18 +28,12 @@ Ask the same three questions in each analysis.
 2. How uncertain are we about that estimate?
 3. What probability should we give to success for the next patient?
 
-- **Frequentist.** Start with the observed proportion $8/10=0.80$.
-  Plot the binomial distribution of $X$ at fixed candidate values of
-  $\theta$ to show what changes when the study is repeated. Use the exact
-  95% Clopper–Pearson interval $[0.444,0.975]$ and explain coverage
-  across repeated studies. The fitted model gives a plug-in prediction of $0.80$.
-- **Likelihood.** Hold the observed count at eight and plot
-  $L(\theta)/L(0.80)$ on $[0,1]$. Mark the maximum likelihood estimate
-  $0.80$ and use the curve's width to explain relative support for nearby
-  values. A proposed $1/8$ relative-likelihood threshold gives a support
-  interval of $[0.488,0.967]$.
-  Using the MLE in the Bernoulli model gives the same plug-in
-  prediction of $0.80$.
+- **Frequentist.** The sample proportion is $0.80$, the exact two-sided
+  95% Clopper–Pearson interval is $[0.444,0.975]$, and the fitted
+  Bernoulli model gives a plug-in response probability of $0.80$.
+- **Likelihood.** The MLE is $0.80$ and the $1/8$ relative-likelihood
+  support interval is $[0.488,0.967]$. The notes connect the MLE to the
+  same plug-in prediction of $0.80$.
 - **Bayesian.** Plot the diffuse uniform $\operatorname{Beta}(1,1)$ prior
   and the broad, non-flat $\operatorname{Beta}(2,2)$ prior, then plot their
   posteriors on the same $\theta$ scale. Add eight to the first shape

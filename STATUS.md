@@ -26,7 +26,8 @@
 - [x] Sketch a 15-teaching-week roadmap blending Agresti and the earlier syllabus, with 40-hour and 37.5-hour budgets on Schedule and collapsible unit outlines on Welcome.
 - [x] Draft *Why Bayesian?* with a coin-toss prediction, a likelihood plot, and worked comparisons of Bayesian and frequentist intervals.
 - [x] Draft the clinical-trial opening and its frequentist and likelihood slides, with linked readings for all three perspectives.
-- [ ] Develop the Bayesian trial slides and three-way comparison using the [opener notes](notes/NEXT.md#clinical-trial-opener), then review the completed opener with the instructor.
+- [x] Draft the Bayesian trial slides and three-way comparison, including Bayes’ theorem, conjugate updating, credible intervals, and posterior prediction.
+- [ ] Review the complete clinical-trial opener with the instructor and decide which earlier examples to retain as supplements. [Opener notes](notes/NEXT.md#clinical-trial-opener).
 - [ ] Review the proposed roadmap and develop the chapter outlines with the instructor.
 - [ ] Develop and review instructional decks and computational notebooks.
 

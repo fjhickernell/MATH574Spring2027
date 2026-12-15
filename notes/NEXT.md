@@ -4,13 +4,11 @@
 
 MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories with a local Quarto website, the [*Why Bayesian?*](../slides/00-why-bayesian.qmd) draft, seven Agresti-aligned chapter outlines, a blank dated schedule, pinned dependencies, and a prepared publishing workflow. Welcome follows the MATH 565 Fall 2026 model with course sections and collapsible unit outlines. Schedule holds the proposed 15-teaching-week plan with a 40-hour content sketch and a 37.5-hour version for 30 75-minute meetings. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official academic calendar is verified; course policies remain provisional. Agresti et al. is the confirmed required textbook; Gelman et al. (BDA), Reich–Ghosh, and Efron–Hastie are additional references, listed on Resources with software and access details. The intended origin is configured and the repository is registered for sync-active. The public GitHub repository and gh-pages publishing target are created. The initial deployment was verified with its UNDER CONSTRUCTION notice. The revised website and all decks render locally and pass assembled link/metadata checks. The revised Welcome, Schedule, and Lecture Slides pages pass desktop and narrow-width browser checks, including expanded sections and table wrapping. Check each new remote deployment independently.
 
-The trial opening now includes the binomial model, repeated-trial sampling plots, the exact two-sided confidence interval, and the fitted prediction for the next patient. The likelihood slides show the MLE, relative likelihood $L_{\mathrm{rel}}(\theta)$, and the $1/8$ support interval. The headings and notes link to Efron and Hastie, Casella and Berger, Agresti et al., and open readings. The earlier coin example remains in the draft.
+The trial opening links to the response model, the three perspectives, and their comparison. The frequentist and likelihood slides cover repeated sampling, the exact confidence interval, relative likelihood, the $1/8$ support interval, and plug-in prediction. The Bayesian continuations explain Bayes’ theorem for $\theta$, the conjugate update, posterior estimates and credible intervals, and posterior prediction under the uniform (flat) $\operatorname{Beta}(1,1)$ and optimistic $\operatorname{Beta}(3,2)$ priors. The title slide links the readings from Efron and Hastie, Casella and Berger, and Agresti et al. Additional open readings are in the presenter notes. The earlier coin example remains in the draft.
 
 ## Immediate Next Task
 
-Develop the Bayesian trial slides and the three-way comparison, then render and review the completed opener with the instructor. Use the worked values below. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
-
-Add a short reading list to the *Why Bayesian?* title slide. Include Efron and Hastie (EH), Chapters 2–4, Casella and Berger (CB), §§7.2.2 and 9.2.1, and Agresti et al., §§2.1–2.3. Use the links on [Readings for the three perspectives](../slides/00-why-bayesian.qmd#perspective-readings).
+Review the complete clinical trial sequence and the three-way comparison with the instructor. Decide which earlier coin and flat-prior examples to retain as supplementary material. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
 Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
 
@@ -26,31 +24,27 @@ Ask the same three questions in each analysis.
 
 1. What is our estimate of $\theta$?
 2. How uncertain are we about that estimate?
-3. What probability should we give to success for the next patient?
+3. What probability should we give to a response for the next patient?
 
-- **Frequentist.** The sample proportion is $0.80$, the exact two-sided
-  95% Clopper–Pearson interval is $[0.444,0.975]$, and the fitted
-  Bernoulli model gives a plug-in response probability of $0.80$.
+- **Frequentist.** The slides define the random Clopper–Pearson endpoints
+  as Beta quantiles. The procedure covers the fixed response probability
+  in at least 95% of repeated trials, and this trial gives the interval
+  $[0.444,0.975]$. The sample proportion gives a plug-in response
+  probability of $0.80$.
 - **Likelihood.** The MLE is $0.80$ and the $1/8$ relative-likelihood
   support interval is $[0.488,0.967]$. The notes connect the MLE to the
   same plug-in prediction of $0.80$.
-- **Bayesian.** Plot the diffuse uniform $\operatorname{Beta}(1,1)$ prior
-  and the broad, non-flat $\operatorname{Beta}(2,2)$ prior, then plot their
-  posteriors on the same $\theta$ scale. Add eight to the first shape
-  parameter and two to the second to get $\operatorname{Beta}(9,3)$ and
-  $\operatorname{Beta}(10,4)$. Use posterior means $0.750$ and $0.714$
-  as estimates and shade the equal-tailed 95% credible intervals
-  $[0.482,0.940]$ and $[0.462,0.909]$. To predict the next response, average
-  its conditional success probability $\theta$ over the posterior.
-  This gives $\Pr(Y_{11}=1\mid X=8)=\mathrm{E}(\theta\mid X=8)$ under
-  each prior. Use the Beta update and standard quantiles directly.
-  Save the derivation of the normalizing constant for a later chapter.
+- **Bayesian.** The slides plot the posteriors for the uniform $\operatorname{Beta}(1,1)$
+  and asymmetric $\operatorname{Beta}(3,2)$ priors on the same $\theta$ scale.
+  Eight responses and two nonresponses give $\operatorname{Beta}(9,3)$
+  and $\operatorname{Beta}(11,4)$. The posterior means and next-patient
+  response probabilities are $0.750$ and $0.733$, with equal-tailed 95%
+  credible intervals $[0.482,0.940]$ and $[0.492,0.916]$. Prediction averages
+  the conditional response probability $\theta$ over its posterior.
+  Save evaluation of the Beta normalizing constant for a later chapter.
 
-Close with a three-row comparison table for the frequentist, likelihood,
-and Bayesian approaches. Give each approach's point estimate, uncertainty
-summary and its interpretation, and next-patient prediction. Use the plots
-to reinforce the distinction between repeated-sampling coverage, relative
-likelihood support, and posterior probability.
+The comparison table brings together each perspective’s point estimate,
+uncertainty summary and interpretation, and next-patient prediction.
 
 ## Questions to Resolve
 

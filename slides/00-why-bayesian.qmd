@@ -107,7 +107,14 @@ Albert and Hu give a worked treatment of Bayesian inference for a binomial proba
 - Given $\theta$, assume independent responses, including the next patient’s
 
 \begin{gather*}
-X=Y_1+\cdots+Y_{10}, \qquad X\mid\theta\sim\Bin(10,\theta)
+X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
+\end{gather*}
+
+The binomial [probability mass function]{.alert} (PMF) is
+
+\begin{gather*}
+\varrho(x\mid\theta)=\Prob(X=x\mid\theta)
+=\binom{n}{x}\theta^x(1-\theta)^{n-x}, \qquad x=0,\ldots,n
 \end{gather*}
 
 ::: {.key-point}
@@ -115,7 +122,7 @@ The random count $X$ took the observed value $x=8$
 :::
 
 ::: {.notes}
-Ten is the planned sample size. Check whether these patients and the next patient are comparable enough to share the same response probability. The binomial model follows from ten independent Bernoulli outcomes at a common probability.
+Ten is the planned sample size. Check whether these patients and the next patient are comparable enough to share the same response probability. The binomial model follows from ten independent Bernoulli outcomes at a common probability. The coefficient counts the ways to choose the $x$ patients who respond. The PMF is zero outside $\{0,\ldots,n\}$. We use $\varrho$ for probability mass functions in discrete models and for probability density functions in continuous models.
 :::
 
 ## Frequentist view of repeated trials [({{< meta references.eh.initials >}} §2.1)]({{< meta references.eh.url >}}){.small} {#frequentist-view-of-repeated-trials}
@@ -169,7 +176,7 @@ The repetitions are hypothetical. Each uses the same treatment and two-week resp
 
 ---
 
-### An exact two-sided $95\%$ confidence interval [({{< meta texts.cb.initials >}} §9.2.1)]({{< meta texts.cb.url >}}){.small} {#an-exact-two-sided-95-confidence-interval}
+### An exact two-sided $95\%$ confidence interval [({{< meta texts.cb.initials >}} §9.2.1)]({{< meta texts.cb.url >}}){.small} {#an-exact-two-sided-95-confidence-interval style="font-size: 1.35em"}
 
 Across repeated trials, the random count $X$ gives a [random]{.alert} interval for the fixed $\theta$
 
@@ -179,22 +186,16 @@ Across repeated trials, the random count $X$ gives a [random]{.alert} interval f
 
 ::: {.columns}
 ::: {.column width="46%"}
-Write $Q_{a,b}(p)$ for the $p$-quantile of $\Beta(a,b)$
+Write $Q_{a,b}(p)$ for the $p$-quantile of [$\Beta(a,b)$](https://en.wikipedia.org/wiki/Beta_distribution)
+
+For $0<x<n$, the endpoints are
 
 \begin{align*}
-\theta_{\mathrm{L}}(X)&=
-\begin{cases}
-Q_{X,\,n-X+1}(0.025), & X>0\\
-0, & X=0
-\end{cases}\\[0.6em]
-\theta_{\mathrm{R}}(X)&=
-\begin{cases}
-Q_{X+1,\,n-X}(0.975), & X<n\\
-1, & X=n
-\end{cases}
+\theta_{\mathrm{L}}(x)&=Q_{x,\,n-x+1}(0.025)\\
+\theta_{\mathrm{R}}(x)&=Q_{x+1,\,n-x}(0.975)
 \end{align*}
 
-For $0<x<n$, the endpoints solve
+Equivalently, solve the tail equations
 
 \begin{gather*}
 \Prob_{\theta_{\mathrm{L}}(x)}(X\ge x)=
@@ -225,7 +226,7 @@ upper = brentq(
     0, 1,
 )
 
-with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
+with plt.rc_context({"font.size": 18, "axes.labelsize": 20, "mathtext.fontset": "stix"}):
     fig, ax = plt.subplots(figsize=(7.4, 4.25), layout="constrained")
     ax.axvspan(lower, upper, color=TOL_BRIGHT["green"], alpha=0.12, linewidth=0)
     ax.axhline(tail_cutoff, color="0.35", linestyle=":", linewidth=1.5)
@@ -237,7 +238,7 @@ with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
                color=[TOL_BRIGHT["blue"], TOL_BRIGHT["cyan"]], s=65, zorder=3)
     ax.set_yscale("function", functions=(np.sqrt, np.square))
     ax.set(xlabel=r"Hypothetical response probability, $\theta$",
-           ylabel="Binomial tail probability\n(square-root scale)", xlim=(0, 1), ylim=(0, 1))
+           ylabel="Binomial tail probability\n(square-root scale)", xlim=(0, 1), ylim=(0, 1.15))
     ax.set_xticks([0, 0.25, lower, 0.75, upper],
                   ["0", "0.25", f"{lower:.3f}", "0.75", f"{upper:.3f}"])
     ax.set_yticks([0, tail_cutoff, 0.10, 0.25, 0.50, 1],
@@ -255,7 +256,7 @@ For $x=8$, the shaded [Clopper–Pearson interval]{.alert} is $[Q_{8,3}(0.025),\
 ::: {.notes}
 Each plotted tail probability comes from a binomial sampling distribution for the value of $\theta$ on the horizontal axis. The observed count $x=8$ supplies the cutoff in both tails, and $X$ in the tail calculation is the random count in a repeated trial. The vertical axis uses square-root spacing to make small probabilities easier to read, and the tick labels give the probabilities themselves. At the lower endpoint, eight or more responses has probability 0.025. Smaller response probabilities make that upper tail even rarer. At the upper endpoint, eight or fewer responses has probability 0.025. Larger response probabilities make that lower tail even rarer. The band contains the $\theta$ values for which both tails are at least 0.025. Each hypothetical repetition produces its own count and confidence interval. The endpoint calculations use the exact binomial probabilities, and the discreteness of the count can make coverage higher than 95%.
 
-Let $F_{a,b}$ be the CDF of $\Beta(a,b)$. For $x>0$, $\Prob_\theta(X\ge x)=F_{x,n-x+1}(\theta)$. For $x<n$, $\Prob_\theta(X\le x)=1-F_{x+1,n-x}(\theta)$. Inverting the CDFs gives the quantiles for the left and right endpoints. When $x=0$, $\Prob_\theta(X\ge 0)=1$ for every $\theta$, so the interval extends to 0. When $x=n$, $\Prob_\theta(X\le n)=1$ for every $\theta$, so the interval extends to 1.
+Let $F_{a,b}$ be the CDF of $\Beta(a,b)$. For $x>0$, $\Prob_\theta(X\ge x)=F_{x,n-x+1}(\theta)$. For $x<n$, $\Prob_\theta(X\le x)=1-F_{x+1,n-x}(\theta)$. Inverting the CDFs gives the quantiles for the left and right endpoints. For $x=0$, the endpoints are $0$ and $Q_{1,n}(0.975)$. For $x=n$, they are $Q_{n,1}(0.025)$ and $1$. The interval extends to the boundary in each case because $X\ge 0$ and $X\le n$ hold with probability one.
 
 Casella and Berger, second edition, §9.2.1 covers confidence sets by test inversion. Exercise 9.21 derives the two-sided Clopper–Pearson interval. Agresti et al. §2.3.1 reviews frequentist inference for a proportion. [Wikipedia, Clopper–Pearson interval](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Clopper%E2%80%93Pearson_interval).
 :::
@@ -288,15 +289,15 @@ The Bernoulli model gives the response probability for a comparable patient at t
 
 ## Likelihood perspective [({{< meta references.eh.initials >}} §4.1)]({{< meta references.eh.url >}}){.small} {#likelihood-perspective}
 
-Keep the observed count $X=8$ fixed and vary the response probability $\theta$
+For the [likelihood]{.alert}, evaluate the binomial PMF at the observed count $x=8$ and vary $\theta$
 
 ::: {.columns}
 ::: {.column width="45%"}
-[Likelihood]{.alert} for exactly eight responses
-
 \begin{gather*}
-L(\theta)=\Prob_\theta(X=8)=\binom{10}{8}\theta^8(1-\theta)^2
+L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 \end{gather*}
+
+With the count fixed, write $L(\theta)$
 
 [Maximum likelihood estimate (MLE)]{.alert}
 
@@ -417,7 +418,7 @@ For the next patient, plugging $\widehat{\theta}_{\mathrm{MLE}}=0.80$ into the B
 
 ## Bayesian perspective [({{< meta references.eh.initials >}} Ch. 3)]({{< meta references.eh.url >}}){.small} {#bayesian-perspective}
 
-We model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\mathrm{prior}}(\theta)$ before seeing the trial results
+Model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\mathrm{prior}}(\theta)$ before seeing the trial results
 
 ::: {.columns}
 ::: {.column width="37%"}
@@ -427,7 +428,8 @@ We model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\m
 \theta\sim\Beta(1,1),\qquad \Ex_{\mathrm{prior}}(\theta)=0.50
 \end{gather*}
 
-Equal probability for equal-length intervals on $[0,1]$
+- Equal-length intervals have equal probability
+- All $\theta\in[0,1]$ tie for the mode.
 
 [Optimistic asymmetric prior]{.alert}
 
@@ -435,7 +437,10 @@ Equal probability for equal-length intervals on $[0,1]$
 \theta\sim\Beta(3,2),\qquad \Ex_{\mathrm{prior}}(\theta)=0.60
 \end{gather*}
 
-More prior probability above $0.50$
+- Most prior probability lies above $0.50$
+
+- Mode is $2/3\approx 0.667$
+
 :::
 ::: {.column width="6%"}
 :::
@@ -480,22 +485,29 @@ The binomial likelihood adds the number of responses and nonresponses to the two
 
 ### Bayes’ theorem for the response probability {#bayes-theorem-for-the-response-probability}
 
-Factor the joint model for $\theta$ and the observed count $X=8$ in two ways
+Combine data with the prior to get the [posterior density]{.alert} $\varrho_{\mathrm{post}}(\theta\mid X=8)$
+
+For $0<\theta<1$, rewrite the [likelihood]{.alert} $L(\theta ; \text{data})$ using the joint term $\varrho(8,\theta)$
+
+\begin{gather*}
+L(\theta; 8)=\varrho(8\mid\theta)
+=\frac{\varrho(8,\theta)}{\varrho_{\mathrm{prior}}(\theta)}
+=\frac{\Prob(X=8)\,\varrho_{\mathrm{post}}(\theta\mid X=8)}{\varrho_{\mathrm{prior}}(\theta)}
+\end{gather*}
+
+Solve for the [posterior density]{.alert} to get Bayes’ theorem in its usual form
 
 \begin{align*}
-\varrho_{\mathrm{prior}}(\theta)\,\Prob(X=8\mid\theta)
- &= \Prob(X=8)\,\varrho_{\mathrm{posterior}}(\theta\mid X=8)\\[0.6em]
-\varrho_{\mathrm{posterior}}(\theta\mid X=8)
- &= \frac{\Prob(X=8\mid\theta)\,\varrho_{\mathrm{prior}}(\theta)}
- {\displaystyle\int_0^1 \Prob(X=8\mid t)\,\varrho_{\mathrm{prior}}(t)\,\dif t}
+\varrho_{\mathrm{post}}(\theta\mid X=8)
+& =\frac{\varrho(8 \mid \theta) \,\varrho_{\mathrm{prior}}(\theta)}{\Prob(X=8)} \\
+& = \frac{\varrho(8 \mid \theta) \,\varrho_{\mathrm{prior}}(\theta)}{\int_0^1\varrho(8\mid t)\,\varrho_{\mathrm{prior}}(t)\,\dif t}\\
+&\propto L(\theta; 8) \,\varrho_{\mathrm{prior}}(\theta) \quad \alerttext{unnormalized posterior density}
 \end{align*}
 
-- The [likelihood]{.alert} $L(\theta)=\Prob(X=8\mid\theta)$ weights each possible response probability according to how well it predicts the observed count
-- The [prior predictive probability]{.alert} $\Prob(X=8)$ averages $L(\theta)$ over the prior and makes the posterior density integrate to one
-- The [posterior density]{.alert} $\varrho_{\mathrm{posterior}}(\theta\mid X=8)$ describes uncertainty about $\theta$ after seeing the count
+The denominator is constant in $\theta$ and normalizes the posterior density to integrate to one.
 
 ::: {.notes}
-The first line equates a continuous density in $\theta$ times a discrete mass for the count, factored in the two possible orders. In the denominator use an integration variable $t$ to distinguish it from the value $\theta$ on the left. The denominator is a probability for the count computed before observing it and is constant as a function of $\theta$. The numerator uses the likelihood from the preceding perspective. Its multiplication by the prior density is what updates our uncertainty about the response probability. [Agresti et al., §§1.3.1–1.3.4](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
+The joint term $\varrho(8,\theta)$ gives a density in $\theta$ for the discrete event $X=8$. It is the likelihood times the prior density, or the marginal mass of $X=8$ times the posterior density. The first equation divides by the prior density, which is positive on $0<\theta<1$ for both priors. Bayes’ theorem divides the likelihood times the prior by the marginal probability of the data. Writing that probability as an integral averages the likelihood over the prior. The variable $t$ ranges over all possible response probabilities, so the integral is constant as a function of the $\theta$ in the posterior density. [Agresti et al., §§1.3.1–1.3.4](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
 :::
 
 ---
@@ -505,7 +517,7 @@ The first line equates a continuous density in $\theta$ times a discrete mass fo
 For $\theta\sim\Beta(a,b)$ the prior density is proportional to $\theta^{a-1}(1-\theta)^{b-1}$
 
 \begin{align*}
-\varrho_{\mathrm{posterior}}(\theta\mid X=8)
+\varrho_{\mathrm{post}}(\theta\mid X=8)
  &\propto L(\theta)\,\varrho_{\mathrm{prior}}(\theta)\\
  &\propto \theta^8(1-\theta)^2\,\theta^{a-1}(1-\theta)^{b-1}\\
  &= \theta^{(a+8)-1}(1-\theta)^{(b+2)-1}
@@ -529,7 +541,7 @@ The symbol $\propto$ suppresses factors that are constant in $\theta$, including
 
 ### Posterior estimates and credible intervals {#posterior-estimates-and-credible-intervals}
 
-Use the [posterior mean]{.alert} $\Ex(\theta\mid X=8)$ as our estimate
+Use the [posterior mean]{.alert} $\Ex(\theta\mid X=8)$ as our estimate. The [maximum a posteriori (MAP) estimate]{.alert} is the posterior mode, where the density peaks.
 
 ::: {.columns}
 ::: {.column width="5%"}
@@ -537,7 +549,7 @@ Use the [posterior mean]{.alert} $\Ex(\theta\mid X=8)$ as our estimate
 ::: {.column width="90%"}
 ```{python}
 #| echo: false
-#| fig-alt: "Two panels compare priors (dashed) with posteriors (solid) on the same scale. Beta(1,1) updates to Beta(9,3), with its central 95 percent between 0.482 and 0.940. Beta(3,2) updates to Beta(11,4), with its central 95 percent between 0.492 and 0.916."
+#| fig-alt: "Two panels compare priors (dashed) with posteriors (solid) on the same scale. Beta(1,1) updates to Beta(9,3), with a mode at 0.800 and a central 95 percent interval from 0.482 to 0.940. Beta(3,2) updates to Beta(11,4), with a mode near 0.769 and a central 95 percent interval from 0.492 to 0.916."
 from classlib.plots.colors import tol_bright_list
 
 nonresponses = sample_size - observed_responses
@@ -547,11 +559,13 @@ with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
     for ax, (alpha, beta_shape, _), color in zip(axes, priors, tol_bright_list()):
         post_alpha, post_beta = alpha + observed_responses, beta_shape + nonresponses
         posterior = beta(post_alpha, post_beta)
+        posterior_mode = (post_alpha - 1) / (post_alpha + post_beta - 2)
         interval_grid = np.linspace(*posterior.ppf([0.025, 0.975]), 301)
         ax.fill_between(interval_grid, posterior.pdf(interval_grid), color=color, alpha=0.2)
         ax.plot(theta_grid, beta.pdf(theta_grid, alpha, beta_shape), linestyle="--",
                 color=color, linewidth=2.5)
         ax.plot(theta_grid, posterior.pdf(theta_grid), color=color, linewidth=3)
+        ax.scatter(posterior_mode, posterior.pdf(posterior_mode), color=color, s=45, zorder=3)
         ax.set(title=rf"$\mathrm{{Beta}}({alpha},{beta_shape})\ \longrightarrow\ "
                      rf"\mathrm{{Beta}}({post_alpha},{post_beta})$",
                xlabel=r"Response probability, $\theta$", xlim=(0, 1), ylim=(0, 4))
@@ -565,15 +579,17 @@ with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
 :::
 :::
 
-Dashed curves show the priors. Each shaded region leaves $2.5\%$ posterior probability in each tail
+Dashed curves are priors. Dots mark the MAP estimates. Shading leaves $2.5\%$ in each tail.
 
-| Prior | Posterior mean | $95\%$ equal-tailed credible interval |
-|:---|:---|:---|
-| Uniform (flat) | $9/12=0.750$ | $[0.482,\ 0.940]$ |
-| Optimistic | $11/15\approx 0.733$ | $[0.492,\ 0.916]$ |
+| Prior | Posterior mean | MAP estimate | $95\%$ credible interval |
+|:---------|:-----------|:-----------|:-------------------|
+| Uniform (flat) | $9/12=0.750$ | $8/10=0.800$ | $[0.482,\ 0.940]$ |
+| Optimistic | $11/15\approx 0.733$ | $10/13\approx 0.769$ | $[0.492,\ 0.916]$ |
 
 ::: {.notes}
 The mean of a Beta distribution is its first shape parameter divided by the sum of its shape parameters. Both posteriors put more mass on high response probabilities than their priors. The optimistic prior starts higher than the flat prior and also puts more weight on its own mean. After seeing the count, the optimistic prior gives the posterior mean 0.733 and the flat prior gives 0.750. Each credible interval contains 95% posterior probability under its own prior and the observed count. [Agresti et al., §§2.2.1 and 2.3.2](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6).
+
+For $\Beta(a,b)$ with $a,b>1$, the mode is $(a-1)/(a+b-2)$. The uniform prior gives a posterior density proportional to $L(\theta)$, so the MAP estimate and MLE are both 0.80 on the $\theta$ scale.
 :::
 
 ---
@@ -585,8 +601,8 @@ At a given $\theta$, the next comparable patient responds with probability $\the
 \begin{align*}
 \Prob(Y_{11}=1\mid X=8)
  &= \int_0^1 \Prob(Y_{11}=1\mid\theta,X=8)\,
-        \varrho_{\mathrm{posterior}}(\theta\mid X=8)\,\dif\theta\\
- &= \int_0^1 \theta\,\varrho_{\mathrm{posterior}}(\theta\mid X=8)\,\dif\theta
+        \varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta\\
+ &= \int_0^1 \theta\,\varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta
   = \Ex(\theta\mid X=8)
 \end{align*}
 
@@ -604,7 +620,7 @@ We average the conditional response probability over the full posterior distribu
 |:--------|:---------|:--------------------|:----------|
 | Frequentist | $0.80$ | Exact $95\%$ CI $[0.444,\ 0.975]$<br>Coverage over repeated trials | $0.80$ plug-in |
 | Likelihood | $0.80$ | $1/8$ support interval $[0.488,\ 0.967]$<br>Relative support from these data | $0.80$ plug-in |
-| Bayesian | $0.750$ flat<br>$0.733$ optimistic | $95\%$ credible intervals<br>$[0.482,\ 0.940]$ flat<br>$[0.492,\ 0.916]$ optimistic<br>Posterior probability under each prior | $0.750$ flat<br>$0.733$ optimistic |
+| Bayesian | Posterior mean<br>$0.750$ flat<br>$0.733$ optimistic | $95\%$ credible intervals<br>$[0.482,\ 0.940]$ flat<br>$[0.492,\ 0.916]$ optimistic<br>Posterior probability under each prior | $0.750$ flat<br>$0.733$ optimistic |
 
 ::: {.notes}
 Ask students to explain the interpretation of each interval in their own words. The confidence interval comes from a repeated-sampling procedure for fixed $\theta$. The likelihood interval retains parameter values that reach the chosen relative-likelihood cutoff for this observation. The credible intervals summarize probability under two different posteriors. The frequentist and likelihood plug-in predictions agree here because the sample proportion and the MLE coincide.

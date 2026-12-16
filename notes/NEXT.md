@@ -36,8 +36,10 @@ Ask the same three questions in each analysis.
   same plug-in prediction of $0.80$.
 - **Bayesian.** The slides plot the posteriors for the uniform $\operatorname{Beta}(1,1)$
   and asymmetric $\operatorname{Beta}(3,2)$ priors on the same $\theta$ scale.
-  Eight responses and two nonresponses give $\operatorname{Beta}(9,3)$
-  and $\operatorname{Beta}(11,4)$. The posterior means and next-patient
+  The prior predictive integral normalizes the product of the binomial
+  likelihood and the prior. Eight responses and two nonresponses give
+  $\operatorname{Beta}(9,3)$ and $\operatorname{Beta}(11,4)$, with MAP
+  estimates $0.800$ and $0.769$. The posterior means and next-patient
   response probabilities are $0.750$ and $0.733$, with equal-tailed 95%
   credible intervals $[0.482,0.940]$ and $[0.492,0.916]$. Prediction averages
   the conditional response probability $\theta$ over its posterior.

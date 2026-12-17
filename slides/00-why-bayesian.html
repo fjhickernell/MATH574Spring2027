@@ -671,9 +671,8 @@ In this deck
 </div>
 <ul>
 <li><a href="#/a-small-clinical-trial">A Small Clinical Trial</a></li>
-<li><a href="#/eight-heads-in-ten-tosses">Eight Heads in Ten Tosses</a></li>
-<li><a href="#/what-a-flat-prior-recovers">What a Flat Prior Recovers</a></li>
 <li><a href="#/three-inferential-viewpoints">Three Inferential Viewpoints</a></li>
+<li><a href="#/a-flat-prior-for-a-normal-mean">A Flat Prior for a Normal Mean</a></li>
 <li><a href="#/the-course-ahead">The Course Ahead</a></li>
 </ul>
 </div></div>
@@ -709,6 +708,7 @@ Contents
 <li><a href="#/likelihood-perspective">Likelihood</a> · Support from the data</li>
 <li><a href="#/bayesian-perspective">Bayesian</a> · Prior and data</li>
 <li><a href="#/clinical-trial-comparison">Comparison</a></li>
+<li><a href="#/combining-two-planned-trials">A second trial</a></li>
 </ul>
 <p><a href="#/title-slide">Readings on the title slide</a></p>
 </div></div>
@@ -781,7 +781,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="e629f6b7" class="cell" data-execution_count="1">
+<div id="914c0040" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -828,7 +828,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:2%;">
 
 </div><div class="column" style="width:52%;">
-<div id="1a77a8e5" class="cell" data-execution_count="2">
+<div id="34afffd2" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -900,7 +900,7 @@ L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:49%;">
-<div id="caeed840" class="cell" data-execution_count="3">
+<div id="bf0841dd" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -948,7 +948,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="fb635853" class="cell" data-execution_count="4">
+<div id="e51ce531" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -985,7 +985,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 \end{gather*}\]</span></p>
 <ul>
 <li>Equal-length intervals have equal probability</li>
-<li>All <span class="math inline">\(\theta\in[0,1]\)</span> tie for the mode.</li>
+<li>All <span class="math inline">\(\theta\in[0,1]\)</span> tie for the mode</li>
 </ul>
 <p><span class="alert">Optimistic asymmetric prior</span></p>
 <p><span class="math display">\[\begin{gather*}
@@ -998,7 +998,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="43ee07a1" class="cell" data-execution_count="5">
+<div id="8b87cc22" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1028,7 +1028,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 <section class="slide level2">
 
 <h3 id="bayes-theorem-for-the-response-probability">Bayes’ theorem for the response probability</h3>
-<p>Combine data with the prior to get the <span class="alert">posterior density</span> <span class="math inline">\(\varrho_{\mathrm{post}}(\theta\mid X=8)\)</span></p>
+<p>Combine <span class="alert">data</span> with the prior to a <span class="alert">posterior density</span> <span class="math inline">\(\varrho_{\mathrm{post}}(\theta\mid \text{data})\)</span></p>
 <p>For <span class="math inline">\(0&lt;\theta&lt;1\)</span>, rewrite the <span class="alert">likelihood</span> <span class="math inline">\(L(\theta ; \text{data})\)</span> using the joint term <span class="math inline">\(\varrho(8,\theta)\)</span></p>
 <p><span class="math display">\[\begin{gather*}
 L(\theta; 8)=\varrho(8\mid\theta)
@@ -1042,7 +1042,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 &amp; = \frac{\varrho(8 \mid \theta) \,\varrho_{\mathrm{prior}}(\theta)}{\int_0^1\varrho(8\mid t)\,\varrho_{\mathrm{prior}}(t)\,\dif t}\\
 &amp;\propto L(\theta; 8) \,\varrho_{\mathrm{prior}}(\theta) \quad \alerttext{unnormalized posterior density}
 \end{align*}\]</span></p>
-<p>The denominator is constant in <span class="math inline">\(\theta\)</span> and normalizes the posterior density to integrate to one.</p>
+<p>The denominator is constant in <span class="math inline">\(\theta\)</span> and normalizes the posterior density to integrate to one</p>
 <aside class="notes">
 <p>The joint term <span class="math inline">\(\varrho(8,\theta)\)</span> gives a density in <span class="math inline">\(\theta\)</span> for the discrete event <span class="math inline">\(X=8\)</span>. It is the likelihood times the prior density, or the marginal mass of <span class="math inline">\(X=8\)</span> times the posterior density. The first equation divides by the prior density, which is positive on <span class="math inline">\(0&lt;\theta&lt;1\)</span> for both priors. Bayes’ theorem divides the likelihood times the prior by the marginal probability of the data. Writing that probability as an integral averages the likelihood over the prior. The variable <span class="math inline">\(t\)</span> ranges over all possible response probabilities, so the integral is constant as a function of the <span class="math inline">\(\theta\)</span> in the posterior density. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al., §§1.3.1–1.3.4</a>.</p>
 <style type="text/css">
@@ -1091,12 +1091,15 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <section class="slide level2">
 
 <h3 id="posterior-estimates-and-credible-intervals">Posterior estimates and credible intervals</h3>
-<p>Use the <span class="alert">posterior mean</span> <span class="math inline">\(\Ex(\theta\mid X=8)\)</span> as our estimate. The <span class="alert">maximum a posteriori (MAP) estimate</span> is the posterior mode, where the density peaks.</p>
+<ul>
+<li><span class="alert">posterior mean</span> <span class="math inline">\(\Ex(\theta\mid X=8)\)</span> estimates <span class="math inline">\(\theta\)</span></li>
+<li><span class="alert">maximum a posteriori (MAP) estimate</span> is the posterior mode, where the density peaks</li>
+</ul>
 <div class="columns">
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="86589fbd" class="cell" data-execution_count="6">
+<div id="dfd84412" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1108,7 +1111,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 </div><div class="column" style="width:5%;">
 
 </div></div>
-<p>Dashed curves are priors. Dots mark the MAP estimates. Shading leaves <span class="math inline">\(2.5\%\)</span> in each tail.</p>
+<p>Dashed curves are priors • Dots mark the MAP estimates • Shading leaves <span class="math inline">\(2.5\%\)</span> in each tail</p>
 <table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 18%">
@@ -1162,11 +1165,15 @@ L(\theta; 8)=\varrho(8\mid\theta)
 \Prob(Y_{11}=1\mid X=8)
 &amp;= \int_0^1 \Prob(Y_{11}=1\mid\theta,X=8)\,
         \varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta\\
-&amp;= \int_0^1 \theta\,\varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta
-  = \Ex(\theta\mid X=8)
+&amp;= \int_0^1 \theta\,\varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta \\
+&amp; = \Ex(\theta\mid X=8) \quad \alerttext{posterior mean}
 \end{align*}\]</span></p>
 <div class="key-point">
-<p>The next-patient response probability is <span class="math inline">\(0.750\)</span> under the uniform prior and <span class="math inline">\(0.733\)</span> under the optimistic prior</p>
+<p>The next-patient response probability is</p>
+<ul>
+<li><p><span class="math inline">\(0.750\)</span> under the uniform prior</p></li>
+<li><p><span class="math inline">\(0.733\)</span> under the optimistic prior</p></li>
+</ul>
 </div>
 <aside class="notes">
 <p>We average the conditional response probability over the full posterior distribution of <span class="math inline">\(\theta\)</span>. For one Bernoulli outcome the average happens to equal the posterior mean. A 95% prediction set for this binary outcome contains both possibilities under either prior. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al., §2.3.6</a>.</p>
@@ -1235,127 +1242,53 @@ L(\theta; 8)=\varrho(8\mid\theta)
       }</style></aside>
 </section></section>
 <section>
-<section id="eight-heads-in-ten-tosses" class="title-slide slide level1 center">
-<h1>Eight Heads in Ten Tosses</h1>
-<p>We agreed to toss a coin ten times. We got eight heads and two tails</p>
+<section id="three-inferential-viewpoints" class="title-slide slide level1 center">
+<h1>Three Inferential Viewpoints</h1>
 <ul>
-<li><a href="#/what-would-you-estimate-for-the-chance-of-heads">What would you estimate for the chance of heads?</a></li>
-<li><a href="#/which-head-probabilities-fit-these-data">Which head probabilities fit these data?</a></li>
-<li><a href="#/how-often-would-a-fair-coin-give-eight-or-more-heads">How often would a fair coin give eight or more heads?</a></li>
-<li><a href="#/what-chance-would-you-give-heads-on-toss-eleven">What chance would you give heads on toss eleven?</a></li>
+<li><a href="#/what-varied-in-each-calculation">What varied in each calculation?</a></li>
+<li><a href="#/advantages-and-drawbacks">Advantages and drawbacks</a></li>
+<li><a href="#/combining-two-planned-trials">Combining two planned trials</a></li>
+<li><a href="#/what-if-we-stop-when-the-results-look-good">What if we stop when the results look good?</a></li>
+<li><a href="#/what-changes-with-a-stopping-rule">What changes with a stopping rule?</a></li>
+<li><a href="#/how-would-you-check-your-prediction">How would you check your prediction?</a></li>
 </ul>
-<aside class="notes">
-<p>Open with a show of hands. Who would quote 80% on the next toss? Who would quote something closer to 50%? Ask what each person assumed about the coin before seeing it. Keep those answers on the board. Throughout, the tosses are independent given the same unknown head probability <span class="math inline">\(\theta\)</span>, and ten was the sample size chosen in advance.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
-<section id="what-would-you-estimate-for-the-chance-of-heads" class="slide level2">
-<h2>What would you estimate for the chance of heads?</h2>
-<p>Code toss <span class="math inline">\(i\)</span> as <span class="math inline">\(Y_i=1\)</span> for heads and <span class="math inline">\(Y_i=0\)</span> for tails</p>
-<ul>
-<li><span class="alert">Population mean</span> <span class="math inline">\(\theta=\Ex(Y_i)=\Prob(Y_i=1)\)</span>, the chance of heads</li>
-<li><span class="alert">Sample mean</span> <span class="math inline">\(\bar Y\)</span>, the proportion of tosses that came up heads</li>
-</ul>
-<p>With <span class="math inline">\(X\)</span> the number of heads in ten tosses, our estimate is</p>
-<p><span class="math display">\[\begin{gather*}
-\widehat{\theta}_{\mathrm{freq}}=\bar Y=\frac{X}{10}=\frac{8}{10}=0.8
-\end{gather*}\]</span></p>
-<aside class="notes">
-<p>Each head contributes one and each tail contributes zero, so the sum of the ten observations is the number of heads. The sample mean estimates the population mean, which is the head probability for a 0–1 outcome. Ask how well a fair coin or a coin with head probability 0.8 could explain the same eight heads.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="which-head-probabilities-fit-these-data" class="slide level2">
-<h2>Which head probabilities fit these data?</h2>
-<div class="columns">
-<div class="column" style="width:47%;">
-<p>The <span class="alert">likelihood function</span> holds <span class="math inline">\(X=8\)</span> fixed and varies <span class="math inline">\(\theta\)</span></p>
-<p><span class="math display">\[\begin{gather*}
-L(\theta)=\Prob_\theta(X=8)\\
-=\binom{10}{8}\theta^8(1-\theta)^2
-\end{gather*}\]</span></p>
-<ul>
-<li>Fair coin <span class="math inline">\(\theta=0.5\)</span> gives <span class="math inline">\(L=0.0439\)</span></li>
-<li><span class="alert">Maximum likelihood estimate</span> <span class="math inline">\(\widehat{\theta}_{\mathrm{MLE}}=0.8\)</span> gives <span class="math inline">\(L=0.3020\)</span></li>
-</ul>
-</div><div class="column" style="width:6%;">
-
-</div><div class="column" style="width:47%;">
-<div id="1a3b164e" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-8-output-1.svg" alt="Likelihood of eight heads out of ten as the head probability varies. It reaches 0.044 at one half and peaks at 0.302 at four fifths."></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<div class="key-point">
-<p>In this <span class="alert">Fisherian</span> comparison, eight heads is <span class="math inline">\(6.87\)</span> times as likely under <span class="math inline">\(\theta=0.8\)</span> as under <span class="math inline">\(\theta=0.5\)</span></p>
-</div>
-<aside class="notes">
-<p>For each <span class="math inline">\(\theta\)</span>, the count <span class="math inline">\(X\)</span> has a binomial sampling distribution because the ten tosses are independent at that common head probability. Keep the observed count fixed and move along the horizontal axis. The 45 possible orders of eight heads and two tails contribute the same factor at every <span class="math inline">\(\theta\)</span>, so it cancels in the likelihood ratio. The sample mean we found first also maximizes the likelihood. Fisherian likelihood compares how well parameter values explain the observed outcome. A statement about the odds of the parameter values themselves would require a prior model for those alternatives.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="how-often-would-a-fair-coin-give-eight-or-more-heads" class="slide level2">
-<h2>How often would a fair coin give eight or more heads?</h2>
-<p>A <span class="alert">frequentist</span> calculation fixes <span class="math inline">\(\theta=0.5\)</span> and lets <span class="math inline">\(X\)</span> vary across repetitions of the ten tosses</p>
+<section id="what-varied-in-each-calculation" class="slide level2">
+<h2>What varied in each calculation?</h2>
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Heads under a fair coin</th>
-<th style="text-align: right;">8</th>
-<th style="text-align: right;">9</th>
-<th style="text-align: right;">10</th>
+<th style="text-align: left;">Emphasis</th>
+<th style="text-align: left;">Hold fixed</th>
+<th style="text-align: left;">What varies?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Sequences out of <span class="math inline">\(2^{10}\)</span></td>
-<td style="text-align: right;">45</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: left;">Fisherian likelihood</td>
+<td style="text-align: left;">Eight observed responses</td>
+<td style="text-align: left;">Candidate <span class="math inline">\(\theta\)</span> values along the likelihood curve</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Frequentist calibration</td>
+<td style="text-align: left;">A candidate <span class="math inline">\(\theta\)</span> and the sampling plan</td>
+<td style="text-align: left;">Counts and intervals across repetitions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bayesian updating</td>
+<td style="text-align: left;">The observed count, model, and prior</td>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span> under its posterior and the next patient’s outcome under prediction</td>
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[\begin{gather*}
-p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
-\end{gather*}\]</span></p>
-<ul>
-<li>The one-sided <span class="alert"><span class="math inline">\(p\)</span>-value</span> counts outcomes at least as high as the observed eight under a fair coin</li>
-<li>The two-sided <span class="math inline">\(p\)</span>-value counts <span class="math inline">\(X\le 2\)</span> or <span class="math inline">\(X\ge 8\)</span> and is <span class="math inline">\(0.1094\)</span></li>
-</ul>
+<p><a href="https://hastie.su.domains/CASI/">Efron and Hastie, <em>Computer Age Statistical Inference</em>, chapters 2–4</a></p>
 <aside class="notes">
-<p>Imagine each person in a large class repeating the ten-toss experiment with a fair coin. Under a rule that flags a coin when <span class="math inline">\(X\ge 8\)</span>, about 55 per 1,000 would flag their coin. The null hypothesis is fairness, <span class="math inline">\(\theta=0.5\)</span>. Use the one-sided calculation when excess heads is the alternative chosen in advance. For a fair coin symmetry gives the displayed two-sided exact binomial p-value. At a 5% level the observed outcome clears neither threshold. Fisher can use the tail area to gauge incompatibility with fairness. A Neyman–Pearson frequentist can use the same sampling calculation to calibrate a decision rule before the experiment. Both calculations hold fairness fixed.</p>
+<p>In Efron and Hastie’s 2016 edition, chapters 2–4 develop these emphases. Section 3.4 compares Bayesian and frequentist approaches. Sections 4.1 and 4.3 develop maximum likelihood and conditional inference. Fisher also used significance tests and sampling distributions, often conditioning on features of the experiment relevant to precision. The likelihood enters all three analyses. A Bayesian interval can be evaluated for repeated-sampling coverage, and a frequentist can use a fitted model to predict the next patient’s response. Ask what target, assumptions, and criterion would justify each student’s choice.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1368,15 +1301,159 @@ p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
           display:block!important;
       }</style></aside>
 </section>
-<section id="what-chance-would-you-give-heads-on-toss-eleven" class="slide level2">
-<h2>What chance would you give heads on toss eleven?</h2>
-<p><span class="alert">Bayesian updating</span> combines the prior for <span class="math inline">\(\theta\)</span> with the likelihood to get the posterior</p>
-<p><span class="math display">\[\begin{gather*}
-\underbrace{\theta\sim\Beta(1,1)}_{\text{uniform prior}}
-\quad\xrightarrow{\;8\ \text{heads},\ 2\ \text{tails}\;}\quad
-\underbrace{\theta\mid X=8\sim\Beta(9,3)}_{\text{posterior}}\\
-\varrho(\theta\mid X=8)=495\,\theta^8(1-\theta)^2,\qquad 0&lt;\theta&lt;1
-\end{gather*}\]</span></p>
+<section id="advantages-and-drawbacks" class="slide level2">
+<h2>Advantages and drawbacks</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Perspective</th>
+<th style="text-align: left;">Advantage</th>
+<th style="text-align: left;">Drawback</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Frequentist</td>
+<td style="text-align: left;">Calibrate error rates and interval coverage over repeated trials</td>
+<td style="text-align: left;">The guarantees depend on the sampling and stopping plan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Likelihood</td>
+<td style="text-align: left;">Compare how well candidate values of <span class="math inline">\(\theta\)</span> explain the observed data</td>
+<td style="text-align: left;">A support cutoff needs separate calibration to carry a coverage or error-rate guarantee</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bayesian</td>
+<td style="text-align: left;">Carry prior information into the analysis and average over uncertainty when predicting</td>
+<td style="text-align: left;">Conclusions can be sensitive to the prior and model, especially with few observations</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>The frequentist confidence interval answers a question about the reliability of a procedure over repetitions. The relative likelihood answers how strongly these data support one parameter value compared with another. It supplies neither a probability distribution for the parameter nor a decision rule on its own. The posterior answers probability questions about the parameter and future observations given the model and prior. Compare the two Beta priors as one check of sensitivity. Formal decisions also require a criterion, such as the relative costs of acting now and collecting more information.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="combining-two-planned-trials" class="slide level2">
+<h2>Combining two planned trials</h2>
+<p>Plan to run both trials. The second has six responses in ten new patients</p>
+<div class="key-point">
+<p>With a common <span class="math inline">\(\theta\)</span> and independent responses given <span class="math inline">\(\theta\)</span>, pool to get <span class="math inline">\(8+6=14\)</span> responses out of <span class="math inline">\(20\)</span></p>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Perspective</th>
+<th style="text-align: left;">How the data combine</th>
+<th style="text-align: left;">Updated estimate and prediction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Frequentist</td>
+<td style="text-align: left;">Add the counts and sample sizes, then use the <span class="math inline">\(\Bin(20,\theta)\)</span> sampling distribution</td>
+<td style="text-align: left;"><span class="math inline">\(14/20=0.70\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Likelihood</td>
+<td style="text-align: left;">Multiply the two likelihoods, <span class="math inline">\(L_1(\theta)L_2(\theta)\propto\theta^{14}(1-\theta)^6\)</span></td>
+<td style="text-align: left;">MLE and plug-in prediction both <span class="math inline">\(0.70\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bayesian</td>
+<td style="text-align: left;">Update the first posterior with six responses and four nonresponses</td>
+<td style="text-align: left;">Uniform prior: <span class="math inline">\(\Beta(15,7)\)</span> gives <span class="math inline">\(0.682\)</span><br>Optimistic prior: <span class="math inline">\(\Beta(17,8)\)</span> gives <span class="math inline">\(0.680\)</span></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>The two trials use the same treatment, two-week response definition, and comparable patients. Under the common-<span class="math inline">\(\theta\)</span> model, the new trial alone estimates 0.60, and the pooled estimate is 0.70. The binomial coefficients in the product likelihood are constant in <span class="math inline">\(\theta\)</span>. Rescale the combined likelihood to peak at one before applying a relative support cutoff. The pooled exact 95% confidence interval is <span class="math inline">\([0.457,0.881]\)</span>, and the pooled <span class="math inline">\(1/8\)</span> support interval is <span class="math inline">\([0.475,0.873]\)</span>.</p>
+<p>The first posteriors, <span class="math inline">\(\Beta(9,3)\)</span> and <span class="math inline">\(\Beta(11,4)\)</span>, update to <span class="math inline">\(\Beta(15,7)\)</span> and <span class="math inline">\(\Beta(17,8)\)</span> under the original uniform and optimistic priors, respectively. Each prediction for patient 21 equals the corresponding posterior mean. Updating twice gives the same posterior as using the original prior and all 20 observations once. Review differences between trials before imposing a common <span class="math inline">\(\theta\)</span>. A model with trial-specific response probabilities can address genuine differences.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-if-we-stop-when-the-results-look-good" class="slide level2">
+<h2>What if we stop when the results look good?</h2>
+<p>Suppose we want to detect a response probability above a benchmark of <span class="math inline">\(0.60\)</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Declare above the benchmark when we observe</th>
+<th style="text-align: right;">False-positive probability at <span class="math inline">\(\theta=0.60\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">First look only</td>
+<td style="text-align: left;">At least 9 responses out of 10</td>
+<td style="text-align: right;"><span class="math inline">\(4.6\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Final look only</td>
+<td style="text-align: left;">At least 17 responses out of 20</td>
+<td style="text-align: right;"><span class="math inline">\(1.6\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both looks</td>
+<td style="text-align: left;">At least 9 out of 10, or at least 17 out of 20 after continuing</td>
+<td style="text-align: right;"><span class="math inline">\(5.3\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="key-point">
+<p>Looking twice can push the false-positive rate above <span class="math inline">\(5\%\)</span> even when each look is below <span class="math inline">\(5\%\)</span></p>
+</div>
+<aside class="notes">
+<p>Let the independent group counts be <span class="math inline">\(X_1,X_2\sim\Bin(10,0.60)\)</span> at the benchmark. Enroll the second group whenever <span class="math inline">\(X_1&lt;9\)</span>. The last row adds <span class="math inline">\(\Prob(X_1\ge 9)\)</span> and <span class="math inline">\(\Prob(X_1&lt;9,\,X_1+X_2\ge 17)\)</span>, the probabilities of declaring above the benchmark at the first and second looks. The continuation rule can also select which trials supply data at the second look. For example, if we extend only promising trials, their first groups already tend to have high response counts. Repeated sampling to assess the error rate must reproduce the whole rule, including what gets reported. <a href="https://nejsds.nestat.org/journal/NEJSDS/article/25/read">Zhou and Ji, On Bayesian Sequential Clinical Trial Designs, §2</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-changes-with-a-stopping-rule" class="slide level2">
+<h2>What changes with a stopping rule?</h2>
+<p>Assume the stopping decision uses only data in the analysis and the response model stays the same</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1384,26 +1461,54 @@ p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Question after seeing eight heads</th>
-<th style="text-align: right;">Answer under this prior</th>
+<th style="text-align: left;">Perspective</th>
+<th style="text-align: left;">What changes when we look early?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">What is the probability that <span class="math inline">\(\theta&gt;0.5\)</span>?</td>
-<td style="text-align: right;"><span class="math inline">\(\int_{0.5}^1 \varrho(\theta\mid X=8)\,\dif\theta = 0.9673\)</span></td>
+<td style="text-align: left;">Frequentist</td>
+<td style="text-align: left;">Recalibrate tests and intervals over repetitions of the whole stopping rule</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">What is the probability that toss eleven is heads?</td>
-<td style="text-align: right;"><span class="math inline">\(\Ex(\theta\mid X=8)=9/12=0.75\)</span></td>
+<td style="text-align: left;">Likelihood</td>
+<td style="text-align: left;">Relative support for <span class="math inline">\(\theta\)</span> given the observed data uses the same likelihood ratios</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bayesian</td>
+<td style="text-align: left;">The same prior and likelihood give the same posterior and prediction<br>Assess the decision rule’s error rate over repetitions</td>
 </tr>
 </tbody>
 </table>
 <div class="key-point">
-<p>The <span class="alert">posterior predictive probability</span> averages the chance of heads <span class="math inline">\(\theta\)</span> over the posterior</p>
+<p>Plan the sample size before looking, or specify when to look, how to decide, and how to assess errors across all looks</p>
 </div>
 <aside class="notes">
-<p>The prior describes uncertainty about <span class="math inline">\(\theta\)</span> before these tosses. The posterior updates that uncertainty after seeing eight heads. Multiply the prior density by the likelihood and normalize to get the posterior density. Under the uniform prior it is proportional to <span class="math inline">\(\theta^8(1-\theta)^2\)</span>. Integrating that density above one half gives 0.9673. For each possible <span class="math inline">\(\theta\)</span>, the conditional chance of heads on toss eleven is <span class="math inline">\(\theta\)</span>. Averaging it over the posterior gives the posterior mean, 0.75. Return to the class’s opening predictions. If a student trusts coins to be nearly fair, try a <span class="math inline">\(\Beta(10,10)\)</span> prior centered at one half. After exactly the same data the posterior is <span class="math inline">\(\Beta(18,12)\)</span> and the prediction is <span class="math inline">\(18/30=0.60\)</span>. Ask which information would justify that prior.</p>
+<p>In the observed-data likelihood, the probability of stopping as observed, conditional on all recorded outcomes, contributes a factor constant in <span class="math inline">\(\theta\)</span> under the stated assumption. It cancels from likelihood ratios and from the normalization of the posterior under a fixed prior. The sampling distribution of the procedure can still change. Choosing to continue based on unrecorded evidence about <span class="math inline">\(\theta\)</span> can make the stopping decision informative. Reporting only favorable trials distorts the set of results readers see. Record the data and decisions at each look. Bayesian decision rules can weigh the expected benefit of more information against the cost of recruiting more patients. If repeated-trial error rates matter for such a rule, evaluate them over the full procedure. <a href="https://nejsds.nestat.org/journal/NEJSDS/article/25/read">Zhou and Ji, §§2.6 and 4</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-would-you-check-your-prediction" class="slide level2">
+<h2>How would you check your prediction?</h2>
+<ul>
+<li>Under the uniform prior, we predicted a <span class="math inline">\(0.75\)</span> chance of response for the next comparable patient</li>
+<li>Among patients with predictions near <span class="math inline">\(0.75\)</span>, how often do we observe a response?</li>
+<li>Do response rates differ across clinics treating comparable patients?</li>
+</ul>
+<div class="key-point">
+<p>Use prediction to check the model and decide what to revise</p>
+</div>
+<aside class="notes">
+<p>Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient’s outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. If patients come from several clinics, compare the variation in response rates across clinics with what the common-<span class="math inline">\(\theta\)</span> model predicts. The aggregate response count alone omits the clinic information. Draw the course’s learning cycle on the board: question, model, prior, observations, posterior prediction, check, revision.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1416,62 +1521,8 @@ p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
           display:block!important;
       }</style></aside>
 </section></section>
-<section>
-<section id="what-a-flat-prior-recovers" class="title-slide slide level1 center">
-<h1>What a Flat Prior Recovers</h1>
-<ul>
-<li><a href="#/does-a-flat-prior-reproduce-the-coin-estimates">Does a flat prior reproduce the coin estimates?</a></li>
-<li><a href="#/when-do-the-interval-endpoints-agree-exactly">When do the interval endpoints agree exactly?</a></li>
-</ul>
-</section>
-<section id="does-a-flat-prior-reproduce-the-coin-estimates" class="slide level2">
-<h2>Does a flat prior reproduce the coin estimates?</h2>
-<p>With a uniform prior on <span class="math inline">\(\theta\)</span>, the posterior density has the shape of the likelihood. Both peak at <span class="math inline">\(0.80\)</span></p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">95% interval for the same eight heads</th>
-<th style="text-align: right;">Lower</th>
-<th style="text-align: right;">Upper</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Bayesian credible interval, equal-tailed</td>
-<td style="text-align: right;"><span class="math inline">\(0.482\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(0.940\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Frequentist confidence interval, Wilson score</td>
-<td style="text-align: right;"><span class="math inline">\(0.490\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(0.943\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Frequentist confidence interval, Clopper–Pearson</td>
-<td style="text-align: right;"><span class="math inline">\(0.444\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(0.975\)</span></td>
-</tr>
-</tbody>
-</table>
-<div class="key-point">
-<p>Compare what the <span class="math inline">\(95\%\)</span> measures in each row</p>
-</div>
-<aside class="notes">
-<p>The first row leaves 2.5% of the posterior in each tail. For the other two, imagine constructing a fresh interval after each ten-toss experiment with a fixed <span class="math inline">\(\theta\)</span>. Coverage is the proportion containing that fixed value over repetitions. Wilson inverts an approximate score test and targets 95% coverage. Clopper–Pearson inverts exact binomial tail tests, guaranteeing at least 95% coverage for every <span class="math inline">\(\theta\)</span>. Discreteness can make it conservative. For example, at <span class="math inline">\(\theta=0.5\)</span> its interval includes one half for counts 2 through 8, with coverage <span class="math inline">\(1002/1024=97.85\%\)</span>. The near match of the first two rows is numerical. The exact match at 0.80 concerns the posterior mode and MLE on the <span class="math inline">\(\theta\)</span> scale. The posterior mean is 0.75.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="when-do-the-interval-endpoints-agree-exactly" class="slide level2">
-<h2>When do the interval endpoints agree exactly?</h2>
+<section id="a-flat-prior-for-a-normal-mean" class="title-slide slide level1 center">
+<h1>A Flat Prior for a Normal Mean</h1>
 <p>Take 25 independent measurements from <span class="math inline">\(\Norm(\mu,5^2)\)</span> with known <span class="math inline">\(\sigma=5\)</span> and observed mean <span class="math inline">\(\bar x=12\)</span></p>
 <ul>
 <li>The standard error of the mean is <span class="math inline">\(5/\sqrt{25}=1\)</span></li>
@@ -1494,88 +1545,8 @@ p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section></section>
-<section>
-<section id="three-inferential-viewpoints" class="title-slide slide level1 center">
-<h1>Three Inferential Viewpoints</h1>
-<ul>
-<li><a href="#/what-varied-in-each-calculation">What varied in each calculation?</a></li>
-<li><a href="#/how-would-you-check-your-prediction">How would you check your prediction?</a></li>
-</ul>
 </section>
-<section id="what-varied-in-each-calculation" class="slide level2">
-<h2>What varied in each calculation?</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Emphasis</th>
-<th style="text-align: left;">Hold fixed</th>
-<th style="text-align: left;">What varies?</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Fisherian likelihood</td>
-<td style="text-align: left;">Eight observed heads</td>
-<td style="text-align: left;">Candidate <span class="math inline">\(\theta\)</span> values along the likelihood curve</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Frequentist calibration</td>
-<td style="text-align: left;">A candidate <span class="math inline">\(\theta\)</span> and the sampling plan</td>
-<td style="text-align: left;">Counts and intervals across repetitions</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Bayesian updating</td>
-<td style="text-align: left;">The observed count, model, and prior</td>
-<td style="text-align: left;"><span class="math inline">\(\theta\)</span> under its posterior and the next toss under prediction</td>
-</tr>
-</tbody>
-</table>
-<p>The same <span class="math inline">\(0.0547\)</span> measures surprise at eight or more heads under fairness and the false-alarm rate of the rule <span class="math inline">\(X\ge 8\)</span> for fair coins</p>
-<p><a href="https://hastie.su.domains/CASI/">Efron and Hastie, <em>Computer Age Statistical Inference</em>, chapters 2–4</a></p>
-<aside class="notes">
-<p>In Efron and Hastie’s 2016 edition, chapters 2–4 develop these emphases. Section 3.4 compares Bayesian and frequentist approaches. Sections 4.1 and 4.3 develop maximum likelihood and conditional inference. Fisher also used significance tests and sampling distributions, often conditioning on features of the experiment relevant to precision. The likelihood enters all three analyses. A Bayesian interval can be evaluated for repeated-sampling coverage, and a frequentist can use a fitted model to predict the next toss. Ask what target, assumptions, and criterion would justify each student’s choice.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="how-would-you-check-your-prediction" class="slide level2">
-<h2>How would you check your prediction?</h2>
-<ul>
-<li>Under the uniform prior, we quoted a <span class="math inline">\(0.75\)</span> chance of heads on toss eleven</li>
-<li>Across many such coins, how often do predictions near <span class="math inline">\(0.75\)</span> come true?</li>
-<li>What if heads tend to cluster even after accounting for each coin’s <span class="math inline">\(\theta\)</span>?</li>
-</ul>
-<div class="key-point">
-<p>Use prediction to check the model and decide what to revise</p>
-</div>
-<aside class="notes">
-<p>Predictive calibration brings a repeated-sampling question into a Bayesian analysis. A single next toss cannot establish whether 0.75 is well calibrated. Across comparable coins with the same data, look at the fraction of next tosses that are heads. To study clustering, save toss order and compare observed runs with runs in replicated sequences. The binomial count alone omits that information. Draw the course’s learning cycle on the board: question, model, prior, observations, posterior prediction, check, revision. Similar questions arise when predicting a new patient’s response or borrowing information across groups.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section></section>
+
 <section>
 <section id="the-course-ahead" class="title-slide slide level1 center">
 <h1>The Course Ahead</h1>

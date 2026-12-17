@@ -49,9 +49,8 @@ Use the same data to estimate a response probability, quantify uncertainty, and 
 :::
 
 - [A Small Clinical Trial](#a-small-clinical-trial)
-- [Eight Heads in Ten Tosses](#eight-heads-in-ten-tosses)
-- [What a Flat Prior Recovers](#what-a-flat-prior-recovers)
 - [Three Inferential Viewpoints](#three-inferential-viewpoints)
+- [A Flat Prior for a Normal Mean](#a-flat-prior-for-a-normal-mean)
 - [The Course Ahead](#the-course-ahead)
 :::
 :::
@@ -85,6 +84,7 @@ Eight patients [responded]{.alert} and two did not
 - [Likelihood](#likelihood-perspective) · Support from the data
 - [Bayesian](#bayesian-perspective) · Prior and data
 - [Comparison](#clinical-trial-comparison)
+- [A second trial](#combining-two-planned-trials)
 
 [Readings on the title slide](#title-slide)
 :::
@@ -429,7 +429,7 @@ Model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\math
 \end{gather*}
 
 - Equal-length intervals have equal probability
-- All $\theta\in[0,1]$ tie for the mode.
+- All $\theta\in[0,1]$ tie for the mode
 
 [Optimistic asymmetric prior]{.alert}
 
@@ -485,7 +485,7 @@ The binomial likelihood adds the number of responses and nonresponses to the two
 
 ### Bayes’ theorem for the response probability {#bayes-theorem-for-the-response-probability}
 
-Combine data with the prior to get the [posterior density]{.alert} $\varrho_{\mathrm{post}}(\theta\mid X=8)$
+Combine [data]{.alert} with the prior to a [posterior density]{.alert} $\varrho_{\mathrm{post}}(\theta\mid \text{data})$
 
 For $0<\theta<1$, rewrite the [likelihood]{.alert} $L(\theta ; \text{data})$ using the joint term $\varrho(8,\theta)$
 
@@ -504,7 +504,7 @@ Solve for the [posterior density]{.alert} to get Bayes’ theorem in its usual f
 &\propto L(\theta; 8) \,\varrho_{\mathrm{prior}}(\theta) \quad \alerttext{unnormalized posterior density}
 \end{align*}
 
-The denominator is constant in $\theta$ and normalizes the posterior density to integrate to one.
+The denominator is constant in $\theta$ and normalizes the posterior density to integrate to one
 
 ::: {.notes}
 The joint term $\varrho(8,\theta)$ gives a density in $\theta$ for the discrete event $X=8$. It is the likelihood times the prior density, or the marginal mass of $X=8$ times the posterior density. The first equation divides by the prior density, which is positive on $0<\theta<1$ for both priors. Bayes’ theorem divides the likelihood times the prior by the marginal probability of the data. Writing that probability as an integral averages the likelihood over the prior. The variable $t$ ranges over all possible response probabilities, so the integral is constant as a function of the $\theta$ in the posterior density. [Agresti et al., §§1.3.1–1.3.4](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
@@ -541,7 +541,8 @@ The symbol $\propto$ suppresses factors that are constant in $\theta$, including
 
 ### Posterior estimates and credible intervals {#posterior-estimates-and-credible-intervals}
 
-Use the [posterior mean]{.alert} $\Ex(\theta\mid X=8)$ as our estimate. The [maximum a posteriori (MAP) estimate]{.alert} is the posterior mode, where the density peaks.
+-  [posterior mean]{.alert} $\Ex(\theta\mid X=8)$ estimates $\theta$
+-   [maximum a posteriori (MAP) estimate]{.alert} is the posterior mode, where the density peaks
 
 ::: {.columns}
 ::: {.column width="5%"}
@@ -579,7 +580,7 @@ with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
 :::
 :::
 
-Dashed curves are priors. Dots mark the MAP estimates. Shading leaves $2.5\%$ in each tail.
+Dashed curves are priors • Dots mark the MAP estimates • Shading leaves $2.5\%$ in each tail
 
 | Prior | Posterior mean | MAP estimate | $95\%$ credible interval |
 |:---------|:-----------|:-----------|:-------------------|
@@ -602,12 +603,16 @@ At a given $\theta$, the next comparable patient responds with probability $\the
 \Prob(Y_{11}=1\mid X=8)
  &= \int_0^1 \Prob(Y_{11}=1\mid\theta,X=8)\,
         \varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta\\
- &= \int_0^1 \theta\,\varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta
-  = \Ex(\theta\mid X=8)
+ &= \int_0^1 \theta\,\varrho_{\mathrm{post}}(\theta\mid X=8)\,\dif\theta \\
+ & = \Ex(\theta\mid X=8) \quad \alerttext{posterior mean}
 \end{align*}
 
 ::: {.key-point}
-The next-patient response probability is $0.750$ under the uniform prior and $0.733$ under the optimistic prior
+The next-patient response probability is
+
+- $0.750$ under the uniform prior
+
+- $0.733$ under the optimistic prior
 :::
 
 ::: {.notes}
@@ -626,156 +631,112 @@ We average the conditional response probability over the full posterior distribu
 Ask students to explain the interpretation of each interval in their own words. The confidence interval comes from a repeated-sampling procedure for fixed $\theta$. The likelihood interval retains parameter values that reach the chosen relative-likelihood cutoff for this observation. The credible intervals summarize probability under two different posteriors. The frequentist and likelihood plug-in predictions agree here because the sample proportion and the MLE coincide.
 :::
 
-# Eight Heads in Ten Tosses
+# Three Inferential Viewpoints
 
-We agreed to toss a coin ten times. We got eight heads and two tails
+- [What varied in each calculation?](#what-varied-in-each-calculation)
+- [Advantages and drawbacks](#advantages-and-drawbacks)
+- [Combining two planned trials](#combining-two-planned-trials)
+- [What if we stop when the results look good?](#what-if-we-stop-when-the-results-look-good)
+- [What changes with a stopping rule?](#what-changes-with-a-stopping-rule)
+- [How would you check your prediction?](#how-would-you-check-your-prediction)
 
-- [What would you estimate for the chance of heads?](#what-would-you-estimate-for-the-chance-of-heads)
-- [Which head probabilities fit these data?](#which-head-probabilities-fit-these-data)
-- [How often would a fair coin give eight or more heads?](#how-often-would-a-fair-coin-give-eight-or-more-heads)
-- [What chance would you give heads on toss eleven?](#what-chance-would-you-give-heads-on-toss-eleven)
+## What varied in each calculation?
 
-::: {.notes}
-Open with a show of hands. Who would quote 80% on the next toss? Who would quote something closer to 50%? Ask what each person assumed about the coin before seeing it. Keep those answers on the board. Throughout, the tosses are independent given the same unknown head probability $\theta$, and ten was the sample size chosen in advance.
-:::
+| Emphasis | Hold fixed | What varies? |
+|:---|:---|:---|
+| Fisherian likelihood | Eight observed responses | Candidate $\theta$ values along the likelihood curve |
+| Frequentist calibration | A candidate $\theta$ and the sampling plan | Counts and intervals across repetitions |
+| Bayesian updating | The observed count, model, and prior | $\theta$ under its posterior and the next patient’s outcome under prediction |
 
-## What would you estimate for the chance of heads?
-
-Code toss $i$ as $Y_i=1$ for heads and $Y_i=0$ for tails
-
-- [Population mean]{.alert} $\theta=\Ex(Y_i)=\Prob(Y_i=1)$, the chance of heads
-- [Sample mean]{.alert} $\bar Y$, the proportion of tosses that came up heads
-
-With $X$ the number of heads in ten tosses, our estimate is
-
-\begin{gather*}
-\widehat{\theta}_{\mathrm{freq}}=\bar Y=\frac{X}{10}=\frac{8}{10}=0.8
-\end{gather*}
+[Efron and Hastie, *Computer Age Statistical Inference*, chapters 2–4]({{< meta references.eh.url >}})
 
 ::: {.notes}
-Each head contributes one and each tail contributes zero, so the sum of the ten observations is the number of heads. The sample mean estimates the population mean, which is the head probability for a 0–1 outcome. Ask how well a fair coin or a coin with head probability 0.8 could explain the same eight heads.
+In Efron and Hastie's 2016 edition, chapters 2–4 develop these emphases. Section 3.4 compares Bayesian and frequentist approaches. Sections 4.1 and 4.3 develop maximum likelihood and conditional inference. Fisher also used significance tests and sampling distributions, often conditioning on features of the experiment relevant to precision. The likelihood enters all three analyses. A Bayesian interval can be evaluated for repeated-sampling coverage, and a frequentist can use a fitted model to predict the next patient's response. Ask what target, assumptions, and criterion would justify each student's choice.
 :::
 
-## Which head probabilities fit these data?
+## Advantages and drawbacks
 
-::: {.columns}
-::: {.column width="47%"}
-The [likelihood function]{.alert} holds $X=8$ fixed and varies $\theta$
+| Perspective | Advantage | Drawback |
+|:---|:---|:---|
+| Frequentist | Calibrate error rates and interval coverage over repeated trials | The guarantees depend on the sampling and stopping plan |
+| Likelihood | Compare how well candidate values of $\theta$ explain the observed data | A support cutoff needs separate calibration to carry a coverage or error-rate guarantee |
+| Bayesian | Carry prior information into the analysis and average over uncertainty when predicting | Conclusions can be sensitive to the prior and model, especially with few observations |
 
-\begin{gather*}
-L(\theta)=\Prob_\theta(X=8)\\
-=\binom{10}{8}\theta^8(1-\theta)^2
-\end{gather*}
-
-- Fair coin $\theta=0.5$ gives $L=0.0439$
-- [Maximum likelihood estimate]{.alert} $\widehat{\theta}_{\mathrm{MLE}}=0.8$ gives $L=0.3020$
+::: {.notes}
+The frequentist confidence interval answers a question about the reliability of a procedure over repetitions. The relative likelihood answers how strongly these data support one parameter value compared with another. It supplies neither a probability distribution for the parameter nor a decision rule on its own. The posterior answers probability questions about the parameter and future observations given the model and prior. Compare the two Beta priors as one check of sensitivity. Formal decisions also require a criterion, such as the relative costs of acting now and collecting more information.
 :::
-::: {.column width="6%"}
-:::
-::: {.column width="47%"}
-```{python}
-#| echo: false
-#| fig-alt: "Likelihood of eight heads out of ten as the head probability varies. It reaches 0.044 at one half and peaks at 0.302 at four fifths."
-from math import comb
 
-import matplotlib.pyplot as plt
-import numpy as np
+## Combining two planned trials
 
-theta = np.linspace(0, 1, 401)
-likelihood = comb(10, 8) * theta**8 * (1 - theta)**2
-with plt.rc_context({"font.size": 15, "mathtext.fontset": "stix"}):
-    fig, ax = plt.subplots(figsize=(5, 3.1), layout="constrained")
-    ax.plot(theta, likelihood, color="#176578", linewidth=3)
-    for candidate in (0.5, 0.8):
-        height = comb(10, 8) * candidate**8 * (1 - candidate)**2
-        ax.vlines(candidate, 0, height, color="#59606a", linestyle="dashed")
-        ax.plot(candidate, height, "o", color="#912f32")
-    ax.set(
-        xlabel=r"Head probability $\theta$", ylabel=r"Likelihood $L(\theta)$",
-        xlim=(0, 1), ylim=(0, 0.33), xticks=[0, 0.25, 0.5, 0.8, 1],
-        yticks=[0, 0.1, 0.2, 0.3],
-    )
-    ax.spines[["top", "right"]].set_visible(False)
-    plt.show()
-```
-:::
-:::
+Plan to run both trials. The second has six responses in ten new patients
 
 ::: {.key-point}
-In this [Fisherian]{.alert} comparison, eight heads is $6.87$ times as likely under $\theta=0.8$ as under $\theta=0.5$
+With a common $\theta$ and independent responses given $\theta$, pool to get $8+6=14$ responses out of $20$
 :::
+
+| Perspective | How the data combine | Updated estimate and prediction |
+|:---|:---|:---|
+| Frequentist | Add the counts and sample sizes, then use the $\Bin(20,\theta)$ sampling distribution | $14/20=0.70$ |
+| Likelihood | Multiply the two likelihoods, $L_1(\theta)L_2(\theta)\propto\theta^{14}(1-\theta)^6$ | MLE and plug-in prediction both $0.70$ |
+| Bayesian | Update the first posterior with six responses and four nonresponses | Uniform prior: $\Beta(15,7)$ gives $0.682$<br>Optimistic prior: $\Beta(17,8)$ gives $0.680$ |
 
 ::: {.notes}
-For each $\theta$, the count $X$ has a binomial sampling distribution because the ten tosses are independent at that common head probability. Keep the observed count fixed and move along the horizontal axis. The 45 possible orders of eight heads and two tails contribute the same factor at every $\theta$, so it cancels in the likelihood ratio. The sample mean we found first also maximizes the likelihood. Fisherian likelihood compares how well parameter values explain the observed outcome. A statement about the odds of the parameter values themselves would require a prior model for those alternatives.
+The two trials use the same treatment, two-week response definition, and comparable patients. Under the common-$\theta$ model, the new trial alone estimates 0.60, and the pooled estimate is 0.70. The binomial coefficients in the product likelihood are constant in $\theta$. Rescale the combined likelihood to peak at one before applying a relative support cutoff. The pooled exact 95% confidence interval is $[0.457,0.881]$, and the pooled $1/8$ support interval is $[0.475,0.873]$.
+
+The first posteriors, $\Beta(9,3)$ and $\Beta(11,4)$, update to $\Beta(15,7)$ and $\Beta(17,8)$ under the original uniform and optimistic priors, respectively. Each prediction for patient 21 equals the corresponding posterior mean. Updating twice gives the same posterior as using the original prior and all 20 observations once. Review differences between trials before imposing a common $\theta$. A model with trial-specific response probabilities can address genuine differences.
 :::
 
-## How often would a fair coin give eight or more heads?
+## What if we stop when the results look good?
 
-A [frequentist]{.alert} calculation fixes $\theta=0.5$ and lets $X$ vary across repetitions of the ten tosses
+Suppose we want to detect a response probability above a benchmark of $0.60$
 
-| Heads under a fair coin | 8 | 9 | 10 |
-|:---|---:|---:|---:|
-| Sequences out of $2^{10}$ | 45 | 10 | 1 |
-
-\begin{gather*}
-p_{\text{one-sided}}=\Prob_{0.5}(X\ge 8)=\frac{45+10+1}{1024}=0.0547
-\end{gather*}
-
-- The one-sided [$p$-value]{.alert} counts outcomes at least as high as the observed eight under a fair coin
-- The two-sided $p$-value counts $X\le 2$ or $X\ge 8$ and is $0.1094$
-
-::: {.notes}
-Imagine each person in a large class repeating the ten-toss experiment with a fair coin. Under a rule that flags a coin when $X\ge 8$, about 55 per 1,000 would flag their coin. The null hypothesis is fairness, $\theta=0.5$. Use the one-sided calculation when excess heads is the alternative chosen in advance. For a fair coin symmetry gives the displayed two-sided exact binomial p-value. At a 5% level the observed outcome clears neither threshold. Fisher can use the tail area to gauge incompatibility with fairness. A Neyman–Pearson frequentist can use the same sampling calculation to calibrate a decision rule before the experiment. Both calculations hold fairness fixed.
-:::
-
-## What chance would you give heads on toss eleven?
-
-[Bayesian updating]{.alert} combines the prior for $\theta$ with the likelihood to get the posterior
-
-\begin{gather*}
-\underbrace{\theta\sim\Beta(1,1)}_{\text{uniform prior}}
-\quad\xrightarrow{\;8\ \text{heads},\ 2\ \text{tails}\;}\quad
-\underbrace{\theta\mid X=8\sim\Beta(9,3)}_{\text{posterior}}\\
-\varrho(\theta\mid X=8)=495\,\theta^8(1-\theta)^2,\qquad 0<\theta<1
-\end{gather*}
-
-| Question after seeing eight heads | Answer under this prior |
-|:---|---:|
-| What is the probability that $\theta>0.5$? | $\int_{0.5}^1 \varrho(\theta\mid X=8)\,\dif\theta = 0.9673$ |
-| What is the probability that toss eleven is heads? | $\Ex(\theta\mid X=8)=9/12=0.75$ |
+| Rule | Declare above the benchmark when we observe | False-positive probability at $\theta=0.60$ |
+|:---|:---|---:|
+| First look only | At least 9 responses out of 10 | $4.6\%$ |
+| Final look only | At least 17 responses out of 20 | $1.6\%$ |
+| Both looks | At least 9 out of 10, or at least 17 out of 20 after continuing | $5.3\%$ |
 
 ::: {.key-point}
-The [posterior predictive probability]{.alert} averages the chance of heads $\theta$ over the posterior
+Looking twice can push the false-positive rate above $5\%$ even when each look is below $5\%$
 :::
 
 ::: {.notes}
-The prior describes uncertainty about $\theta$ before these tosses. The posterior updates that uncertainty after seeing eight heads. Multiply the prior density by the likelihood and normalize to get the posterior density. Under the uniform prior it is proportional to $\theta^8(1-\theta)^2$. Integrating that density above one half gives 0.9673. For each possible $\theta$, the conditional chance of heads on toss eleven is $\theta$. Averaging it over the posterior gives the posterior mean, 0.75. Return to the class's opening predictions. If a student trusts coins to be nearly fair, try a $\Beta(10,10)$ prior centered at one half. After exactly the same data the posterior is $\Beta(18,12)$ and the prediction is $18/30=0.60$. Ask which information would justify that prior.
+Let the independent group counts be $X_1,X_2\sim\Bin(10,0.60)$ at the benchmark. Enroll the second group whenever $X_1<9$. The last row adds $\Prob(X_1\ge 9)$ and $\Prob(X_1<9,\,X_1+X_2\ge 17)$, the probabilities of declaring above the benchmark at the first and second looks. The continuation rule can also select which trials supply data at the second look. For example, if we extend only promising trials, their first groups already tend to have high response counts. Repeated sampling to assess the error rate must reproduce the whole rule, including what gets reported. [Zhou and Ji, On Bayesian Sequential Clinical Trial Designs, §2](https://nejsds.nestat.org/journal/NEJSDS/article/25/read).
 :::
 
-# What a Flat Prior Recovers
+## What changes with a stopping rule?
 
-- [Does a flat prior reproduce the coin estimates?](#does-a-flat-prior-reproduce-the-coin-estimates)
-- [When do the interval endpoints agree exactly?](#when-do-the-interval-endpoints-agree-exactly)
+Assume the stopping decision uses only data in the analysis and the response model stays the same
 
-## Does a flat prior reproduce the coin estimates?
-
-With a uniform prior on $\theta$, the posterior density has the shape of the likelihood. Both peak at $0.80$
-
-| 95% interval for the same eight heads | Lower | Upper |
-|:---|---:|---:|
-| Bayesian credible interval, equal-tailed | $0.482$ | $0.940$ |
-| Frequentist confidence interval, Wilson score | $0.490$ | $0.943$ |
-| Frequentist confidence interval, Clopper–Pearson | $0.444$ | $0.975$ |
+| Perspective | What changes when we look early? |
+|:---|:---|
+| Frequentist | Recalibrate tests and intervals over repetitions of the whole stopping rule |
+| Likelihood | Relative support for $\theta$ given the observed data uses the same likelihood ratios |
+| Bayesian | The same prior and likelihood give the same posterior and prediction<br>Assess the decision rule’s error rate over repetitions |
 
 ::: {.key-point}
-Compare what the $95\%$ measures in each row
+Plan the sample size before looking, or specify when to look, how to decide, and how to assess errors across all looks
 :::
 
 ::: {.notes}
-The first row leaves 2.5% of the posterior in each tail. For the other two, imagine constructing a fresh interval after each ten-toss experiment with a fixed $\theta$. Coverage is the proportion containing that fixed value over repetitions. Wilson inverts an approximate score test and targets 95% coverage. Clopper–Pearson inverts exact binomial tail tests, guaranteeing at least 95% coverage for every $\theta$. Discreteness can make it conservative. For example, at $\theta=0.5$ its interval includes one half for counts 2 through 8, with coverage $1002/1024=97.85\%$. The near match of the first two rows is numerical. The exact match at 0.80 concerns the posterior mode and MLE on the $\theta$ scale. The posterior mean is 0.75.
+In the observed-data likelihood, the probability of stopping as observed, conditional on all recorded outcomes, contributes a factor constant in $\theta$ under the stated assumption. It cancels from likelihood ratios and from the normalization of the posterior under a fixed prior. The sampling distribution of the procedure can still change. Choosing to continue based on unrecorded evidence about $\theta$ can make the stopping decision informative. Reporting only favorable trials distorts the set of results readers see. Record the data and decisions at each look. Bayesian decision rules can weigh the expected benefit of more information against the cost of recruiting more patients. If repeated-trial error rates matter for such a rule, evaluate them over the full procedure. [Zhou and Ji, §§2.6 and 4](https://nejsds.nestat.org/journal/NEJSDS/article/25/read).
 :::
 
-## When do the interval endpoints agree exactly?
+## How would you check your prediction?
+
+- Under the uniform prior, we predicted a $0.75$ chance of response for the next comparable patient
+- Among patients with predictions near $0.75$, how often do we observe a response?
+- Do response rates differ across clinics treating comparable patients?
+
+::: {.key-point}
+Use prediction to check the model and decide what to revise
+:::
+
+::: {.notes}
+Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient's outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. If patients come from several clinics, compare the variation in response rates across clinics with what the common-$\theta$ model predicts. The aggregate response count alone omits the clinic information. Draw the course's learning cycle on the board: question, model, prior, observations, posterior prediction, check, revision.
+:::
+
+# A Flat Prior for a Normal Mean
 
 Take 25 independent measurements from $\Norm(\mu,5^2)$ with known $\sigma=5$ and observed mean $\bar x=12$
 
@@ -789,41 +750,6 @@ Both central 95% intervals are $[10.04,\ 13.96]$ to two decimals
 
 ::: {.notes}
 The sampling distribution of the mean is normal with mean $\mu$ and variance $\sigma^2/n$. Viewed as a function of $\mu$ at the observed mean, the normal likelihood has exactly the same width. A constant prior density on the whole real line is improper, but here its posterior is proper. This is also the limit of increasingly diffuse proper normal priors. For example, a $\Norm(0,100^2)$ prior gives posterior mean 11.9988 and standard deviation 0.99995. Ask students to give both readings of the interval. The frequentist procedure covers the fixed mean in 95% of repetitions, and the posterior assigns 95% probability to the observed interval. Both use the same unrounded normal quantile.
-:::
-
-# Three Inferential Viewpoints
-
-- [What varied in each calculation?](#what-varied-in-each-calculation)
-- [How would you check your prediction?](#how-would-you-check-your-prediction)
-
-## What varied in each calculation?
-
-| Emphasis | Hold fixed | What varies? |
-|:---|:---|:---|
-| Fisherian likelihood | Eight observed heads | Candidate $\theta$ values along the likelihood curve |
-| Frequentist calibration | A candidate $\theta$ and the sampling plan | Counts and intervals across repetitions |
-| Bayesian updating | The observed count, model, and prior | $\theta$ under its posterior and the next toss under prediction |
-
-The same $0.0547$ measures surprise at eight or more heads under fairness and the false-alarm rate of the rule $X\ge 8$ for fair coins
-
-[Efron and Hastie, *Computer Age Statistical Inference*, chapters 2–4]({{< meta references.eh.url >}})
-
-::: {.notes}
-In Efron and Hastie's 2016 edition, chapters 2–4 develop these emphases. Section 3.4 compares Bayesian and frequentist approaches. Sections 4.1 and 4.3 develop maximum likelihood and conditional inference. Fisher also used significance tests and sampling distributions, often conditioning on features of the experiment relevant to precision. The likelihood enters all three analyses. A Bayesian interval can be evaluated for repeated-sampling coverage, and a frequentist can use a fitted model to predict the next toss. Ask what target, assumptions, and criterion would justify each student's choice.
-:::
-
-## How would you check your prediction?
-
-- Under the uniform prior, we quoted a $0.75$ chance of heads on toss eleven
-- Across many such coins, how often do predictions near $0.75$ come true?
-- What if heads tend to cluster even after accounting for each coin's $\theta$?
-
-::: {.key-point}
-Use prediction to check the model and decide what to revise
-:::
-
-::: {.notes}
-Predictive calibration brings a repeated-sampling question into a Bayesian analysis. A single next toss cannot establish whether 0.75 is well calibrated. Across comparable coins with the same data, look at the fraction of next tosses that are heads. To study clustering, save toss order and compare observed runs with runs in replicated sequences. The binomial count alone omits that information. Draw the course's learning cycle on the board: question, model, prior, observations, posterior prediction, check, revision. Similar questions arise when predicting a new patient's response or borrowing information across groups.
 :::
 
 # The Course Ahead

@@ -96,7 +96,7 @@ Selected Agresti 2.6–2.7
 - Prior strength, boundary counts, and posterior uncertainty
 - Compare posterior uncertainty with repeated-sampling performance
 
-Revisit the opening coin example
+Revisit the clinical trial in [{{< meta decks.d00.short_title >}}]({{< meta decks.d00.file >}}#a-small-clinical-trial)
 
 ## Planned Python demonstration
 

@@ -32,7 +32,7 @@ Private assessments use the shared fh-exam workflow in a separate private worksp
 
 ## Schedule and Pending Logistics
 
-MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official Illinois Tech calendar, checked September 18, 2026, gives Spring Break March 15–20 and the examination period May 3–8. MATH 574's proposed teaching-week plan and timing budgets are on Schedule; dated topic coverage and assessment arrangements remain provisional. MATH 563 retains the separate Tuesday/Thursday assumption with time and room TBD and uses its 2026 pacing to mock up 30 meetings from January 12 to April 29; proposed assessment and submission dates are tentative.
+MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official Illinois Tech calendar, checked September 18, 2026, gives Spring Break March 15–20 and the examination period May 3–8. MATH 574's proposed teaching-week plan and timing budgets are on Schedule; dated topic coverage and assessment arrangements remain provisional.
 
 ## Course Projects
 

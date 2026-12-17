@@ -5,7 +5,7 @@
 
 Quarto course website and teaching-material skeleton for Illinois Tech, taught by Fred J. Hickernell. The Welcome page uses the established course-site sections and collapsible unit outlines; Schedule holds the proposed 15-teaching-week plan and detailed hour budgets. Slides begin with a short Why Bayesian? introduction followed by seven chapter-aligned outlines using Agresti.
 
-This repository is under construction. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. Assessment policies, Canvas links, and staffing remain unconfirmed. MATH 563 retains its separate mock dated schedule based on Spring 2026 and its unconfirmed meeting time and room.
+This repository is under construction. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. Assessment policies, Canvas links, and staffing remain unconfirmed.
 
 ## Local Setup
 

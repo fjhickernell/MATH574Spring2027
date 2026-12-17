@@ -2,13 +2,13 @@
 
 ## Current State
 
-MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories with a local Quarto website, the [*Why Bayesian?*](../slides/00-why-bayesian.qmd) draft, seven Agresti-aligned chapter outlines, a blank dated schedule, pinned dependencies, and a prepared publishing workflow. Welcome follows the MATH 565 Fall 2026 model with course sections and collapsible unit outlines. Schedule holds the proposed 15-teaching-week plan with a 40-hour content sketch and a 37.5-hour version for 30 75-minute meetings. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official academic calendar is verified; course policies remain provisional. Agresti et al. is the confirmed required textbook; Gelman et al. (BDA), Reich–Ghosh, and Efron–Hastie are additional references, listed on Resources with software and access details. The intended origin is configured and the repository is registered for sync-active. The public GitHub repository and gh-pages publishing target are created. The initial deployment was verified with its UNDER CONSTRUCTION notice. The revised website and all decks render locally and pass assembled link/metadata checks. The revised Welcome, Schedule, and Lecture Slides pages pass desktop and narrow-width browser checks, including expanded sections and table wrapping. Check each new remote deployment independently.
+MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories with a local Quarto website, the [*Why Bayesian?*](../slides/00-why-bayesian.qmd) draft, seven Agresti-aligned chapter outlines, pinned dependencies, and a prepared publishing workflow. Welcome follows the MATH 565 Fall 2026 model with course sections and collapsible unit outlines. Schedule holds the proposed 15-teaching-week plan with a 40-hour content sketch and a 37.5-hour version for 30 75-minute meetings. MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be announced. The official academic calendar is verified; course policies remain provisional. Agresti et al. is the confirmed required textbook; Gelman et al. (BDA), Reich–Ghosh, and Efron–Hastie are additional references, listed on Resources with software and access details. The intended origin is configured and the repository is registered for sync-active. The public GitHub repository and gh-pages publishing target are created. The initial deployment was verified with its UNDER CONSTRUCTION notice. The revised website and all decks render locally and pass assembled link/metadata checks. The revised Welcome, Schedule, and Lecture Slides pages pass desktop and narrow-width browser checks, including expanded sections and table wrapping. Check each new remote deployment independently.
 
-The trial opening links to the response model, the three perspectives, and their comparison. The frequentist and likelihood slides cover repeated sampling, the exact confidence interval, relative likelihood, the $1/8$ support interval, and plug-in prediction. The Bayesian continuations explain Bayes’ theorem for $\theta$, the conjugate update, posterior estimates and credible intervals, and posterior prediction under the uniform (flat) $\operatorname{Beta}(1,1)$ and optimistic $\operatorname{Beta}(3,2)$ priors. The title slide links the readings from Efron and Hastie, Casella and Berger, and Agresti et al. Additional open readings are in the presenter notes. The earlier coin example remains in the draft.
+The trial opening links to the response model, the three perspectives, and their comparison. The frequentist and likelihood slides cover repeated sampling, the exact confidence interval, relative likelihood, the $1/8$ support interval, and plug-in prediction. The Bayesian continuations explain Bayes’ theorem for $\theta$, the conjugate update, posterior estimates and credible intervals, and posterior prediction under the uniform (flat) $\operatorname{Beta}(1,1)$ and optimistic $\operatorname{Beta}(3,2)$ priors. The synthesis uses the trial to discuss predictive calibration and checking the common-response-probability assumption. A separate normal-mean slide shows when a flat-prior credible interval and a confidence interval agree exactly. The title slide links the readings from Efron and Hastie, Casella and Berger, and Agresti et al. Additional open readings are in the presenter notes.
 
 ## Immediate Next Task
 
-Review the complete clinical trial sequence and the three-way comparison with the instructor. Decide which earlier coin and flat-prior examples to retain as supplementary material. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
+Review the complete clinical trial sequence with the instructor, including the comparisons of the three perspectives, the second trial, and the stopping-rule example. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
 Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
 
@@ -48,6 +48,15 @@ Ask the same three questions in each analysis.
 The comparison table brings together each perspective’s point estimate,
 uncertainty summary and interpretation, and next-patient prediction.
 
+The synthesis compares advantages and drawbacks, then adds a second planned
+trial with six responses in ten patients. With a common response probability
+and conditional independence, pooling gives 14/20, multiplying the likelihoods
+gives the same MLE, and sequential Beta updates give $\operatorname{Beta}(15,7)$
+and $\operatorname{Beta}(17,8)$. A separate two-look example shows why repeated
+testing can use more of the error budget than either look alone. Review the
+distinction between the likelihood for the observed data and calibration of
+the whole stopping procedure.
+
 ## Questions to Resolve
 
 - What are the confirmed Canvas course, room, staffing, and assessment policies?
@@ -60,7 +69,7 @@ Both local website and slide projects render; assembled navigation and library a
 
 ## Confirmed Project Requirements
 
-Both courses use the Spring 2026 MATH 563 article-review or computational-study project, presentation/handout requirements, and two-peer assessment requirement. Prepare new course forms and scheduling links; MATH 563 dates remain a draft and MATH 574 dates remain TBD.
+MATH 574 uses the Spring 2026 MATH 563 article-review or computational-study project, presentation and handout requirements, and two-peer assessment requirement. Prepare the Spring 2027 forms and scheduling links. Dates remain TBD.
 
 ## End-of-Fall Preparation
 

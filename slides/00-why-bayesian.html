@@ -667,15 +667,92 @@ Course decks
 In this deck
 </h3>
 <div class="key-point">
-<p>Use the same data to estimate a response probability, quantify uncertainty, and predict the next response</p>
+<p>Update uncertainty about an unknown, then carry it into a prediction or calculation</p>
 </div>
 <ul>
+<li><a href="#/course-logistics">Course Logistics</a></li>
+<li><a href="#/why-bayesian">Why Bayesian?</a></li>
 <li><a href="#/a-small-clinical-trial">A Small Clinical Trial</a></li>
 <li><a href="#/three-inferential-viewpoints">Three Inferential Viewpoints</a></li>
 <li><a href="#/a-flat-prior-for-a-normal-mean">A Flat Prior for a Normal Mean</a></li>
+<li><a href="#/bayesian-quadrature">Bayesian Quadrature</a></li>
 <li><a href="#/the-course-ahead">The Course Ahead</a></li>
 </ul>
 </div></div>
+</section>
+
+<section>
+<section id="course-logistics" class="title-slide slide level1 center">
+<h1>Course Logistics</h1>
+<div class="key-point">
+<p>Start at the <a href="../">MATH 574 course website</a></p>
+</div>
+<ul>
+<li>Tuesdays and Thursdays, 11:25 AM–12:40 PM</li>
+<li>Room · To be announced</li>
+<li>Fred J. Hickernell · <a href="mailto:hickernell@illinoistech.edu" class="email">hickernell@illinoistech.edu</a> · <a href="../">Office hours and staffing</a></li>
+<li><a href="../pages/resources.html#required-textbook">Required textbook</a> · Agresti et al., <em>Foundations of Bayesian Statistics for Data Scientists: With R and Python</em></li>
+</ul>
+<p><a href="#/where-to-find-course-materials">Where to find course materials</a></p>
+</section>
+<section id="where-to-find-course-materials" class="slide level2">
+<h2>Where to find course materials</h2>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Course website
+</h3>
+<ul>
+<li><a href="../pages/schedule.html">Schedule</a> · Meeting dates and topics</li>
+<li><a href="../pages/slides.html">Slides</a> and <a href="../pages/notebooks.html">Notebooks</a></li>
+<li><a href="../pages/homework.html">Assignments</a> and <a href="../pages/project.html">Project</a></li>
+<li><a href="../pages/resources.html">Resources</a> and <a href="../pages/policies.html">Course policies</a></li>
+</ul>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Canvas
+</h3>
+<ul>
+<li>Submissions and grades</li>
+<li><a href="../pages/canvas.html">Course link pending</a></li>
+</ul>
+</div></div>
+<h3>
+Slide navigation
+</h3>
+<ul>
+<li>←/→ Change sections · ↑/↓ Move within a section</li>
+<li>Esc for the overview · «/» at the bottom to change decks</li>
+</ul>
+</section></section>
+<section id="why-bayesian" class="title-slide slide level1 center">
+<h1>Why Bayesian?</h1>
+<div class="main-message">
+<p>Use Bayes when you want a probability distribution for an unknown given what you’ve observed</p>
+</div>
+<ul>
+<li>Use a <span class="alert">prior</span> to state what you know or assume before seeing the data</li>
+<li>Update to a <span class="alert">posterior</span> that answers questions about the unknown, such as the probability that a response rate exceeds a benchmark</li>
+<li><span class="alert">Carry that uncertainty forward</span> into a prediction for the next patient or a calculation such as the integral of an unknown curve</li>
+<li><span class="alert">Check and revise</span> the model using predictions and sensitivity to assumptions</li>
+</ul>
+<p><a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al., Ch. 1</a> · Gelman et al., <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13">§1.1</a> and <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34">§1.10</a></p>
+<aside class="notes">
+<p>A posterior supports several questions from one fitted model. Agresti et al.&nbsp;(§§1.5.3 and 1.6) contrast the interpretations of posterior and confidence intervals and use posterior probabilities for parameter regions and future observations. In the trial we will estimate the response probability, ask how likely it is to exceed a threshold, and predict the next outcome while averaging over uncertainty in that probability. A posterior can also inform a choice when we specify the costs or benefits of different outcomes (§1.4.4). In quadrature the unknown is the whole curve, and we carry its posterior uncertainty into the integral.</p>
+<p>Gelman et al.&nbsp;(§1.1) frame the analysis as a cycle. Specify a joint model for what is observed and unknown, condition on the data, then check the model’s implications and sensitivity before revising it. When plausible assumptions give different answers, report how the conclusions vary (§1.10). In the trial each of the two priors gives a different next-patient prediction. In quadrature the assumed scale changes the interval width even though the estimate stays the same.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 
 <section>
@@ -781,7 +858,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="300b3040" class="cell" data-execution_count="1">
+<div id="f03016bb" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -828,7 +905,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:2%;">
 
 </div><div class="column" style="width:52%;">
-<div id="18a72d92" class="cell" data-execution_count="2">
+<div id="7a73de5d" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -900,7 +977,7 @@ L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:49%;">
-<div id="25eb1a81" class="cell" data-execution_count="3">
+<div id="8ffb70ca" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -948,7 +1025,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="89ae1c6e" class="cell" data-execution_count="4">
+<div id="41edf904" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -998,7 +1075,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="5e9cbfd9" class="cell" data-execution_count="5">
+<div id="611d6622" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1099,7 +1176,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="555d837c" class="cell" data-execution_count="6">
+<div id="65d0aaa5" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1334,8 +1411,12 @@ L(\theta; 8)=\varrho(8\mid\theta)
 </tr>
 </tbody>
 </table>
+<div class="key-point">
+<p>In this trial, both priors give about an <span class="math inline">\(88\%\)</span> posterior probability that the response rate exceeds <span class="math inline">\(0.60\)</span></p>
+</div>
 <aside class="notes">
 <p>The frequentist confidence interval answers a question about the reliability of a procedure over repetitions. The relative likelihood answers how strongly these data support one parameter value compared with another. It supplies neither a probability distribution for the parameter nor a decision rule on its own. The posterior answers probability questions about the parameter and future observations given the model and prior. Compare the two Beta priors as one check of sensitivity. Formal decisions also require a criterion, such as the relative costs of acting now and collecting more information.</p>
+<p>For the benchmark of <span class="math inline">\(0.60\)</span> used in the stopping example, ask for <span class="math inline">\(\Prob(\theta&gt;0.60\mid X=8)\)</span>. The two posteriors give about <span class="math inline">\(0.881\)</span> and <span class="math inline">\(0.876\)</span>, respectively. These are posterior probabilities about the response rate, distinct from the predictive probabilities for a single patient.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1502,13 +1583,13 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <ul>
 <li>Under the uniform prior, we predicted a <span class="math inline">\(0.75\)</span> chance of response for the next comparable patient</li>
 <li>Among patients with predictions near <span class="math inline">\(0.75\)</span>, how often do we observe a response?</li>
-<li>Do response rates differ across clinics treating comparable patients?</li>
+<li>If we simulate data from the fitted model, do we see as much variation across clinics as in the observed data?</li>
 </ul>
 <div class="key-point">
 <p>Use prediction to check the model and decide what to revise</p>
 </div>
 <aside class="notes">
-<p>Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient’s outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. If patients come from several clinics, compare the variation in response rates across clinics with what the common-<span class="math inline">\(\theta\)</span> model predicts. The aggregate response count alone omits the clinic information. Draw the course’s learning cycle on the board: question, model, prior, observations, posterior prediction, check, revision.</p>
+<p>Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient’s outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. For the clinic check, imagine we also have clinic-level counts. Draw a common <span class="math inline">\(\theta\)</span> from the posterior, simulate counts for the same clinic sizes, and compare a measure of between-clinic variation with the observed value. The aggregate response count alone omits the clinic information. Draw the course’s learning cycle on the board, from question and model through conditioning, checking, and revision. <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13">Gelman et al., §§1.1 and 6.3</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1547,6 +1628,211 @@ L(\theta; 8)=\varrho(8\mid\theta)
       }</style></aside>
 </section>
 
+<section>
+<section id="bayesian-quadrature" class="title-slide slide level1 center">
+<h1>Bayesian Quadrature</h1>
+<div class="key-point">
+<p>Exact values at a few points leave uncertainty about the curve between them</p>
+</div>
+<ul>
+<li><a href="#/a-prior-for-the-unknown-curve">A prior for the unknown curve</a></li>
+<li><a href="#/conditioning-gives-the-posterior-process">Conditioning gives the posterior process</a></li>
+<li><a href="#/the-posterior-mean-gives-the-trapezoidal-rule">The posterior mean gives the trapezoidal rule</a></li>
+<li><a href="#/the-posterior-kernel-gives-the-integral-variance">The posterior kernel gives the integral variance</a></li>
+<li><a href="#/prior-and-posterior-curves">Prior and posterior curves</a></li>
+<li><a href="#/three-evaluations-give-a-credible-interval">Three evaluations give a credible interval</a></li>
+</ul>
+</section>
+<section id="a-prior-for-the-unknown-curve" class="slide level2">
+<h2>A prior for the unknown curve</h2>
+<ul>
+<li>Want <span class="math inline">\(I=\int_0^1 F(x)\,\dif x\)</span> when evaluating the unknown <span class="math inline">\(F\)</span> is expensive</li>
+<li>Observe exact values <span class="math inline">\(y_i=F(x_i)\)</span> at <span class="math inline">\(0=x_0&lt;x_1&lt;\cdots&lt;x_n=1\)</span></li>
+</ul>
+<p>Use a zero-mean <span class="alert">Gaussian process</span> with an absolute-distance covariance kernel</p>
+<p><span class="math display">\[\begin{gather*}
+F\sim\GP(0,k), \qquad k(s,t)=\sigma^2(2-|s-t|), \qquad 0\le s,t\le 1
+\end{gather*}\]</span></p>
+<ul>
+<li>Covariance decreases with the distance between inputs</li>
+<li>The scale <span class="math inline">\(\sigma&gt;0\)</span> controls how much the function is expected to vary</li>
+</ul>
+<aside class="notes">
+<p>A Gaussian process means every finite collection of function values is jointly normal. Here <span class="math inline">\(F(x)=\sigma[W(x+2)-W(x)]\)</span> for standard Brownian motion <span class="math inline">\(W\)</span> on <span class="math inline">\([0,3]\)</span> has this covariance. The covariance between two Brownian increments is the length of their overlap, here <span class="math inline">\(2-|s-t|\)</span>. The prior pointwise variance is <span class="math inline">\(2\sigma^2\)</span> and the variance of <span class="math inline">\(F(t)-F(s)\)</span> is <span class="math inline">\(2\sigma^2|s-t|\)</span>. This is the kernel from the shared Bayesian quadrature notebook, with an explicit scale.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="conditioning-gives-the-posterior-process" class="slide level2">
+<h2>Conditioning gives the posterior process</h2>
+<p><span class="math display">\[\begin{gather*}
+\vY=(F(x_0),\ldots,F(x_n)), \qquad
+\mK_{ij}=k(x_i,x_j), \qquad
+\vk(x)=\bigl(k(x,x_0),\ldots,k(x,x_n)\bigr)^\top
+\end{gather*}\]</span></p>
+<p>Condition the joint Gaussian law of the function values and <span class="math inline">\(\vY\)</span> on <span class="math inline">\(\vY=\vy\)</span></p>
+<p><span class="math display">\[\begin{align*}
+F\mid\vY=\vy &amp;\sim \GP(m_*,k_*)\\
+m_*(x)&amp;=\vk(x)^\top\mK^{-1}\vy\\
+k_*(s,t)&amp;=k(s,t)-\vk(s)^\top\mK^{-1}\vk(t)
+\end{align*}\]</span></p>
+<div class="key-point">
+<p>At every observed node <span class="math inline">\(x_i\)</span>, the posterior mean is <span class="math inline">\(y_i\)</span> and the posterior variance is zero</p>
+</div>
+<aside class="notes">
+<p>Apply the multivariate normal conditioning formula to any finite set of prediction points and the observed nodes. The observation covariance is the Gram matrix <span class="math inline">\(\mK\)</span>, and <span class="math inline">\(\vk(x)\)</span> contains the covariances between <span class="math inline">\(F(x)\)</span> and the observations. At a node, <span class="math inline">\(\vk(x_i)^\top\)</span> is row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mK\)</span>. Multiplying by <span class="math inline">\(\mK^{-1}\)</span> selects that observation in the mean and cancels the prior covariance involving that node. In computation we solve a linear system instead of forming the inverse.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-posterior-mean-gives-the-trapezoidal-rule" class="slide level2">
+<h2>The posterior mean gives the trapezoidal rule</h2>
+<p>For <span class="math inline">\(x=L+u\)</span> in a panel <span class="math inline">\([L,R]=[x_{i-1},x_i]\)</span> of width <span class="math inline">\(h_i\)</span>, every <span class="math inline">\(k(x,x_j)\)</span> is affine in <span class="math inline">\(x\)</span></p>
+<p><span class="math display">\[\begin{align*}
+\vk(x)&amp;=(1-u/h_i)\vk(L)+(u/h_i)\vk(R)\\
+m_*(x)&amp;=(1-u/h_i)y_{i-1}+(u/h_i)y_i
+\end{align*}\]</span></p>
+<p>Integrate the mean line on each panel and add</p>
+<p><span class="math display">\[\begin{gather*}
+T:=\Ex(I\mid\vY=\vy)=\int_0^1 m_*(x)\,\dif x
+=\sum_{i=1}^n h_i\frac{y_{i-1}+y_i}{2}
+\end{gather*}\]</span></p>
+<div class="key-point">
+<p>The posterior mean of the integral is the <span class="alert">composite trapezoidal rule</span></p>
+</div>
+<aside class="notes">
+<p>The only kink in <span class="math inline">\(k(x,x_j)\)</span> is at <span class="math inline">\(x_j\)</span>. Since no node lies in the panel interior, <span class="math inline">\(\vk(x)\)</span> is a linear interpolation between <span class="math inline">\(\vk(L)\)</span> and <span class="math inline">\(\vk(R)\)</span>. The same interpolation holds after multiplication by <span class="math inline">\(\mK^{-1}\vy\)</span>, giving the line through the two posterior means at the endpoints. The argument applies to uneven panels as well.</p>
+<p>Diaconis (1988) discussed Sul’din’s result that a Wiener process prior gives the trapezoidal rule as the posterior mean of the integral. With exact observations at both endpoints, the absolute-distance kernel here gives the same piecewise linear posterior mean. <a href="https://statistics.stanford.edu/technical-reports/bayesian-numerical-analysis">Diaconis, <em>Bayesian Numerical Analysis</em>, Stanford technical report</a> · <a href="https://link.springer.com/article/10.1007/s11222-019-09902-z">Historical account, §2.3</a></p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-posterior-kernel-gives-the-integral-variance" class="slide level2">
+<h2>The posterior kernel gives the integral variance</h2>
+<p>For <span class="math inline">\(s=L+u\)</span> in a panel <span class="math inline">\([L,R]\)</span> of width <span class="math inline">\(h\)</span>, use the same interpolation</p>
+<p><span class="math display">\[\begin{align*}
+k_*(s,t)&amp;=k(s,t)-(1-u/h)k(L,t)-(u/h)k(R,t)\\
+&amp;=2\sigma^2\bigl(\min(u,v)-uv/h\bigr),\qquad t=L+v\in[L,R]
+\end{align*}\]</span></p>
+<p>Across panels <span class="math inline">\(k_*(s,t)=0\)</span>. Integrate each panel’s covariance to get its contribution</p>
+<p><span class="math display">\[\begin{gather*}
+\int_0^h\!\int_0^h 2\sigma^2\bigl(\min(u,v)-uv/h\bigr)\,\dif u\,\dif v
+=2\sigma^2(h^3/3-h^3/4)=\sigma^2 h^3/6
+\end{gather*}\]</span></p>
+<p><span class="math display">\[\begin{gather*}
+I\mid\vY=\vy\sim\Norm(T,s_I^2), \qquad s_I^2=\frac{\sigma^2}{6}\sum_{i=1}^n h_i^3
+\end{gather*}\]</span></p>
+<aside class="notes">
+<p>Outside <span class="math inline">\([L,R]\)</span>, <span class="math inline">\(k(s,t)\)</span> is affine in <span class="math inline">\(s\)</span> on this interval, so the interpolation subtracts it exactly. Within the panel, substitute the three absolute distances <span class="math inline">\(|u-v|\)</span>, <span class="math inline">\(v\)</span>, and <span class="math inline">\(h-v\)</span>. Simplifying with <span class="math inline">\(u+v-|u-v|=2\min(u,v)\)</span> gives the displayed covariance, a scaled Brownian bridge. Integrating the kernel over <span class="math inline">\([0,1]^2\)</span> gives the variance of the integral. Only the panels’ diagonal blocks contribute. The integral is Gaussian as the mean-square limit of Gaussian Riemann sums. See <a href="https://www.robots.ox.ac.uk/~mosb/public/pdf/6691/Hennig%20et%20al.%20-%202022%20-%20Probabilistic%20Numerics%20Computation%20as%20Machine%20Lea.pdf#page=99">Hennig, Osborne, and Kersting, <em>Probabilistic Numerics</em>, §11.1</a> for the closely related Wiener process derivation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="prior-and-posterior-curves" class="slide level2">
+<h2>Prior and posterior curves</h2>
+<p>Illustration on <span class="math inline">\([0,1]\)</span> with <span class="math inline">\(f(x)=e^{-10x^2}\)</span>, using only <span class="math inline">\(x=0,\ 1/2,\ 1\)</span> for the observations</p>
+<div class="columns">
+<div class="column" style="width:5%;">
+
+</div><div class="column" style="width:90%;">
+<div id="d0e3fe4a" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-8-output-1.svg" alt="Prior samples vary around the zero mean. After conditioning, the two samples and the straight-segment mean pass through the three observations. The smooth example function bends below much of the posterior mean."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:5%;">
+
+</div></div>
+<p>Dashed lines show draws at <span class="math inline">\(\sigma=1/2\)</span> · Posterior draws pass through all three observations</p>
+<aside class="notes">
+<p>Each prior draw can be turned into a posterior draw by adding <span class="math inline">\(\vk(x)^\top\mK^{-1}\)</span> times the difference between the observed values and the draw at the nodes. This correction gives the conditional mean and covariance derived above. The dotted function is drawn only to see what the example does between observations. The quadrature calculation uses only the three function values.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="three-evaluations-give-a-credible-interval" class="slide level2">
+<h2>Three evaluations give a credible interval</h2>
+<p>With values <span class="math inline">\(1,\ e^{-5/2},\ e^{-10}\)</span> and <span class="math inline">\(\sigma=1/2\)</span></p>
+<p><span class="math display">\[\begin{gather*}
+T=\tfrac14(1+2e^{-5/2}+e^{-10})\approx 0.291,\qquad
+s_I=1/\sqrt{96}\approx 0.102
+\end{gather*}\]</span></p>
+<div class="columns">
+<div class="column" style="width:5%;">
+
+</div><div class="column" style="width:90%;">
+<div id="f9db827c" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="00-why-bayesian_files/figure-revealjs/cell-9-output-1.svg" alt="The left panel shades the two trapezoids below the posterior mean and overlays the example function. The right panel shows the normal posterior for the integral, with its middle 95 percent shaded from 0.091 to 0.491 around the mean 0.291."></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:5%;">
+
+</div></div>
+<p>Shaded posterior probability <span class="math inline">\(=95\%\)</span>, with interval <span class="math inline">\(T\pm1.96\,s_I\approx[0.091,\ 0.491]\)</span></p>
+<p>Check using the error function <span class="math inline">\(\sqrt{\pi}\,\erf(\sqrt{10})/(2\sqrt{10})\approx 0.280\)</span></p>
+<aside class="notes">
+<p>The function has no elementary antiderivative. The error function is available here to check the result, and was not used to fit the GP or estimate the integral. The interval has 95% posterior probability under the kernel with this fixed scale. Doubling <span class="math inline">\(\sigma\)</span> leaves the trapezoidal estimate unchanged and doubles the interval width. We can return to how to choose the hyperparameter <span class="math inline">\(\sigma\)</span> when discussing prior specification. Ask the class where another evaluation would help most on a grid with unequal gaps. Under this model the largest gap contributes the most variance, and bisecting it replaces <span class="math inline">\(h^3\)</span> by <span class="math inline">\(2(h/2)^3=h^3/4\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
 <section>
 <section id="the-course-ahead" class="title-slide slide level1 center">
 <h1>The Course Ahead</h1>

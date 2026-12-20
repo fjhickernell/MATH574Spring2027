@@ -8,7 +8,7 @@ title: "Lecture Slides"
 
 | Deck | Main reading |
 |:---|:---|
-| 00 · [Why Bayesian?](../slides/00-why-bayesian.html) | Orientation; Efron–Hastie 2–4 |
+| 00 · [Why Bayesian?](../slides/00-why-bayesian.html) | Orientation, Agresti 1, Gelman et al. 1, Efron–Hastie 2–4 |
 | 01 · [Foundations](../slides/01-bayesian-foundations.html) | Chapter 1 |
 | 02 · [Proportions](../slides/02-proportions.html) | Chapter 2 |
 | 03 · [Means and Normal Models](../slides/03-means-and-normal-models.html) | Chapter 3 |
@@ -27,6 +27,6 @@ title: "Lecture Slides"
 - **Hierarchies are core:** exchangeability, partial pooling, and multilevel models retain the older syllabus's emphasis, including selected starred sections of Agresti.
 - **Theory supports interpretation:** joint and conditional distributions, large-sample behavior, and normal/Laplace approximations connect inference to its mathematical foundations.
 - **Computation serves modeling:** a short sampler/diagnostics primer accompanies early software use; the later computation deck explains the algorithms and revisits those models.
-- **Extensions are selective:** mixtures and fuller multivariate models supplement Agresti. Classification, missingness, networks, or a Gaussian-process illustration compete for the optional time rather than enlarging the course.
+- **Extensions are selective.** Mixtures and fuller multivariate models supplement Agresti. Classification, missingness, networks, and further Gaussian process applications compete for the optional time.
 - **Chapter sequence:** follows the [Agresti contents and preface](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf).
 - **Three-perspective framing:** follows Efron–Hastie's [*Computer Age Statistical Inference*](https://hastie.su.domains/CASI/), chapters 2–4.

@@ -8,6 +8,8 @@ The trial opening links to the response model, the three perspectives, and their
 
 ## Immediate Next Task
 
+Review the new course logistics, the explicit motivation for Bayesian inference, and the Gaussian process quadrature example in the opener. The example uses the shared notebook’s absolute-distance kernel to derive the trapezoidal rule and an integral credible interval for three evaluations of $e^{-10x^2}$ on $[0,1]$. Check how it fits the proposed introductory hour.
+
 Review the complete clinical trial sequence with the instructor, including the comparisons of the three perspectives, the second trial, and the stopping-rule example. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
 Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
@@ -60,7 +62,8 @@ the whole stopping procedure.
 ## Questions to Resolve
 
 - What are the confirmed Canvas course, room, staffing, and assessment policies?
-- Which optional extensions should use the limited time: mixtures/multivariate depth, selected Agresti chapter-7 applications, or a Gaussian-process illustration?
+- Which optional extensions should use the limited time: mixtures and multivariate models, selected Agresti chapter 7 applications, or further Gaussian process applications?
+- When discussing prior specification, consider returning to the quadrature example to show how to choose the kernel scale $\sigma$.
 - How much regular class time will examinations and project presentations require? Reduce the content budget accordingly.
 
 ## Definition of Done for the Head Start

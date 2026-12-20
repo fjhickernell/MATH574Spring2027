@@ -27,7 +27,9 @@
 - [x] Draft the clinical-trial opening and its frequentist and likelihood slides, with linked readings for all three perspectives.
 - [x] Draft the Bayesian trial slides and three-way comparison, including Bayes’ theorem, conjugate updating, credible intervals, and posterior prediction.
 - [x] Compare the three perspectives’ tradeoffs, pooling across two planned trials, and the effect of an interim stopping rule.
-- [ ] Review the complete clinical-trial opener with the instructor. [Opener notes](notes/NEXT.md#clinical-trial-opener).
+- [x] Answer why to use Bayesian inference, with links to the introductory readings by Agresti et al. and Gelman et al.
+- [x] Add opening course logistics and a visual derivation of Bayesian trapezoidal quadrature with a credible interval.
+- [ ] Review the introductory deck and its timing with the instructor. [Opener notes](notes/NEXT.md#immediate-next-task).
 - [ ] Review the proposed roadmap and develop the chapter outlines with the instructor.
 - [ ] Develop and review instructional decks and computational notebooks.
 

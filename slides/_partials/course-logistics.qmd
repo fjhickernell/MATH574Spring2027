@@ -1,0 +1,38 @@
+# Course Logistics
+
+::: {.key-point}
+Start at the [MATH 574 course website]({{< meta course_website >}})
+:::
+
+- {{< meta meeting_days >}}, {{< meta meeting_time >}}
+- Room · {{< meta meeting_room >}}
+- Fred J. Hickernell · <hickernell@illinoistech.edu> · [Office hours and staffing]({{< meta course_website >}})
+- [Required textbook](../pages/resources.html#required-textbook) · Agresti et al., *Foundations of Bayesian Statistics for Data Scientists: With R and Python*
+
+[Where to find course materials](#where-to-find-course-materials)
+
+## Where to find course materials
+
+::: {.columns}
+::: {.column width="47%"}
+<h3>Course website</h3>
+
+- [Schedule](../pages/schedule.html) · Meeting dates and topics
+- [Slides](../pages/slides.html) and [Notebooks](../pages/notebooks.html)
+- [Assignments](../pages/homework.html) and [Project](../pages/project.html)
+- [Resources](../pages/resources.html) and [Course policies](../pages/policies.html)
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
+<h3>Canvas</h3>
+
+- Submissions and grades
+- [Course link pending](../pages/canvas.html)
+:::
+:::
+
+<h3>Slide navigation</h3>
+
+- ←/→ Change sections · ↑/↓ Move within a section
+- Esc for the overview · «/» at the bottom to change decks

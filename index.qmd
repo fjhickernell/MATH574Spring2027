@@ -86,9 +86,11 @@ By the end of this course, students should be able to:
 
 [Why Bayesian? slides](slides/00-why-bayesian.html) · Orientation
 
+- Course logistics and where to find course materials
 - Learning from data, expressing uncertainty, and making predictions
 - Bayesian, frequentist, and Fisherian perspectives
 - Assumptions, interpretation, and a cycle of model criticism
+- Bayesian quadrature with a Gaussian process prior
 
 </details>
 
@@ -174,7 +176,7 @@ By the end of this course, students should be able to:
 - Bayes factors, predictive comparison, and model averaging
 - Robustness, sensitivity, and identifiable conclusions
 - Selected mixtures and multivariate models
-- Optional classification, missing-data, network, or Gaussian-process examples
+- Optional classification, missing-data, network, or further Gaussian process examples
 - An integrative analysis from question to model critique
 
 </details>

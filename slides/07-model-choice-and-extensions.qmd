@@ -82,7 +82,7 @@ Supplements retain advanced topics from the old syllabus
 ## Choose breadth deliberately
 
 - Select among classification, missing data, or network examples
-- A Gaussian-process illustration is optional and displaces another extension
+- Further Gaussian process applications can build on [Bayesian quadrature]({{< meta decks.d00.file >}}#bayesian-quadrature) in [{{< meta decks.d00.short_title >}}]({{< meta decks.d00.file >}})
 
 Selected Agresti 7.3–7.5; Reich–Ghosh or BDA supplements
 

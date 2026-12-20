@@ -45,14 +45,38 @@ include-after-body:
 <h3>In this deck</h3>
 
 ::: {.key-point}
-Use the same data to estimate a response probability, quantify uncertainty, and predict the next response
+Update uncertainty about an unknown, then carry it into a prediction or calculation
 :::
 
+- [Course Logistics](#course-logistics)
+- [Why Bayesian?](#why-bayesian)
 - [A Small Clinical Trial](#a-small-clinical-trial)
 - [Three Inferential Viewpoints](#three-inferential-viewpoints)
 - [A Flat Prior for a Normal Mean](#a-flat-prior-for-a-normal-mean)
+- [Bayesian Quadrature](#bayesian-quadrature)
 - [The Course Ahead](#the-course-ahead)
 :::
+:::
+
+{{< include _partials/course-logistics.qmd >}}
+
+# Why Bayesian? {#why-bayesian}
+
+::: {.main-message}
+Use Bayes when you want a probability distribution for an unknown given what you’ve observed
+:::
+
+- Use a [prior]{.alert} to state what you know or assume before seeing the data
+- Update to a [posterior]{.alert} that answers questions about the unknown, such as the probability that a response rate exceeds a benchmark
+- [Carry that uncertainty forward]{.alert} into a prediction for the next patient or a calculation such as the integral of an unknown curve
+- [Check and revise]{.alert} the model using predictions and sensitivity to assumptions
+
+[Agresti et al., Ch. 1](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5) · Gelman et al., [§1.1](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13) and [§1.10](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34)
+
+::: {.notes}
+A posterior supports several questions from one fitted model. Agresti et al. (§§1.5.3 and 1.6) contrast the interpretations of posterior and confidence intervals and use posterior probabilities for parameter regions and future observations. In the trial we will estimate the response probability, ask how likely it is to exceed a threshold, and predict the next outcome while averaging over uncertainty in that probability. A posterior can also inform a choice when we specify the costs or benefits of different outcomes (§1.4.4). In quadrature the unknown is the whole curve, and we carry its posterior uncertainty into the integral.
+
+Gelman et al. (§1.1) frame the analysis as a cycle. Specify a joint model for what is observed and unknown, condition on the data, then check the model's implications and sensitivity before revising it. When plausible assumptions give different answers, report how the conclusions vary (§1.10). In the trial each of the two priors gives a different next-patient prediction. In quadrature the assumed scale changes the interval width even though the estimate stays the same.
 :::
 
 # A Small Clinical Trial
@@ -662,8 +686,14 @@ In Efron and Hastie's 2016 edition, chapters 2–4 develop these emphases. Secti
 | Likelihood | Compare how well candidate values of $\theta$ explain the observed data | A support cutoff needs separate calibration to carry a coverage or error-rate guarantee |
 | Bayesian | Carry prior information into the analysis and average over uncertainty when predicting | Conclusions can be sensitive to the prior and model, especially with few observations |
 
+::: {.key-point}
+In this trial, both priors give about an $88\%$ posterior probability that the response rate exceeds $0.60$
+:::
+
 ::: {.notes}
 The frequentist confidence interval answers a question about the reliability of a procedure over repetitions. The relative likelihood answers how strongly these data support one parameter value compared with another. It supplies neither a probability distribution for the parameter nor a decision rule on its own. The posterior answers probability questions about the parameter and future observations given the model and prior. Compare the two Beta priors as one check of sensitivity. Formal decisions also require a criterion, such as the relative costs of acting now and collecting more information.
+
+For the benchmark of $0.60$ used in the stopping example, ask for $\Prob(\theta>0.60\mid X=8)$. The two posteriors give about $0.881$ and $0.876$, respectively. These are posterior probabilities about the response rate, distinct from the predictive probabilities for a single patient.
 :::
 
 ## Combining two planned trials
@@ -726,14 +756,14 @@ In the observed-data likelihood, the probability of stopping as observed, condit
 
 - Under the uniform prior, we predicted a $0.75$ chance of response for the next comparable patient
 - Among patients with predictions near $0.75$, how often do we observe a response?
-- Do response rates differ across clinics treating comparable patients?
+- If we simulate data from the fitted model, do we see as much variation across clinics as in the observed data?
 
 ::: {.key-point}
 Use prediction to check the model and decide what to revise
 :::
 
 ::: {.notes}
-Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient's outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. If patients come from several clinics, compare the variation in response rates across clinics with what the common-$\theta$ model predicts. The aggregate response count alone omits the clinic information. Draw the course's learning cycle on the board: question, model, prior, observations, posterior prediction, check, revision.
+Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient's outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. For the clinic check, imagine we also have clinic-level counts. Draw a common $\theta$ from the posterior, simulate counts for the same clinic sizes, and compare a measure of between-clinic variation with the observed value. The aggregate response count alone omits the clinic information. Draw the course's learning cycle on the board, from question and model through conditioning, checking, and revision. [Gelman et al., §§1.1 and 6.3](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13).
 :::
 
 # A Flat Prior for a Normal Mean
@@ -750,6 +780,237 @@ Both central 95% intervals are $[10.04,\ 13.96]$ to two decimals
 
 ::: {.notes}
 The sampling distribution of the mean is normal with mean $\mu$ and variance $\sigma^2/n$. Viewed as a function of $\mu$ at the observed mean, the normal likelihood has exactly the same width. A constant prior density on the whole real line is improper, but here its posterior is proper. This is also the limit of increasingly diffuse proper normal priors. For example, a $\Norm(0,100^2)$ prior gives posterior mean 11.9988 and standard deviation 0.99995. Ask students to give both readings of the interval. The frequentist procedure covers the fixed mean in 95% of repetitions, and the posterior assigns 95% probability to the observed interval. Both use the same unrounded normal quantile.
+:::
+
+# Bayesian Quadrature
+
+::: {.key-point}
+Exact values at a few points leave uncertainty about the curve between them
+:::
+
+- [A prior for the unknown curve](#a-prior-for-the-unknown-curve)
+- [Conditioning gives the posterior process](#conditioning-gives-the-posterior-process)
+- [The posterior mean gives the trapezoidal rule](#the-posterior-mean-gives-the-trapezoidal-rule)
+- [The posterior kernel gives the integral variance](#the-posterior-kernel-gives-the-integral-variance)
+- [Prior and posterior curves](#prior-and-posterior-curves)
+- [Three evaluations give a credible interval](#three-evaluations-give-a-credible-interval)
+
+## A prior for the unknown curve
+
+- Want $I=\int_0^1 F(x)\,\dif x$ when evaluating the unknown $F$ is expensive
+- Observe exact values $y_i=F(x_i)$ at $0=x_0<x_1<\cdots<x_n=1$
+
+Use a zero-mean [Gaussian process]{.alert} with an absolute-distance covariance kernel
+
+\begin{gather*}
+F\sim\GP(0,k), \qquad k(s,t)=\sigma^2(2-|s-t|), \qquad 0\le s,t\le 1
+\end{gather*}
+
+- Covariance decreases with the distance between inputs
+- The scale $\sigma>0$ controls how much the function is expected to vary
+
+::: {.notes}
+A Gaussian process means every finite collection of function values is jointly normal. Here $F(x)=\sigma[W(x+2)-W(x)]$ for standard Brownian motion $W$ on $[0,3]$ has this covariance. The covariance between two Brownian increments is the length of their overlap, here $2-|s-t|$. The prior pointwise variance is $2\sigma^2$ and the variance of $F(t)-F(s)$ is $2\sigma^2|s-t|$. This is the kernel from the shared Bayesian quadrature notebook, with an explicit scale.
+:::
+
+## Conditioning gives the posterior process
+
+\begin{gather*}
+\vY=(F(x_0),\ldots,F(x_n)), \qquad
+\mK_{ij}=k(x_i,x_j), \qquad
+\vk(x)=\bigl(k(x,x_0),\ldots,k(x,x_n)\bigr)^\top
+\end{gather*}
+
+Condition the joint Gaussian law of the function values and $\vY$ on $\vY=\vy$
+
+\begin{align*}
+F\mid\vY=\vy &\sim \GP(m_*,k_*)\\
+m_*(x)&=\vk(x)^\top\mK^{-1}\vy\\
+k_*(s,t)&=k(s,t)-\vk(s)^\top\mK^{-1}\vk(t)
+\end{align*}
+
+::: {.key-point}
+At every observed node $x_i$, the posterior mean is $y_i$ and the posterior variance is zero
+:::
+
+::: {.notes}
+Apply the multivariate normal conditioning formula to any finite set of prediction points and the observed nodes. The observation covariance is the Gram matrix $\mK$, and $\vk(x)$ contains the covariances between $F(x)$ and the observations. At a node, $\vk(x_i)^\top$ is row $i$ of $\mK$. Multiplying by $\mK^{-1}$ selects that observation in the mean and cancels the prior covariance involving that node. In computation we solve a linear system instead of forming the inverse.
+:::
+
+## The posterior mean gives the trapezoidal rule
+
+For $x=L+u$ in a panel $[L,R]=[x_{i-1},x_i]$ of width $h_i$, every $k(x,x_j)$ is affine in $x$
+
+\begin{align*}
+\vk(x)&=(1-u/h_i)\vk(L)+(u/h_i)\vk(R)\\
+m_*(x)&=(1-u/h_i)y_{i-1}+(u/h_i)y_i
+\end{align*}
+
+Integrate the mean line on each panel and add
+
+\begin{gather*}
+T:=\Ex(I\mid\vY=\vy)=\int_0^1 m_*(x)\,\dif x
+=\sum_{i=1}^n h_i\frac{y_{i-1}+y_i}{2}
+\end{gather*}
+
+::: {.key-point}
+The posterior mean of the integral is the [composite trapezoidal rule]{.alert}
+:::
+
+::: {.notes}
+The only kink in $k(x,x_j)$ is at $x_j$. Since no node lies in the panel interior, $\vk(x)$ is a linear interpolation between $\vk(L)$ and $\vk(R)$. The same interpolation holds after multiplication by $\mK^{-1}\vy$, giving the line through the two posterior means at the endpoints. The argument applies to uneven panels as well.
+
+Diaconis (1988) discussed Sul’din’s result that a Wiener process prior gives the trapezoidal rule as the posterior mean of the integral. With exact observations at both endpoints, the absolute-distance kernel here gives the same piecewise linear posterior mean. [Diaconis, *Bayesian Numerical Analysis*, Stanford technical report](https://statistics.stanford.edu/technical-reports/bayesian-numerical-analysis) · [Historical account, §2.3](https://link.springer.com/article/10.1007/s11222-019-09902-z)
+:::
+
+## The posterior kernel gives the integral variance
+
+For $s=L+u$ in a panel $[L,R]$ of width $h$, use the same interpolation
+
+\begin{align*}
+k_*(s,t)&=k(s,t)-(1-u/h)k(L,t)-(u/h)k(R,t)\\
+&=2\sigma^2\bigl(\min(u,v)-uv/h\bigr),\qquad t=L+v\in[L,R]
+\end{align*}
+
+Across panels $k_*(s,t)=0$. Integrate each panel’s covariance to get its contribution
+
+\begin{gather*}
+\int_0^h\!\int_0^h 2\sigma^2\bigl(\min(u,v)-uv/h\bigr)\,\dif u\,\dif v
+=2\sigma^2(h^3/3-h^3/4)=\sigma^2 h^3/6
+\end{gather*}
+
+\begin{gather*}
+I\mid\vY=\vy\sim\Norm(T,s_I^2), \qquad s_I^2=\frac{\sigma^2}{6}\sum_{i=1}^n h_i^3
+\end{gather*}
+
+::: {.notes}
+Outside $[L,R]$, $k(s,t)$ is affine in $s$ on this interval, so the interpolation subtracts it exactly. Within the panel, substitute the three absolute distances $|u-v|$, $v$, and $h-v$. Simplifying with $u+v-|u-v|=2\min(u,v)$ gives the displayed covariance, a scaled Brownian bridge. Integrating the kernel over $[0,1]^2$ gives the variance of the integral. Only the panels' diagonal blocks contribute. The integral is Gaussian as the mean-square limit of Gaussian Riemann sums. See [Hennig, Osborne, and Kersting, *Probabilistic Numerics*, §11.1](https://www.robots.ox.ac.uk/~mosb/public/pdf/6691/Hennig%20et%20al.%20-%202022%20-%20Probabilistic%20Numerics%20Computation%20as%20Machine%20Lea.pdf#page=99) for the closely related Wiener process derivation.
+:::
+
+## Prior and posterior curves
+
+Illustration on $[0,1]$ with $f(x)=e^{-10x^2}$, using only $x=0,\ 1/2,\ 1$ for the observations
+
+::: {.columns}
+::: {.column width="5%"}
+:::
+::: {.column width="90%"}
+
+```{python}
+#| echo: false
+#| fig-alt: "Prior samples vary around the zero mean. After conditioning, the two samples and the straight-segment mean pass through the three observations. The smooth example function bends below much of the posterior mean."
+import matplotlib.pyplot as plt
+import numpy as np
+from classlib.plots.colors import TOL_BRIGHT
+
+grid = np.linspace(0, 1, 257)
+node_indices = np.array([0, 128, 256])
+nodes = grid[node_indices]
+decay = 10
+scale = 0.5
+true_curve = np.exp(-decay * grid**2)
+values = true_curve[node_indices]
+prior_covariance = scale**2 * (2 - np.abs(grid[:, None] - grid[None, :]))
+cross_covariance = prior_covariance[:, node_indices]
+node_covariance = cross_covariance[node_indices, :]
+conditioning_weights = np.linalg.solve(node_covariance, cross_covariance.T).T
+
+rng = np.random.default_rng(574)
+prior_draws = np.linalg.cholesky(prior_covariance) @ rng.standard_normal((grid.size, 2))
+posterior_mean = conditioning_weights @ values
+posterior_draws = prior_draws + conditioning_weights @ (values[:, None] - prior_draws[node_indices])
+
+with plt.rc_context({"font.size": 16, "mathtext.fontset": "stix"}):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True, layout="constrained")
+    for ax, draws, title in zip(axes, (prior_draws, posterior_draws), ("Prior", "Posterior")):
+        ax.plot(grid, draws, "--", color=TOL_BRIGHT["green"], linewidth=1.8)
+        ax.set(title=title, xlabel="$x$", xticks=nodes, xticklabels=["0", "$1/2$", "1"])
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].plot(grid, np.zeros_like(grid), color=TOL_BRIGHT["blue"], linewidth=3, label="Prior mean")
+    axes[0].set_ylabel("$F(x)$")
+    axes[0].legend(loc="upper right", frameon=False, fontsize=13)
+    axes[1].plot(grid, true_curve, ":", color=TOL_BRIGHT["purple"], linewidth=2.8, label="Example function")
+    axes[1].plot(grid, posterior_mean, color=TOL_BRIGHT["blue"], linewidth=3, label="Posterior mean")
+    axes[1].scatter(nodes, values, color=TOL_BRIGHT["blue"], s=52, zorder=3, label="Exact evaluations")
+    axes[1].legend(loc="upper right", frameon=False, fontsize=13)
+    plt.show()
+```
+
+:::
+::: {.column width="5%"}
+:::
+:::
+
+Dashed lines show draws at $\sigma=1/2$ · Posterior draws pass through all three observations
+
+::: {.notes}
+Each prior draw can be turned into a posterior draw by adding $\vk(x)^\top\mK^{-1}$ times the difference between the observed values and the draw at the nodes. This correction gives the conditional mean and covariance derived above. The dotted function is drawn only to see what the example does between observations. The quadrature calculation uses only the three function values.
+:::
+
+## Three evaluations give a credible interval
+
+With values $1,\ e^{-5/2},\ e^{-10}$ and $\sigma=1/2$
+
+\begin{gather*}
+T=\tfrac14(1+2e^{-5/2}+e^{-10})\approx 0.291,\qquad
+s_I=1/\sqrt{96}\approx 0.102
+\end{gather*}
+
+::: {.columns}
+::: {.column width="5%"}
+:::
+::: {.column width="90%"}
+
+```{python}
+#| echo: false
+#| fig-alt: "The left panel shades the two trapezoids below the posterior mean and overlays the example function. The right panel shows the normal posterior for the integral, with its middle 95 percent shaded from 0.091 to 0.491 around the mean 0.291."
+from scipy.stats import norm
+
+widths = np.diff(nodes)
+trapezoid = np.sum(widths * (values[:-1] + values[1:]) / 2)
+integral_sd = scale * np.sqrt(np.sum(widths**3) / 6)
+integral_posterior = norm(loc=trapezoid, scale=integral_sd)
+lower, upper = integral_posterior.interval(0.95)
+density_grid = trapezoid + integral_sd * np.linspace(-3.5, 3.5, 351)
+interval_grid = np.linspace(lower, upper, 201)
+
+with plt.rc_context({"font.size": 16, "mathtext.fontset": "stix"}):
+    fig, (area, density) = plt.subplots(1, 2, figsize=(12, 3.65), layout="constrained")
+    for left in range(len(nodes) - 1):
+        panel = slice(left, left + 2)
+        area.fill_between(nodes[panel], values[panel], color=TOL_BRIGHT["blue"],
+                          alpha=0.19, edgecolor=TOL_BRIGHT["blue"], linewidth=1.3)
+    area.plot(grid, true_curve, ":", color=TOL_BRIGHT["purple"], linewidth=2.8, label="Example function")
+    area.plot(nodes, values, "o-", color=TOL_BRIGHT["blue"], linewidth=3, label="Posterior mean")
+    area.set(title="Area under the posterior mean", xlabel="$x$", ylabel="$F(x)$",
+             ylim=(0, 1.08), xticks=nodes, xticklabels=["0", "$1/2$", "1"])
+    area.legend(loc="upper right", frameon=False, fontsize=13)
+
+    density.plot(density_grid, integral_posterior.pdf(density_grid),
+                 color=TOL_BRIGHT["blue"], linewidth=3)
+    density.fill_between(interval_grid, integral_posterior.pdf(interval_grid),
+                         color=TOL_BRIGHT["blue"], alpha=0.22)
+    density.vlines(trapezoid, 0, integral_posterior.pdf(trapezoid),
+                   color=TOL_BRIGHT["blue"], linestyle="--", linewidth=1.8)
+    density.set(title="Posterior for the integral", xlabel="$I$", ylabel="Density",
+                ylim=(0, None), xticks=[lower, trapezoid, upper],
+                xticklabels=[f"{value:.3f}" for value in (lower, trapezoid, upper)])
+    for ax in (area, density):
+        ax.spines[["top", "right"]].set_visible(False)
+    plt.show()
+```
+
+:::
+::: {.column width="5%"}
+:::
+:::
+
+Shaded posterior probability $=95\%$, with interval $T\pm1.96\,s_I\approx[0.091,\ 0.491]$
+
+Check using the error function $\sqrt{\pi}\,\erf(\sqrt{10})/(2\sqrt{10})\approx 0.280$
+
+::: {.notes}
+The function has no elementary antiderivative. The error function is available here to check the result, and was not used to fit the GP or estimate the integral. The interval has 95% posterior probability under the kernel with this fixed scale. Doubling $\sigma$ leaves the trapezoidal estimate unchanged and doubles the interval width. We can return to how to choose the hyperparameter $\sigma$ when discussing prior specification. Ask the class where another evaluation would help most on a grid with unequal gaps. Under this model the largest gap contributes the most variance, and bisecting it replaces $h^3$ by $2(h/2)^3=h^3/4$.
 :::
 
 # The Course Ahead

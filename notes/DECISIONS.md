@@ -3,7 +3,7 @@
 - Follow the Fall 2026 Quarto course architecture without restructuring shared infrastructure.
 - Pin HickernellAcademicLib to the exact commit used by MATH 565 Fall 2026.
 - Use the Spring 2026 MATH 563 outline as a content model rather than copying semester-specific materials.
-- Keep detailed scope provisional while balancing Bayesian inference, modeling, computation, and criticism; Gaussian processes remain optional.
+- Balance Bayesian inference, modeling, computation, and criticism. Use Bayesian quadrature as a Gaussian process illustration in the opener. Further Gaussian process applications are optional.
 - Classlib and the test archive are definite Spring teaching submodules and are initialized at published pins matching MATH 565 Fall 2026. QMCPy is also initialized and pinned.
 
 - Assume Tuesday/Thursday meetings for both Spring courses, times and rooms TBD. Use the Illinois Tech Registrar academic calendar checked September 18, 2026. MATH 563 mock schedule preserves the 2026 pacing; every course deadline and test date remains tentative.

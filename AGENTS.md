@@ -16,6 +16,23 @@ The December transition reviewed the Fall2026 Teaching instructions, author work
 
 The definite teaching dependencies are HickernellAcademicLib at `classlib/`, QMCSoftware/QMCPy at `qmcpy/`, and HickernellTestArchive at `assets/tests/archive/`; all three are initialized and pinned. Use exact published commits, initialize recursively, keep QMCPy and the test archive read-only, and validate local and CI builds with the recorded pins. QMCSoftware uses the `develop` branch for deliberate version selection; routine builds never advance dependency pointers.
 
+### Private Obsidian references
+
+Before substantive work on the opening weeks, lecture delivery, recordings,
+Canvas, or course-site announcements, read **Teaching → Spring 2027 Lecture
+Launch** in the instructor’s Obsidian vault. It contains the current
+preparation plan, Canvas/Panopto/Zoom technical notes, and draft student notices.
+Verify live section details before applying the plan or publishing anything.
+
+When drafting or revising mathematical lectures, explanations, or assessments,
+consult **Reference → Mathematical Writing and Lean Pilot**, especially the
+cold-reader checklist. The Lean pilot is optional and is not a course dependency.
+
+On Fred’s Macs these notes are in the iCloud ObsidianVault. Use them as private
+reference only: do not copy private context into these repositories, the
+rendered course sites, or student communications. If the vault is not accessible,
+say so rather than guessing what the notes say.
+
 ## Content and Validation
 
 Read the pinned shared webpage or slide style guide before substantial presentation work. Keep local documents limited to course-specific decisions. All logistics and assessment policies remain provisional until verified. Link notebooks only after execution validation and instructor review.

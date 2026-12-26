@@ -10,6 +10,7 @@
   <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Fred J. Hickernell">
+  <meta name="dcterms.date" content="2026-12-26">
   <title>MATH 574 — Spring 2027</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -522,7 +523,7 @@
   </script>
   <script id="course-website-meta" type="application/json">
   {
-    "course_website": "../",
+    "course_website": "https://fjhickernell.github.io/MATH574Spring2027/",
     "deck_title": ""
   }
   </script>
@@ -625,14 +626,27 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#004b80">
+  <style>
+  .reveal #course-map a.current-deck {
+    color: var(--header-blue);
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+  </style>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const link = document.querySelector("#title-slide .course-website a");
+    if (link) link.textContent = "MATH 574 course website";
+  });
+  </script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#f5f7fb" data-background-image="../classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" class="quarto-title-block center">
+<section id="title-slide" data-background-color="#f5f7fb" data-background-image="https://fjhickernell.github.io/MATH574Spring2027/classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" style="max-width: 58%;" class="quarto-title-block center">
   <h1 class="title">MATH 574 — Spring 2027</h1>
-  <p class="subtitle"><span class="deck-title">Why Bayesian?</span><br> <span class="deck-meta">Eight responses in ten patients<br>What chance of response next?</span><br> <span class="deck-meta"><a href="https://hastie.su.domains/CASI/">Efron &amp; Hastie</a>, Chs. 2–4<br> <a href="https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036">Casella &amp; Berger</a>, §§7.2.2 and 9.2.1<br> <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al.</a>, §§2.1–2.3</span></p>
+  <p class="subtitle"><span class="deck-title">Why Bayesian?</span><br> <span class="deck-meta"><a href="https://hastie.su.domains/CASI/">Efron &amp; Hastie</a>, Chs. 2–4<br> <a href="https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036">Casella &amp; Berger</a>, §§7.2.2 and 9.2.1<br> <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al.</a>, §§2.1–2.3</span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -642,6 +656,7 @@ Fred J. Hickernell
 </div>
 </div>
 
+  <p class="date">December 26, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center">
 <h1>Course Map</h1>
@@ -670,78 +685,49 @@ In this deck
 <p>Update uncertainty about an unknown, then carry it into a prediction or calculation</p>
 </div>
 <ul>
-<li><a href="#/course-logistics">Course Logistics</a></li>
-<li><a href="#/why-bayesian">Why Bayesian?</a></li>
+<li><a href="#/accommodations-for-the-first-few-weeks">Accommodations for the First Few Weeks</a></li>
+<li><a href="#/bayesian-computational-statistics">Bayesian Computational Statistics</a></li>
 <li><a href="#/a-small-clinical-trial">A Small Clinical Trial</a></li>
+<li><a href="#/course-logistics">Course Logistics</a></li>
 <li><a href="#/three-inferential-viewpoints">Three Inferential Viewpoints</a></li>
-<li><a href="#/a-flat-prior-for-a-normal-mean">A Flat Prior for a Normal Mean</a></li>
 <li><a href="#/bayesian-quadrature">Bayesian Quadrature</a></li>
-<li><a href="#/the-course-ahead">The Course Ahead</a></li>
+<li><a href="#/terms-to-know">Terms to Know</a></li>
+<li><a href="#/big-ideas">Big Ideas</a></li>
 </ul>
 </div></div>
 </section>
 
-<section>
-<section id="course-logistics" class="title-slide slide level1 center">
-<h1>Course Logistics</h1>
+<section id="accommodations-for-the-first-few-weeks" class="title-slide slide level1 center">
+<h1>Accommodations for the First Few Weeks</h1>
+<p>For personal reasons that I will explain in the first lecture</p>
+<ul>
+<li><span class="alert">Week 1</span> — I’ll prerecord the lectures</li>
+<li><span class="alert">Week 2</span> — I’ll give the lectures online</li>
+</ul>
 <div class="key-point">
-<p>Start at the <a href="../">MATH 574 course website</a></p>
+<p>All arrangements are <span class="alert">subject to change</span></p>
+<p>I’ll send announcements via <span class="alert">Canvas</span></p>
 </div>
-<ul>
-<li>Tuesdays and Thursdays, 11:25 AM–12:40 PM</li>
-<li>Room · To be announced</li>
-<li>Fred J. Hickernell · <a href="mailto:hickernell@illinoistech.edu" class="email">hickernell@illinoistech.edu</a> · <a href="../">Office hours and staffing</a></li>
-<li><a href="../pages/resources.html#required-textbook">Required textbook</a> · Agresti et al., <em>Foundations of Bayesian Statistics for Data Scientists: With R and Python</em></li>
-</ul>
-<p><a href="#/where-to-find-course-materials">Where to find course materials</a></p>
 </section>
-<section id="where-to-find-course-materials" class="slide level2">
-<h2>Where to find course materials</h2>
-<div class="columns">
-<div class="column" style="width:47%;">
-<h3>
-Course website
-</h3>
-<ul>
-<li><a href="../pages/schedule.html">Schedule</a> · Meeting dates and topics</li>
-<li><a href="../pages/slides.html">Slides</a> and <a href="../pages/notebooks.html">Notebooks</a></li>
-<li><a href="../pages/homework.html">Assignments</a> and <a href="../pages/project.html">Project</a></li>
-<li><a href="../pages/resources.html">Resources</a> and <a href="../pages/policies.html">Course policies</a></li>
-</ul>
-</div><div class="column" style="width:6%;">
 
-</div><div class="column" style="width:47%;">
-<h3>
-Canvas
-</h3>
+<section id="bayesian-computational-statistics" class="title-slide slide level1 center">
+<h1>Bayesian Computational Statistics</h1>
+<p><span class="alert">Statistics</span> — Use data from a sample to draw conclusions about a population</p>
 <ul>
-<li>Submissions and grades</li>
-<li><a href="../pages/canvas.html">Course link pending</a></li>
+<li>What can a small trial tell us about the response rate among comparable patients?</li>
 </ul>
-</div></div>
-<h3>
-Slide navigation
-</h3>
+<p><span class="alert">Bayesian</span> — Use the data to update a prior belief</p>
 <ul>
-<li>←/→ Change sections · ↑/↓ Move within a section</li>
-<li>Esc for the overview · «/» at the bottom to change decks</li>
+<li>How does the trial change the probability we assign to a response rate above <span class="math inline">\(60\%\)</span>?</li>
 </ul>
-</section></section>
-<section id="why-bayesian" class="title-slide slide level1 center">
-<h1>Why Bayesian?</h1>
-<div class="main-message">
-<p>Use Bayes when you want a probability distribution for an unknown given what you’ve observed</p>
-</div>
+<p><span class="alert">Computational</span> – Bayesian inference often requires numerical methods</p>
 <ul>
-<li>Use a <span class="alert">prior</span> to state what you know or assume before seeing the data</li>
-<li>Update to a <span class="alert">posterior</span> that answers questions about the unknown, such as the probability that a response rate exceeds a benchmark</li>
-<li><span class="alert">Carry that uncertainty forward</span> into a prediction for the next patient or a calculation such as the integral of an unknown curve</li>
-<li><span class="alert">Check and revise</span> the model using predictions and sensitivity to assumptions</li>
+<li>Draw many response rates from the updated distribution</li>
+<li>Estimate the probability by the fraction of draws above <span class="math inline">\(60\%\)</span></li>
 </ul>
-<p><a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al., Ch. 1</a> · Gelman et al., <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13">§1.1</a> and <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34">§1.10</a></p>
 <aside class="notes">
-<p>A posterior supports several questions from one fitted model. Agresti et al.&nbsp;(§§1.5.3 and 1.6) contrast the interpretations of posterior and confidence intervals and use posterior probabilities for parameter regions and future observations. In the trial we will estimate the response probability, ask how likely it is to exceed a threshold, and predict the next outcome while averaging over uncertainty in that probability. A posterior can also inform a choice when we specify the costs or benefits of different outcomes (§1.4.4). In quadrature the unknown is the whole curve, and we carry its posterior uncertainty into the integral.</p>
-<p>Gelman et al.&nbsp;(§1.1) frame the analysis as a cycle. Specify a joint model for what is observed and unknown, condition on the data, then check the model’s implications and sensitivity before revising it. When plausible assumptions give different answers, report how the conclusions vary (§1.10). In the trial each of the two priors gives a different next-patient prediction. In quadrature the assumed scale changes the interval width even though the estimate stays the same.</p>
+<p>Start with the last word of the course title. We observe a few patients and want to learn about a larger group of comparable patients receiving the same treatment. Before the trial, how likely do we think it is that more than 60% of that group would respond? After the trial, we can ask the same question using the updated distribution, called the posterior.</p>
+<p>In our small trial we can calculate this probability directly. For a more complicated model, we may need simulation. Each draw represents a possible value of the population response rate. The fraction above 60% estimates the posterior probability that the rate exceeds that benchmark.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -759,7 +745,18 @@ Slide navigation
 <section id="a-small-clinical-trial" class="title-slide slide level1 center">
 <h1>A Small Clinical Trial</h1>
 <div class="columns">
-<div class="column" style="width:56%;">
+<div class="column" style="width:47%;">
+<ul>
+<li><a href="#/a-model-for-the-response-count">A model for the response count</a></li>
+<li><a href="#/frequentist-view-of-repeated-trials">Frequentist view of repeated trials</a></li>
+<li><a href="#/likelihood-perspective">Likelihood perspective</a></li>
+<li><a href="#/bayesian-perspective">Bayesian perspective</a></li>
+<li><a href="#/clinical-trial-comparison">Compare the three perspectives</a></li>
+<li><a href="#/why-bayesian">Why Bayesian?</a></li>
+</ul>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
 <p>In a hypothetical trial, <span class="math inline">\(n=10\)</span> patients receive the same treatment (limited budget and time)</p>
 <p>Before the trial, we define what counts as a response at two weeks</p>
 <div class="key-point">
@@ -773,21 +770,6 @@ Three questions for each perspective
 <li>How uncertain is that estimate?</li>
 <li>What chance of response would we give the next comparable patient?</li>
 </ol>
-</div><div class="column" style="width:6%;">
-
-</div><div class="column" style="width:38%;">
-<h3>
-Contents
-</h3>
-<p><a href="#/a-model-for-the-response-count">Response model</a></p>
-<ul>
-<li><a href="#/frequentist-view-of-repeated-trials">Frequentist</a> · Repeated trials</li>
-<li><a href="#/likelihood-perspective">Likelihood</a> · Support from the data</li>
-<li><a href="#/bayesian-perspective">Bayesian</a> · Prior and data</li>
-<li><a href="#/clinical-trial-comparison">Comparison</a></li>
-<li><a href="#/combining-two-planned-trials">A second trial</a></li>
-</ul>
-<p><a href="#/title-slide">Readings on the title slide</a></p>
 </div></div>
 <aside class="notes">
 <p>Ask for a quick show of hands for a prediction of 80% and for a lower prediction. Keep the reasons on the board. This single-arm example estimates a response probability under treatment. A comparative treatment effect would require additional evidence. Each analysis uses the same data and sampling model and answers all three questions.</p>
@@ -805,11 +787,8 @@ Contents
           display:block!important;
       }</style></aside>
 </section>
-<section class="slide level2">
-
-<h3 id="a-model-for-the-response-count">
-A model for the response count
-</h3>
+<section id="a-model-for-the-response-count" class="slide level2">
+<h2>A model for the response count</h2>
 <ul>
 <li><span class="math inline">\(Y_i=1\)</span> if patient <span class="math inline">\(i\)</span> responds and <span class="math inline">\(Y_i=0\)</span> otherwise</li>
 <li><span class="math inline">\(\theta=\Ex(Y)\)</span> is the common response probability for comparable patients receiving this treatment</li>
@@ -858,7 +837,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="f6edc49a" class="cell" data-execution_count="1">
+<div id="80d65da1" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -905,7 +884,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:2%;">
 
 </div><div class="column" style="width:52%;">
-<div id="04b381f6" class="cell" data-execution_count="2">
+<div id="90d70d44" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -977,7 +956,7 @@ L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:49%;">
-<div id="70d0076b" class="cell" data-execution_count="3">
+<div id="857ab18c" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1025,7 +1004,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="8f76e773" class="cell" data-execution_count="4">
+<div id="ec8370ed" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1075,7 +1054,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="6eeee28f" class="cell" data-execution_count="5">
+<div id="342af726" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1176,7 +1155,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="89dc9819" class="cell" data-execution_count="6">
+<div id="299c1c01" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1266,6 +1245,55 @@ L(\theta; 8)=\varrho(8\mid\theta)
           display:block!important;
       }</style></aside>
 </section>
+<section class="slide level2">
+
+<h3 id="predicting-two-responses">What is the chance that neither of the next two patients responds?</h3>
+<p>For two comparable patients, the probability of two nonresponses given <span class="math inline">\(\theta\)</span> is <span class="math inline">\((1-\theta)^2\)</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">How we predict</th>
+<th style="text-align: left;">Probability of two nonresponses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Plug in the sample proportion</td>
+<td style="text-align: left;"><span class="math inline">\((1-0.80)^2=4\%\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plug in the posterior mean under the uniform prior</td>
+<td style="text-align: left;"><span class="math inline">\((1-0.75)^2=6.25\%\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Average over the posterior under the same prior</td>
+<td style="text-align: left;"><span class="math inline">\(\Ex\bigl[(1-\theta)^2\mid X=8\bigr]=1/13\approx 7.69\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="key-point">
+<p>Both patients share the same unknown rate. <span class="alert">Uncertainty about that rate</span> raises the chance of two nonresponses above <span class="math inline">\(6.25\%\)</span></p>
+</div>
+<aside class="notes">
+<p>Keep the posterior mean fixed at 0.75 to isolate the effect of uncertainty. For one patient the prediction is linear in <span class="math inline">\(\theta\)</span>. For two, the average of the square is the square of the average plus the variance. Under the <span class="math inline">\(\Beta(9,3)\)</span> posterior the variance is <span class="math inline">\(9\cdot 3/(12^2\cdot 13)\)</span>, so <span class="math inline">\(1/16+9\cdot 3/(12^2\cdot 13)=1/13\)</span>. Under the optimistic prior the corresponding probability is <span class="math inline">\(1/12\)</span>.</p>
+<p>The two outcomes are independent given <span class="math inline">\(\theta\)</span>. After averaging over the posterior, learning that the first patient did not respond lowers the predicted response probability for the second from <span class="math inline">\(9/12\)</span> to <span class="math inline">\(9/13\)</span>. Equivalently, the chance of two nonresponses is <span class="math inline">\((3/12)(4/13)\)</span>. Ask which calculation students would use to plan for the possibility that neither patient responds.</p>
+<p>Frequentist methods can also account for estimation uncertainty, for example by calibrating prediction intervals for the count in a future sample. Here the posterior gives a probability for each possible future count using the same model and prior as our estimate of <span class="math inline">\(\theta\)</span>. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al., §§1.6.3 and 2.3.6</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="clinical-trial-comparison" class="slide level2">
 <h2>Compare the three perspectives</h2>
 <table class="caption-top">
@@ -1317,6 +1345,475 @@ L(\theta; 8)=\varrho(8\mid\theta)
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="why-bayesian" class="slide level2">
+<h2>Why Bayesian?</h2>
+<div class="main-message">
+<p>Eight of ten patients responded. Should we fund a larger trial?</p>
+</div>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Frequentist
+</h3>
+<p>If the response rate is <span class="math inline">\(60\%\)</span>, how often would at least eight of ten patients respond?</p>
+<p><span class="math inline">\(16.7\%\)</span> of repeated trials</p>
+<div class="key-point">
+<p><span class="alert">Control false starts</span> across trials</p>
+<p>To keep the chance of funding a treatment with a rate of <span class="math inline">\(60\%\)</span> or less below <span class="math inline">\(5\%\)</span>, require at least nine responses</p>
+<p><span class="alert">Wait</span> — We observed eight</p>
+</div>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Bayesian
+</h3>
+<p>Given eight responses, how likely is it that the response rate exceeds <span class="math inline">\(60\%\)</span>?</p>
+<p><span class="math inline">\(88.1\%\)</span> with a uniform prior</p>
+<div class="key-point">
+<p><span class="alert">Weigh the costs</span> of this decision</p>
+<p>If a false start costs four times as much as missing a promising treatment, require an <span class="math inline">\(80\%\)</span> chance of beating the benchmark</p>
+<p><span class="alert">Proceed</span> — <span class="math inline">\(88.1\%\)</span> clears that threshold</p>
+</div>
+</div></div>
+<p><a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al., §§1.1, 1.4 and 1.6</a> · <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13">Gelman et al., §1.1</a></p>
+<aside class="notes">
+<p>Ask the class what each percentage describes. Let <span class="math inline">\(\theta\)</span> be the response probability for comparable patients and <span class="math inline">\(X\)</span> the number who respond. Under independent responses given <span class="math inline">\(\theta\)</span>, the frequentist calculation is <span class="math inline">\(\Prob_{0.60}(X\ge 8)=0.1673\)</span>. This is the one-sided <span class="math inline">\(p\)</span>-value for testing <span class="math inline">\(\theta\le 0.60\)</span> against <span class="math inline">\(\theta&gt;0.60\)</span>. It also tells us how often a rule that advances at eight or more responses would advance at the benchmark. If we want to limit false starts to 5% across repetitions, we would require at least nine responses. That rule advances only 4.6% of the time at the benchmark.</p>
+<p>For a decision about this treatment, we may want the probability that the rate exceeds the benchmark. With a uniform prior on <span class="math inline">\(\theta\)</span>, the data give a <span class="math inline">\(\Beta(9,3)\)</span> posterior and <span class="math inline">\(\Prob(\theta&gt;0.60\mid X=8)=0.8811\)</span>. The 80% threshold is illustrative. Suppose funding an unpromising treatment costs four units and passing up a promising one costs one. At posterior probability <span class="math inline">\(p\)</span> of exceeding the benchmark, the expected losses are <span class="math inline">\(4(1-p)\)</span> for funding and <span class="math inline">\(p\)</span> for passing. Funding has the smaller expected loss when <span class="math inline">\(p&gt;0.80\)</span>. At equality either choice has the same expected loss.</p>
+<p>We can use both approaches. Under the uniform prior, seven responses give a posterior probability of 70.4% and eight give 88.1%. The probability increases with the count, so the 80% rule advances at eight or more responses. The frequentist calculation tells us that this Bayesian rule would fund a larger trial 16.7% of the time at the benchmark. If we also need the 5% limit, a 95% posterior threshold would require nine responses and give a 4.6% false-start rate at the benchmark.</p>
+<p>What if previous evidence points to a response rate near 50%? A <span class="math inline">\(\Beta(10,10)\)</span> prior gives a <span class="math inline">\(\Beta(18,12)\)</span> posterior and a 51.0% chance of exceeding 60%. That changes the decision. Bayes gives us a way to incorporate earlier evidence and see which assumptions matter. Ask whether the earlier patients and treatments were sufficiently comparable to justify that prior. We will also <a href="#/how-would-you-check-your-prediction">check the model</a> against new observations. <a href="https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34">Gelman et al., §1.10</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="course-logistics" class="title-slide slide level1 center">
+<h1>Course Logistics</h1>
+<ul>
+<li><a href="#/diagnostic-quiz">Diagnostic quiz</a></li>
+<li><a href="#/what-is-where">What is where?</a></li>
+<li><a href="#/why-participate">Why participate?</a></li>
+<li><a href="#/from-calculation-aids-to-ai">From calculation aids to AI</a></li>
+<li><a href="#/using-ai-well">Using AI well</a></li>
+</ul>
+</section>
+<section id="diagnostic-quiz" class="slide level2">
+<h2>Diagnostic quiz</h2>
+<div class="key-point">
+<p>The <span class="alert">diagnostic quiz</span> will help us decide what to review as we begin the course</p>
+</div>
+<p>I’ll post the instructions and due date when the quiz is ready</p>
+</section>
+<section id="what-is-where" class="slide level2">
+<h2>What is where?</h2>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Navigating these slides
+</h3>
+<ul>
+<li>The <a href="#/course-map">Course Map</a> links to every deck and the main sections of this deck</li>
+<li><span class="controls nav-control-sample" aria-label="Previous section"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-right" aria-label="Next section"><span class="controls-arrow" aria-hidden="true"></span></span> change sections</li>
+<li><span class="controls nav-control-sample nav-control-sample-up" aria-label="Previous slide"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-down" aria-label="Next slide"><span class="controls-arrow" aria-hidden="true"></span></span> move within a section</li>
+<li><span class="deck-nav-sample" aria-label="Previous deck">«</span> and <span class="deck-nav-sample" aria-label="Next deck">»</span> change decks</li>
+<li><span class="slide-menu-button nav-menu-sample" aria-label="Slide menu"><span class="fas fa-bars" aria-hidden="true"></span></span> opens the slide menu · <kbd>Esc</kbd> shows the overview</li>
+</ul>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Course materials
+</h3>
+<ul>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/">MATH 574 course website</a>
+<ul>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/">Welcome</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/#course-roadmap">Course outline</a></li>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/schedule.html">Schedule</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/slides.html">Slides</a></li>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/homework.html">Assignments</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/project.html">Project</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/tests.html">Tests</a></li>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/resources.html">Resources</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/notebooks.html">Notebooks</a></li>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/policies.html">Course policies</a></li>
+</ul></li>
+<li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/canvas.html">Canvas information</a></li>
+<li><a href="https://github.com/fjhickernell/MATH574Spring2027">Course repository</a></li>
+</ul>
+</div></div>
+</section>
+<section id="why-participate" class="slide level2" data-state="goldborder">
+<h2>Why participate?</h2>
+<ul>
+<li>Ask questions that reveal hidden assumptions or missing steps</li>
+<li>Hear a question you would never have thought to ask</li>
+<li>Explain your reasoning and see where a classmate takes a different approach</li>
+<li>Help shape the discussion by sharing a question in class or online</li>
+</ul>
+<div class="key-point">
+<p>If eight of ten patients respond to a treatment, what would you ask before predicting the next patient’s response?</p>
+</div>
+</section>
+<section id="from-calculation-aids-to-ai" class="slide level2">
+<h2>From calculation aids to AI</h2>
+<style>
+.computing-timeline {
+  --timeline-blue: #007acc;
+  --timeline-gold: #f39c34;
+  --timeline-teal: #0f8b8d;
+  --timeline-ink: #183447;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 11rem);
+  column-gap: 0.55rem;
+  row-gap: 1.45rem;
+  margin: 2.5rem 0 0;
+}
+.computing-timeline-path {
+  position: absolute;
+  top: 8.25rem;
+  left: 0.7rem;
+  right: 0.7rem;
+  z-index: 0;
+  width: calc(100% - 1.4rem);
+  height: 21.7rem;
+  overflow: visible;
+  pointer-events: none;
+}
+.computing-timeline-path path {
+  fill: none;
+  stroke: url(#computing-path-gradient);
+  stroke-width: 0.28rem;
+  vector-effect: non-scaling-stroke;
+}
+.computing-milestone {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  text-align: center;
+  color: var(--timeline-ink);
+  font-size: 0.64em;
+  line-height: 1.08;
+  height: 11rem;
+  box-sizing: border-box;
+}
+.computing-row-2 {
+  grid-row: 2;
+  align-self: start;
+  padding-top: 6.3rem;
+}
+.computing-row-3 {
+  grid-row: 3;
+  align-self: start;
+  padding-top: 5.55rem;
+}
+.computing-milestone::after {
+  content: "";
+  position: absolute;
+  top: 7.85rem;
+  left: calc(50% - 0.54rem);
+  width: 0.72rem;
+  height: 0.72rem;
+  margin: 0;
+  border: 0.18rem solid white;
+  border-radius: 50%;
+  background: var(--timeline-blue);
+  box-shadow: 0 0 0 0.08rem var(--timeline-blue);
+}
+.computing-row-2::after {
+  top: 5.1rem;
+  background: var(--timeline-gold);
+  box-shadow: 0 0 0 0.08rem var(--timeline-gold);
+}
+.computing-row-3::after {
+  top: 4.36rem;
+  background: var(--timeline-teal);
+  box-shadow: 0 0 0 0.08rem var(--timeline-teal);
+}
+.computing-year {
+  display: block;
+  color: var(--timeline-blue);
+  font-size: 1.22em;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+.computing-row-2 .computing-year {
+  color: #a85b00;
+}
+.computing-row-3 .computing-year {
+  color: #087174;
+}
+.computing-label {
+  display: block;
+  margin-top: 0.12rem;
+  font-weight: 650;
+}
+.computing-detail {
+  display: block;
+  margin-top: 0.1rem;
+  color: #506572;
+  font-size: 0.88em;
+}
+.computing-hidden-figures img {
+  width: 3.4rem;
+  height: 2.5rem;
+  margin: 0.08rem auto 0;
+  border-radius: 0.25rem;
+  object-fit: cover;
+  object-position: 50% 27%;
+  filter: grayscale(100%);
+}
+.computing-hidden-figures .computing-detail {
+  margin-top: 0.02rem;
+  font-size: 0.72em;
+}
+.computing-timeline-note {
+  margin-top: 4.7rem;
+  color: #5f6f79;
+  font-size: 0.64em;
+  text-align: right;
+}
+.computing-software {
+  position: absolute;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 0.16rem 0.32rem;
+  border-bottom: 0.12rem solid #9a72b0;
+  background: white;
+  color: #5f3d78;
+  font-size: 0.64em;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.computing-software-fortran {
+  top: 9.7rem;
+  left: 87%;
+}
+.computing-software-c {
+  top: 15.25rem;
+  left: 85%;
+}
+.computing-software-tex {
+  top: 13.25rem;
+  left: 76%;
+}
+.computing-software-wordstar {
+  top: 15.25rem;
+  left: 70%;
+}
+.computing-software-internet {
+  top: 13.25rem;
+  left: 62%;
+}
+.computing-software-matlab {
+  top: 15.25rem;
+  left: 54%;
+}
+.computing-software-python {
+  top: 15.25rem;
+  left: 29%;
+}
+</style>
+<div class="computing-timeline" role="img" aria-label="A three-row serpentine timeline from the abacus through supercomputers to artificial intelligence">
+<svg class="computing-timeline-path" viewbox="0 0 1000 434" preserveaspectratio="none" aria-hidden="true"> <defs> <lineargradient id="computing-path-gradient" x1="0" y1="0" x2="0" y2="1"> <stop offset="0%" stop-color="#007acc"></stop> <stop offset="30%" stop-color="#007acc"></stop> <stop offset="43%" stop-color="#f39c34"></stop> <stop offset="56%" stop-color="#f39c34"></stop> <stop offset="74%" stop-color="#0f8b8d"></stop> <stop offset="100%" stop-color="#0f8b8d"></stop> </lineargradient> </defs> <path d="M 0 3 H 970 C 986 3 997 14 997 30 V 170 C 997 185 985 197 970 197 H 30 C 15 197 3 209 3 224 V 404 C 3 419 15 431 30 431 H 1000"></path> </svg>
+<div class="computing-milestone" style="grid-column: 1; grid-row: 1;">
+<span class="computing-year">c.&nbsp;2500 BCE</span><span class="computing-label">Abacus</span><span class="computing-detail">arithmetic made tangible</span>
+</div>
+<div class="computing-milestone" style="grid-column: 2; grid-row: 1;">
+<span class="computing-year">1620s</span><span class="computing-label">Slide rule</span><span class="computing-detail">analog multiplication</span>
+</div>
+<div class="computing-milestone" style="grid-column: 3; grid-row: 1;">
+<span class="computing-year">1890</span><span class="computing-label">Punched-card tabulation</span><span class="computing-detail">data processed at scale</span>
+</div>
+<div class="computing-milestone" style="grid-column: 4; grid-row: 1;">
+<span class="computing-year">1930s–60s</span><span class="computing-label">Electromechanical calculators</span><span class="computing-detail">office and engineering workhorses</span>
+</div>
+<div class="computing-milestone computing-hidden-figures" style="grid-column: 5; grid-row: 1;">
+<span class="computing-year">1940s–60s</span><span class="computing-label">Human computers</span><img src="../classlib/classlib/quarto/slides/assets/general/computing-timeline/katherine-johnson-1966.jpeg" alt="Katherine Johnson at her desk at NASA in 1966"><span class="computing-detail"><em>Hidden Figures</em> (2016)</span>
+</div>
+<div class="computing-milestone" style="grid-column: 6; grid-row: 1;">
+<span class="computing-year">1946</span><span class="computing-label">ENIAC</span><span class="computing-detail">general-purpose electronic computing</span>
+</div>
+<div class="computing-milestone" style="grid-column: 7; grid-row: 1;">
+<span class="computing-year">1947–58</span><span class="computing-label">Transistor → integrated circuit</span><span class="computing-detail">electronics shrink onto chips</span>
+</div>
+<div class="computing-milestone computing-row-2" style="grid-column: 7; grid-row: 2;">
+<span class="computing-year">1971</span><span class="computing-label">Microprocessor</span><span class="computing-detail">a CPU on one chip</span>
+</div>
+<div class="computing-milestone computing-row-2" style="grid-column: 6; grid-row: 2;">
+<span class="computing-year">1976</span><span class="computing-label">Cray-1</span><span class="computing-detail">vector supercomputing</span>
+</div>
+<div class="computing-milestone computing-row-2" style="grid-column: 5; grid-row: 2;">
+<span class="computing-year">1977–81</span><span class="computing-label">Personal computers</span><span class="computing-detail">computing reaches homes and desks</span>
+</div>
+<div class="computing-milestone computing-row-2" style="grid-column: 4; grid-row: 2;">
+<span class="computing-year">1984–95</span><span class="computing-label">Graphical operating systems</span><span class="computing-detail">Macintosh, then Windows</span>
+</div>
+<div class="computing-milestone computing-row-2" style="grid-column: 2; grid-row: 2;">
+<span class="computing-year">1993</span><span class="computing-label">The Web goes mainstream</span><span class="computing-detail">networked information for everyone</span>
+</div>
+<div class="computing-milestone computing-row-3" style="grid-column: 1; grid-row: 3;">
+<span class="computing-year">2007</span><span class="computing-label">Modern smartphone</span><span class="computing-detail">a computer in every pocket</span>
+</div>
+<div class="computing-milestone computing-row-3" style="grid-column: 3; grid-row: 3;">
+<span class="computing-year">2010s</span><span class="computing-label">Cloud computing</span><span class="computing-detail">compute and data become services</span>
+</div>
+<div class="computing-milestone computing-row-3" style="grid-column: 5; grid-row: 3;">
+<span class="computing-year">2022</span><span class="computing-label">Exascale supercomputer</span><span class="computing-detail">Frontier exceeds one exaflop</span>
+</div>
+<div class="computing-milestone computing-row-3" style="grid-column: 7; grid-row: 3;">
+<span class="computing-year">2022–</span><span class="computing-label">Generative AI</span><span class="computing-detail">computing becomes conversational</span>
+</div>
+<p><span class="computing-software computing-software-fortran">1957 · FORTRAN</span> <span class="computing-software computing-software-c">1972 · C</span> <span class="computing-software computing-software-tex">1978 · TeX</span> <span class="computing-software computing-software-wordstar">1978 · WORDSTAR</span> <span class="computing-software computing-software-internet">1983 · INTERNET (TCP/IP)</span> <span class="computing-software computing-software-matlab">1984 · MATLAB</span> <span class="computing-software computing-software-python">1991 · Python</span></p>
+</div>
+<div class="computing-timeline-note">
+Dates mark representative introductions or inflection points; adoption overlapped across eras
+</div>
+<aside class="notes">
+<p>[Sources]</p>
+<ul>
+<li>Simson L. Garfinkel and Rachel H. Grunspan, <em>The Computer Book: From the Abacus to Artificial Intelligence, 250 Milestones in the History of Computer Science</em>, Sterling, 2018</li>
+<li>Computer History Museum, “Timeline of Computer History,” https://www.computerhistory.org/timeline/</li>
+<li>Computer History Museum, “The Cray-1 Supercomputer,” https://www.computerhistory.org/revolution/story/7</li>
+<li>Oak Ridge Leadership Computing Facility, “Frontier,” https://www.olcf.ornl.gov/olcf-resources/compute-systems/frontier/</li>
+<li>National Institute of Standards and Technology, “The Transistor,” https://www.nist.gov/pml/transistor</li>
+<li>National Bureau of Standards, “Semiconductor Measurement Technology,” for Jack Kilby’s 1958 integrated circuit, https://nvlpubs.nist.gov/nistpubs/jres/086/6/jresv86n6.pdf</li>
+<li>Internet Society, “A Brief History of the Internet,” for the ARPANET transition to TCP/IP on January 1, 1983, https://www.internetsociety.org/internet/history-internet/brief-history-internet/</li>
+<li>Computer History Museum, “Software &amp; Languages,” for WordStar (1978), https://www.computerhistory.org/timeline/software-languages/</li>
+<li>TeX Users Group, “History of TeX,” and Joe Weening interview, for TeX78, https://tug.org/whatis.html and https://www.tug.org/interviews/weening.html</li>
+<li>IBM, “The IBM 704,” and MathWorks, “The Origins of MATLAB,” for FORTRAN and MATLAB milestones; Bell Labs, “The Development of the C Language”; Python Software Foundation, “History and License”</li>
+<li>CERN, “A short history of the Web,” https://home.cern/science/computing/birth-web/short-history-web</li>
+<li>NASA, “Hidden Figures” gallery and “Katherine Johnson,” https://www.nasa.gov/gallery/hidden-figures/ and https://www.nasa.gov/image-detail/1-1966-l-06717_2/</li>
+<li>Katherine Johnson photograph: NASA, 1966, public domain</li>
+<li><em>Hidden Figures</em>, directed by Theodore Melfi, 20th Century Fox, 2016</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="using-ai-well" class="slide level2">
+<h2>Using AI well</h2>
+<p>Roles overlap; choose deliberately. Think enough to know the problem AI should help solve</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<h3 id="tutor-build-understanding"><span class="alert">Tutor</span> → build understanding</h3>
+<ul>
+<li>Probe your understanding of the concept</li>
+<li>Reveal misconceptions with Socratic questions</li>
+<li>Contrast examples, nonexamples, and nearby concepts</li>
+<li>Connect intuition, definitions, formulas, representations</li>
+</ul>
+<p><em>“Use Socratic questions, examples, and nonexamples to probe my understanding and connect intuition to the formal definition”</em></p>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<h3 id="critic-reviewer-test-your-work"><span class="alert">Critic / reviewer</span> → test your work</h3>
+<ul>
+<li>Find gaps, hidden assumptions, unclear reasoning</li>
+<li>Challenge a proof, derivation, program, or explanation</li>
+<li>Suggest tests or counterexamples without rewriting everything</li>
+</ul>
+<p><em>“Find the weakest step in my argument and explain why”</em></p>
+</div></div>
+<div class="key-point">
+<p>Prefer dialogue: strengthen your thinking before producing finished work</p>
+</div>
+</section>
+<section class="slide level2">
+
+<div class="columns">
+<div class="column" style="width:48%;">
+<h3 id="architect-collaborator-plan-the-work"><span class="alert">Architect / collaborator</span> → plan the work</h3>
+<ul>
+<li>Decompose the problem into decisions and tasks</li>
+<li>Compare approaches, tradeoffs, failure modes</li>
+<li>Design an analysis, algorithm, program, workflow</li>
+</ul>
+<p><em>“Propose two approaches, their assumptions, and how I could choose”</em></p>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<h3 id="contractor-execute-a-specification"><span class="alert">Contractor</span> → execute a specification</h3>
+<ul>
+<li>Implement code, plot, calculation, draft</li>
+<li>Best with clear inputs, requirements, checks, desired output</li>
+<li>Riskiest when you cannot evaluate the result</li>
+</ul>
+<p><em>“Implement this specification and provide tests for each requirement”</em></p>
+</div></div>
+<p>Match tool to role: <span class="alert">the best AI for one role may not be the best for another</span>. One AI can help you reason and specify; another execute. You inspect and revise</p>
+<div class="key-point">
+<p>Better-specified tasks permit more delegation</p>
+<p>Responsibility never transfers to AI</p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="verify-what-ai-produces">Verify what AI produces</h3>
+<p>AI output: <span class="alert">proposal to inspect</span>, not authority. Expose assumptions, alternatives, reasons; verify appropriately</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<h4 id="mathematics">Mathematics</h4>
+<ul>
+<li>Check definitions, hypotheses, theorem conditions</li>
+<li>Rework important steps; test examples and counterexamples</li>
+<li>Ask whether the conclusion follows from the stated assumptions</li>
+</ul>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<h4 id="computation">Computation</h4>
+<ul>
+<li>Run the code and inspect the output</li>
+<li>Test edge cases, dimensions, units, signs, known special cases</li>
+<li>Confirm that the computation answers the intended mathematical question</li>
+</ul>
+</div></div>
+<div class="key-point">
+<p>Verify the result and whether the right problem was solved</p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="responsibility-stays-with-you">Responsibility stays with you</h3>
+<div class="columns">
+<div class="column" style="width:48%;">
+<h4 id="evidence-and-sources">Evidence and sources</h4>
+<ul>
+<li>Inspect original sources for claims and citations</li>
+<li>Confirm that a source exists and supports the attributed claim</li>
+<li>Separate sourced facts from plausible inference</li>
+</ul>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<h4 id="communication">Communication</h4>
+<ul>
+<li>Revise reasoning and wording yourself</li>
+<li>Explain each choice and answer questions about it</li>
+<li>Acknowledge meaningful assistance as required</li>
+</ul>
+</div></div>
+<p>Afterward: Can you explain the result, modify it, solve a related problem without reproducing AI output?</p>
+<div class="key-point">
+<p>Delegate execution; retain understanding, judgment, responsibility</p>
+</div>
 </section></section>
 <section>
 <section id="three-inferential-viewpoints" class="title-slide slide level1 center">
@@ -1602,32 +2099,6 @@ L(\theta; 8)=\varrho(8\mid\theta)
           display:block!important;
       }</style></aside>
 </section></section>
-<section id="a-flat-prior-for-a-normal-mean" class="title-slide slide level1 center">
-<h1>A Flat Prior for a Normal Mean</h1>
-<p>Take 25 independent measurements from <span class="math inline">\(\Norm(\mu,5^2)\)</span> with known <span class="math inline">\(\sigma=5\)</span> and observed mean <span class="math inline">\(\bar x=12\)</span></p>
-<ul>
-<li>The standard error of the mean is <span class="math inline">\(5/\sqrt{25}=1\)</span></li>
-<li>The frequentist 95% confidence interval is <span class="math inline">\(\bar x\pm 1.96(1)\)</span></li>
-<li>The improper flat prior <span class="math inline">\(\pi(\mu)\propto 1\)</span> gives <span class="math inline">\(\mu\mid\bar x\sim\Norm(12,1^2)\)</span></li>
-</ul>
-<div class="key-point">
-<p>Both central 95% intervals are <span class="math inline">\([10.04,\ 13.96]\)</span> to two decimals</p>
-</div>
-<aside class="notes">
-<p>The sampling distribution of the mean is normal with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2/n\)</span>. Viewed as a function of <span class="math inline">\(\mu\)</span> at the observed mean, the normal likelihood has exactly the same width. A constant prior density on the whole real line is improper, but here its posterior is proper. This is also the limit of increasingly diffuse proper normal priors. For example, a <span class="math inline">\(\Norm(0,100^2)\)</span> prior gives posterior mean 11.9988 and standard deviation 0.99995. Ask students to give both readings of the interval. The frequentist procedure covers the fixed mean in 95% of repetitions, and the posterior assigns 95% probability to the observed interval. Both use the same unrounded normal quantile.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-
 <section>
 <section id="bayesian-quadrature" class="title-slide slide level1 center">
 <h1>Bayesian Quadrature</h1>
@@ -1641,6 +2112,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <li><a href="#/the-posterior-kernel-gives-the-integral-variance">The posterior kernel gives the integral variance</a></li>
 <li><a href="#/prior-and-posterior-curves">Prior and posterior curves</a></li>
 <li><a href="#/three-evaluations-give-a-credible-interval">Three evaluations give a credible interval</a></li>
+<li><a href="#/why-bayesian-for-quadrature">Why Bayesian for quadrature?</a></li>
 </ul>
 </section>
 <section id="a-prior-for-the-unknown-curve" class="slide level2">
@@ -1767,7 +2239,7 @@ I\mid\vY=\vy\sim\Norm(T,s_I^2), \qquad s_I^2=\frac{\sigma^2}{6}\sum_{i=1}^n h_i^
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="4f2ac30b" class="cell" data-execution_count="7">
+<div id="d5f5842c" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1805,7 +2277,7 @@ s_I=1/\sqrt{96}\approx 0.102
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="6d6de2ab" class="cell" data-execution_count="8">
+<div id="23330910" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1832,72 +2304,44 @@ s_I=1/\sqrt{96}\approx 0.102
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section></section>
-<section>
-<section id="the-course-ahead" class="title-slide slide level1 center">
-<h1>The Course Ahead</h1>
-<ul>
-<li><a href="#/our-proposed-route-through-the-course">Our proposed route through the course</a></li>
-<li><a href="#/from-this-overview-to-bayesian-foundations">From this overview to Bayesian foundations</a></li>
-</ul>
 </section>
-<section id="our-proposed-route-through-the-course" class="slide level2">
-<h2>Our proposed route through the course</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Deck</th>
-<th style="text-align: left;">Agresti</th>
-<th style="text-align: right;">Planning hours</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="00-why-bayesian.html">Why Bayesian?</a></td>
-<td style="text-align: left;"><p>Orientation</p></td>
-<td style="text-align: right;"><p>1</p></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="01-bayesian-foundations.html">Foundations</a></td>
-<td style="text-align: left;"><p>1</p></td>
-<td style="text-align: right;"><p>4</p></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="02-proportions.html">Proportions</a></td>
-<td style="text-align: left;"><p>2</p></td>
-<td style="text-align: right;"><p>4</p></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="03-means-and-normal-models.html">Means and Normal Models</a></td>
-<td style="text-align: left;"><p>3</p></td>
-<td style="text-align: right;"><p>6</p></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="04-linear-models.html">Linear Models</a></td>
-<td style="text-align: left;"><p>4</p></td>
-<td style="text-align: right;"><p>6</p></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="05-glms-and-hierarchical-models.html">GLMs and Hierarchies</a></td>
-<td style="text-align: left;"><p>5</p></td>
-<td style="text-align: right;"><p>7</p></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="06-posterior-computation.html">Posterior Computation</a></td>
-<td style="text-align: left;"><p>6</p></td>
-<td style="text-align: right;"><p>6</p></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="07-model-choice-and-extensions.html">Model Choice</a></td>
-<td style="text-align: left;"><p>7</p></td>
-<td style="text-align: right;"><p>6</p></td>
-</tr>
-</tbody>
-</table>
-<p>40-hour content sketch; 30 × 75-minute meetings provide 37½ hours</p>
-<p><a href="../pages/schedule.html#teaching-plan">15-week roadmap and timing adjustments</a></p>
+<section id="why-bayesian-for-quadrature" class="slide level2">
+<h2>Why Bayesian for quadrature?</h2>
+<div class="main-message">
+<p>Both methods give <span class="math inline">\(T\approx 0.291\)</span> from three evaluations. Can we stop if we want <span class="math inline">\(|I-T|\le 0.10\)</span>?</p>
+</div>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Deterministic bound
+</h3>
+<p>If we know <span class="math inline">\(|f''(x)|\le M\)</span> on <span class="math inline">\([0,1]\)</span>, the trapezoidal rule guarantees</p>
+<p><span class="math display">\[\begin{gather*}
+|I-T|\le M/48
+\end{gather*}\]</span></p>
+<p>For our example <span class="math inline">\(M=20\)</span>, so the bound is <span class="math inline">\(5/12\approx 0.417\)</span></p>
+<div class="key-point">
+<p>For a <span class="alert">guarantee</span> with <span class="math inline">\(M=20\)</span>, use at least seven equally spaced points</p>
+</div>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Bayesian probability
+</h3>
+<p>Under our Gaussian process model, the error has a posterior distribution</p>
+<p><span class="math display">\[\begin{gather*}
+I-T\mid\vY=\vy\sim\Norm(0,1/96)
+\end{gather*}\]</span></p>
+<p>The <span class="alert">posterior probability</span> of meeting the tolerance is <span class="math inline">\(67.3\%\)</span></p>
+<div class="key-point">
+<p>For a <span class="alert">90% target</span>, bisect both panels. With five evaluations the probability rises to about <span class="math inline">\(95\%\)</span></p>
+</div>
+</div></div>
 <aside class="notes">
-<p>The Schedule page owns the full proposed teaching-week plan and a 37.5-hour contact allocation. The 40-hour sketch includes 2.5 hours of selectable breadth: trim 0.5 in Means and Normal Models, 0.5 in Posterior Computation, and 1.5 in Model Choice. Assessment or project-presentation time within regular meetings would require further adjustment, not extra assumed contact hours. Budgets include worked examples, discussion, and synthesis. Scope and dated assessment arrangements remain provisional.</p>
+<p>The three values alone cannot bound the error. Adding any multiple of <span class="math inline">\(x^2(x-1/2)^2(x-1)^2\)</span> leaves the values unchanged and changes the integral. For <span class="math inline">\(n\)</span> equal panels on <span class="math inline">\([0,1]\)</span> the trapezoidal error bound is <span class="math inline">\(M/(12n^2)\)</span>. With <span class="math inline">\(n=2\)</span>, that gives <span class="math inline">\(M/48\)</span>. For the check function <span class="math inline">\(f(x)=e^{-10x^2}\)</span>, <span class="math inline">\(f''(x)=(400x^2-20)e^{-10x^2}\)</span>, with maximum absolute value 20 at zero. The actual absolute error is about 0.0108. To certify the tolerance with this bound we need <span class="math inline">\(n\ge\sqrt{20/(12\cdot 0.10)}\)</span>, so six panels and seven nodes suffice. <a href="https://dlmf.nist.gov/3.5#i">NIST, DLMF §3.5(i)</a>.</p>
+<p>Under the Gaussian process prior with <span class="math inline">\(\sigma=1/2\)</span>, subtracting the posterior mean <span class="math inline">\(T\)</span> gives a centered normal error with standard deviation <span class="math inline">\(1/\sqrt{96}\)</span>. The probability of <span class="math inline">\(|I-T|\le 0.10\)</span> is <span class="math inline">\(2\Phi(0.10\sqrt{96})-1\approx 0.6728\)</span>. This model lets us assess the benefit of more evaluations in advance. With four equal panels, the standard deviation halves and the probability rises to <span class="math inline">\(2\Phi(0.20\sqrt{96})-1\approx 0.94996\)</span>. We would take the two additional evaluations for a 90% target. A strict 95% target would require further refinement.</p>
+<p>The probability depends on our model for the curve between evaluations. The scale <span class="math inline">\(\sigma\)</span> controls the width of the posterior. Under this kernel the posterior variance depends on the node spacing and <span class="math inline">\(\sigma\)</span>, while the observed function values determine the center. Ask what information we would want about the integrand before trusting the probability or the curvature bound. <a href="https://www.robots.ox.ac.uk/~mosb/public/pdf/6691/Hennig%20et%20al.%20-%202022%20-%20Probabilistic%20Numerics%20Computation%20as%20Machine%20Lea.pdf#page=88">Hennig, Osborne, and Kersting, <em>Probabilistic Numerics</em>, Chs. 10–11</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1909,21 +2353,110 @@ s_I=1/\sqrt{96}\approx 0.102
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="from-this-overview-to-bayesian-foundations" class="slide level2">
-<h2>From this overview to Bayesian foundations</h2>
+</section></section>
+<section>
+<section id="terms-to-know" class="title-slide slide level1 center">
+<h1>Terms to Know</h1>
 <ul>
-<li>Derive Bayes’ rule, the posterior, and posterior prediction</li>
-<li>Distinguish a sampling distribution from a likelihood</li>
-<li>Explore estimation, intervals, decisions, and prior sensitivity</li>
-<li>Carry one example from exact analysis to computation and model criticism</li>
+<li><a href="#/terms-a-c">A–C</a></li>
+<li><a href="#/terms-d-m">D–M</a></li>
+<li><a href="#/terms-n-z">N–Z</a></li>
+</ul>
+</section>
+<section id="terms-a-c" class="slide level2">
+<h2>A–C</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><a href="#/bayes-theorem-for-the-response-probability">Bayes’ theorem</a></li>
+<li><a href="#/bayesian-perspective">Bayesian inference</a></li>
+<li><a href="#/bayesian-quadrature">Bayesian quadrature</a></li>
+<li><a href="#/bayesian-perspective">Beta distribution</a></li>
+<li><a href="#/a-model-for-the-response-count">Binomial distribution</a></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><a href="#/an-exact-two-sided-95-confidence-interval">Confidence interval</a></li>
+<li><a href="#/a-model-for-the-response-count">Conditional independence</a></li>
+<li><a href="#/beta-prior-beta-posterior">Conjugate prior</a></li>
+<li><a href="#/an-exact-two-sided-95-confidence-interval">Coverage</a></li>
+<li><a href="#/posterior-estimates-and-credible-intervals">Credible interval</a></li>
+</ul>
+</div></div>
+</section>
+<section id="terms-d-m" class="slide level2">
+<h2>D–M</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><a href="#/what-if-we-stop-when-the-results-look-good">False-positive probability</a></li>
+<li><a href="#/bayesian-perspective">Flat prior</a></li>
+<li><a href="#/frequentist-view-of-repeated-trials">Frequentist inference</a></li>
+<li><a href="#/a-prior-for-the-unknown-curve">Gaussian process</a></li>
+<li><a href="#/predicting-two-responses">Joint prediction</a></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><a href="#/likelihood-perspective">Likelihood</a></li>
+<li><a href="#/a-likelihood-support-interval">Likelihood support interval</a></li>
+<li><a href="#/posterior-estimates-and-credible-intervals">Maximum a posteriori (MAP) estimate</a></li>
+<li><a href="#/likelihood-perspective">Maximum likelihood estimate (MLE)</a></li>
+<li><a href="#/how-would-you-check-your-prediction">Model checking</a></li>
+</ul>
+</div></div>
+</section>
+<section id="terms-n-z" class="slide level2">
+<h2>N–Z</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><a href="#/a-plug-in-prediction-for-the-next-patient">Plug-in prediction</a></li>
+<li><a href="#/bayes-theorem-for-the-response-probability">Posterior density</a></li>
+<li><a href="#/posterior-estimates-and-credible-intervals">Posterior mean</a></li>
+<li><a href="#/posterior-prediction-for-the-next-patient">Posterior prediction</a></li>
+<li><a href="#/bayesian-perspective">Prior density</a></li>
+<li><a href="#/a-model-for-the-response-count">Probability mass function (PMF)</a></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><a href="#/an-exact-two-sided-95-confidence-interval">Quantile</a></li>
+<li><a href="#/likelihood-perspective">Relative likelihood</a></li>
+<li><a href="#/frequentist-view-of-repeated-trials">Sample proportion</a></li>
+<li><a href="#/combining-two-planned-trials">Sequential updating</a></li>
+<li><a href="#/what-changes-with-a-stopping-rule">Stopping rule</a></li>
+<li><a href="#/the-posterior-mean-gives-the-trapezoidal-rule">Trapezoidal rule</a></li>
+</ul>
+</div></div>
+</section></section>
+<section id="big-ideas" class="title-slide slide level1 center" data-state="goldborder">
+<h1>Big Ideas</h1>
+<ul>
+<li>The <a href="#/clinical-trial-comparison">same trial</a> gives different answers to different questions
+<ul>
+<li><a href="#/frequentist-view-of-repeated-trials">Frequentist</a> · How often would the procedure cover the true response rate?</li>
+<li><a href="#/likelihood-perspective">Likelihood</a> · Which rates do these data support most strongly?</li>
+<li><a href="#/bayesian-perspective">Bayesian</a> · How do the data change what we believe about the rate?</li>
+</ul></li>
+<li><a href="#/combining-two-planned-trials">Update again</a> when new data arrive</li>
+<li><a href="#/posterior-prediction-for-the-next-patient">Predict</a> by averaging over the posterior, then <a href="#/how-would-you-check-your-prediction">check the model</a></li>
+<li>Use the posterior to decide <a href="#/why-bayesian">whether to fund a larger trial</a> or <a href="#/why-bayesian-for-quadrature">whether to evaluate the curve again</a></li>
+</ul>
+</section>
+
+<section id="what-comes-next" class="title-slide slide level1 center">
+<h1>What Comes Next</h1>
+<p>What did we need to specify <span class="alert">before seeing the data</span> in the trial and in quadrature?</p>
+<ul>
+<li>How do we turn a sampling model into a <a href="01-bayesian-foundations.html#from-a-sampling-model-to-a-likelihood">likelihood</a>?</li>
+<li>What can we predict <a href="01-bayesian-foundations.html#prior-information-and-prior-prediction">before seeing any data</a>?</li>
+<li>How do we summarize the <a href="01-bayesian-foundations.html#the-posterior-and-posterior-summaries">posterior</a> and use it to <a href="01-bayesian-foundations.html#intervals-comparisons-and-predictions">predict</a>?</li>
+<li>How much do our conclusions depend on the <a href="01-bayesian-foundations.html#check-what-the-prior-and-model-imply">prior and model</a>?</li>
 </ul>
 <div class="key-point">
-<p>Next: <a href="01-bayesian-foundations.html">Foundations</a>, using Agresti chapter 1</p>
+<p><a href="01-bayesian-foundations.html">Next: Bayesian Foundations</a> — build a model, update it, and check what it predicts</p>
 </div>
-<p><a href="../pages/resources.html">Required textbook and supporting references</a></p>
 
-</section></section>
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

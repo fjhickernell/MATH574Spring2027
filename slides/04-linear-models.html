@@ -10,6 +10,7 @@
   <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Fred J. Hickernell">
+  <meta name="dcterms.date" content="2026-12-26">
   <title>MATH 574 — Spring 2027</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -522,7 +523,7 @@
   </script>
   <script id="course-website-meta" type="application/json">
   {
-    "course_website": "../",
+    "course_website": "https://fjhickernell.github.io/MATH574Spring2027/",
     "deck_title": ""
   }
   </script>
@@ -625,14 +626,27 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#004b80">
+  <style>
+  .reveal #course-map a.current-deck {
+    color: var(--header-blue);
+    font-weight: 800;
+    font-size: 1.1em;
+  }
+  </style>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const link = document.querySelector("#title-slide .course-website a");
+    if (link) link.textContent = "MATH 574 course website";
+  });
+  </script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#f5f7fb" data-background-image="../classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" class="quarto-title-block center">
+<section id="title-slide" data-background-color="#f5f7fb" data-background-image="https://fjhickernell.github.io/MATH574Spring2027/classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" style="max-width: 58%;" class="quarto-title-block center">
   <h1 class="title">MATH 574 — Spring 2027</h1>
-  <p class="subtitle"><span class="deck-title">Bayesian Linear Models</span><br> <span class="deck-meta">Agresti chapter 4 · Outline under construction</span></p>
+  <p class="subtitle"><span class="deck-title">Bayesian Linear Models</span><br> <span class="deck-meta">Agresti et al., Chapter 4</span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -642,6 +656,7 @@ Fred J. Hickernell
 </div>
 </div>
 
+  <p class="date">December 26, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center">
 <h1>Course Map</h1>

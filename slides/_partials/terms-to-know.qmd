@@ -1,0 +1,64 @@
+# Terms to Know
+
+- [A–C](#terms-a-c)
+- [D–M](#terms-d-m)
+- [N–Z](#terms-n-z)
+
+## A–C {#terms-a-c}
+
+::: {.columns}
+::: {.column width="50%"}
+- [Bayes’ theorem](#bayes-theorem-for-the-response-probability)
+- [Bayesian inference](#bayesian-perspective)
+- [Bayesian quadrature](#bayesian-quadrature)
+- [Beta distribution](#bayesian-perspective)
+- [Binomial distribution](#a-model-for-the-response-count)
+:::
+::: {.column width="50%"}
+- [Confidence interval](#an-exact-two-sided-95-confidence-interval)
+- [Conditional independence](#a-model-for-the-response-count)
+- [Conjugate prior](#beta-prior-beta-posterior)
+- [Coverage](#an-exact-two-sided-95-confidence-interval)
+- [Credible interval](#posterior-estimates-and-credible-intervals)
+:::
+:::
+
+## D–M {#terms-d-m}
+
+::: {.columns}
+::: {.column width="50%"}
+- [False-positive probability](#what-if-we-stop-when-the-results-look-good)
+- [Flat prior](#bayesian-perspective)
+- [Frequentist inference](#frequentist-view-of-repeated-trials)
+- [Gaussian process](#a-prior-for-the-unknown-curve)
+- [Joint prediction](#predicting-two-responses)
+:::
+::: {.column width="50%"}
+- [Likelihood](#likelihood-perspective)
+- [Likelihood support interval](#a-likelihood-support-interval)
+- [Maximum a posteriori (MAP) estimate](#posterior-estimates-and-credible-intervals)
+- [Maximum likelihood estimate (MLE)](#likelihood-perspective)
+- [Model checking](#how-would-you-check-your-prediction)
+:::
+:::
+
+## N–Z {#terms-n-z}
+
+::: {.columns}
+::: {.column width="50%"}
+- [Plug-in prediction](#a-plug-in-prediction-for-the-next-patient)
+- [Posterior density](#bayes-theorem-for-the-response-probability)
+- [Posterior mean](#posterior-estimates-and-credible-intervals)
+- [Posterior prediction](#posterior-prediction-for-the-next-patient)
+- [Prior density](#bayesian-perspective)
+- [Probability mass function (PMF)](#a-model-for-the-response-count)
+:::
+::: {.column width="50%"}
+- [Quantile](#an-exact-two-sided-95-confidence-interval)
+- [Relative likelihood](#likelihood-perspective)
+- [Sample proportion](#frequentist-view-of-repeated-trials)
+- [Sequential updating](#combining-two-planned-trials)
+- [Stopping rule](#what-changes-with-a-stopping-rule)
+- [Trapezoidal rule](#the-posterior-mean-gives-the-trapezoidal-rule)
+:::
+:::

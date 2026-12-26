@@ -4,9 +4,29 @@ metadata-files:
   - ../classlib/classlib/quarto/slides/hickernell-slides.yml
 course_title: "MATH 574 — Spring 2027"
 author: "Fred J. Hickernell"
-course_website: "../"
+date: today
+date-format: "MMMM D, YYYY"
+course_website: "https://fjhickernell.github.io/MATH574Spring2027/"
 format:
   revealjs:
+    # Keep long deck titles inside the viewport with the shared 38% left margin.
+    title-slide-attributes:
+      style: "max-width: 58%;"
+    include-in-header:
+      - text: |
+          <style>
+          .reveal #course-map a.current-deck {
+            color: var(--header-blue);
+            font-weight: 800;
+            font-size: 1.1em;
+          }
+          </style>
+          <script>
+          document.addEventListener("DOMContentLoaded", () => {
+            const link = document.querySelector("#title-slide .course-website a");
+            if (link) link.textContent = "MATH 574 course website";
+          });
+          </script>
     footer: "© 2027 Fred J. Hickernell · MATH 574 · Spring 2027 · Outline under construction"
 execute:
   warning: false

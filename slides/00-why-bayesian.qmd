@@ -5,7 +5,6 @@ deck_title: "{{< meta decks.d00.title >}}"
 deck_short_title: "{{< meta decks.d00.short_title >}}"
 subtitle: |
   <span class="deck-title">{{< meta deck_title >}}</span><br>
-  <span class="deck-meta">Eight responses in ten patients<br>What chance of response next?</span><br>
   <span class="deck-meta"><a href="{{< meta references.eh.url >}}">{{< meta references.eh.short >}}</a>, Chs. 2–4<br>
   <a href="{{< meta texts.cb.url >}}">{{< meta texts.cb.short >}}</a>, §§7.2.2 and 9.2.1<br>
   [Agresti et al.](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6), §§2.1–2.3</span>
@@ -48,41 +47,65 @@ include-after-body:
 Update uncertainty about an unknown, then carry it into a prediction or calculation
 :::
 
-- [Course Logistics](#course-logistics)
-- [Why Bayesian?](#why-bayesian)
+- [Accommodations for the First Few Weeks](#accommodations-for-the-first-few-weeks)
+- [{{< meta course_name >}}](#bayesian-computational-statistics)
 - [A Small Clinical Trial](#a-small-clinical-trial)
+- [Course Logistics](#course-logistics)
 - [Three Inferential Viewpoints](#three-inferential-viewpoints)
-- [A Flat Prior for a Normal Mean](#a-flat-prior-for-a-normal-mean)
 - [Bayesian Quadrature](#bayesian-quadrature)
-- [The Course Ahead](#the-course-ahead)
+- [Terms to Know](#terms-to-know)
+- [Big Ideas](#big-ideas)
 :::
 :::
 
-{{< include _partials/course-logistics.qmd >}}
+# Accommodations for the First Few Weeks {#accommodations-for-the-first-few-weeks}
 
-# Why Bayesian? {#why-bayesian}
+For personal reasons that I will explain in the first lecture
 
-::: {.main-message}
-Use Bayes when you want a probability distribution for an unknown given what you’ve observed
+- [Week 1]{.alert} — I’ll prerecord the lectures
+- [Week 2]{.alert} — I’ll give the lectures online
+
+::: {.key-point}
+All arrangements are [subject to change]{.alert}
+
+I’ll send announcements via [Canvas]{.alert}
 :::
 
-- Use a [prior]{.alert} to state what you know or assume before seeing the data
-- Update to a [posterior]{.alert} that answers questions about the unknown, such as the probability that a response rate exceeds a benchmark
-- [Carry that uncertainty forward]{.alert} into a prediction for the next patient or a calculation such as the integral of an unknown curve
-- [Check and revise]{.alert} the model using predictions and sensitivity to assumptions
+# {{< meta course_name >}} {#bayesian-computational-statistics}
 
-[Agresti et al., Ch. 1](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5) · Gelman et al., [§1.1](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13) and [§1.10](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34)
+[Statistics]{.alert} — Use data from a sample to draw conclusions about a population
+
+- What can a small trial tell us about the response rate among comparable patients?
+
+[Bayesian]{.alert} — Use the data to update a prior belief
+
+- How does the trial change the probability we assign to a response rate above $60\%$?
+
+[Computational]{.alert} – Bayesian inference often requires numerical methods
+
+- Draw many response rates from the updated distribution
+- Estimate the probability by the fraction of draws above $60\%$
 
 ::: {.notes}
-A posterior supports several questions from one fitted model. Agresti et al. (§§1.5.3 and 1.6) contrast the interpretations of posterior and confidence intervals and use posterior probabilities for parameter regions and future observations. In the trial we will estimate the response probability, ask how likely it is to exceed a threshold, and predict the next outcome while averaging over uncertainty in that probability. A posterior can also inform a choice when we specify the costs or benefits of different outcomes (§1.4.4). In quadrature the unknown is the whole curve, and we carry its posterior uncertainty into the integral.
+Start with the last word of the course title. We observe a few patients and want to learn about a larger group of comparable patients receiving the same treatment. Before the trial, how likely do we think it is that more than 60% of that group would respond? After the trial, we can ask the same question using the updated distribution, called the posterior.
 
-Gelman et al. (§1.1) frame the analysis as a cycle. Specify a joint model for what is observed and unknown, condition on the data, then check the model's implications and sensitivity before revising it. When plausible assumptions give different answers, report how the conclusions vary (§1.10). In the trial each of the two priors gives a different next-patient prediction. In quadrature the assumed scale changes the interval width even though the estimate stays the same.
+In our small trial we can calculate this probability directly. For a more complicated model, we may need simulation. Each draw represents a possible value of the population response rate. The fraction above 60% estimates the posterior probability that the rate exceeds that benchmark.
 :::
 
 # A Small Clinical Trial
 
 ::: {.columns}
-::: {.column width="56%"}
+::: {.column width="47%"}
+- [A model for the response count](#a-model-for-the-response-count)
+- [Frequentist view of repeated trials](#frequentist-view-of-repeated-trials)
+- [Likelihood perspective](#likelihood-perspective)
+- [Bayesian perspective](#bayesian-perspective)
+- [Compare the three perspectives](#clinical-trial-comparison)
+- [Why Bayesian?](#why-bayesian)
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
 In a hypothetical trial, $n=10$ patients receive the same treatment (limited budget and time)
 
 Before the trial, we define what counts as a response at two weeks
@@ -97,21 +120,6 @@ Eight patients [responded]{.alert} and two did not
 2. How uncertain is that estimate?
 3. What chance of response would we give the next comparable patient?
 :::
-::: {.column width="6%"}
-:::
-::: {.column width="38%"}
-<h3>Contents</h3>
-
-[Response model](#a-model-for-the-response-count)
-
-- [Frequentist](#frequentist-view-of-repeated-trials) · Repeated trials
-- [Likelihood](#likelihood-perspective) · Support from the data
-- [Bayesian](#bayesian-perspective) · Prior and data
-- [Comparison](#clinical-trial-comparison)
-- [A second trial](#combining-two-planned-trials)
-
-[Readings on the title slide](#title-slide)
-:::
 :::
 
 ::: {.notes}
@@ -122,9 +130,7 @@ For the Bayesian analysis, Agresti et al. §§2.1.3, 2.2.1, 2.3.2, and 2.3.6 cov
 Albert and Hu give a worked treatment of Bayesian inference for a binomial probability in §§7.4–7.5. [Probability and Bayesian Modeling, Chapter 7](https://bayesball.github.io/BOOK/proportion.html).
 :::
 
----
-
-<h3 id="a-model-for-the-response-count">A model for the response count</h3>
+## A model for the response count {#a-model-for-the-response-count}
 
 - $Y_i=1$ if patient $i$ responds and $Y_i=0$ otherwise
 - $\theta=\Ex(Y)$ is the common response probability for comparable patients receiving this treatment
@@ -643,6 +649,30 @@ The next-patient response probability is
 We average the conditional response probability over the full posterior distribution of $\theta$. For one Bernoulli outcome the average happens to equal the posterior mean. A 95% prediction set for this binary outcome contains both possibilities under either prior. [Agresti et al., §2.3.6](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6).
 :::
 
+---
+
+### What is the chance that neither of the next two patients responds? {#predicting-two-responses}
+
+For two comparable patients, the probability of two nonresponses given $\theta$ is $(1-\theta)^2$
+
+| How we predict | Probability of two nonresponses |
+|:---|:---|
+| Plug in the sample proportion | $(1-0.80)^2=4\%$ |
+| Plug in the posterior mean under the uniform prior | $(1-0.75)^2=6.25\%$ |
+| Average over the posterior under the same prior | $\Ex\bigl[(1-\theta)^2\mid X=8\bigr]=1/13\approx 7.69\%$ |
+
+::: {.key-point}
+Both patients share the same unknown rate. [Uncertainty about that rate]{.alert} raises the chance of two nonresponses above $6.25\%$
+:::
+
+::: {.notes}
+Keep the posterior mean fixed at 0.75 to isolate the effect of uncertainty. For one patient the prediction is linear in $\theta$. For two, the average of the square is the square of the average plus the variance. Under the $\Beta(9,3)$ posterior the variance is $9\cdot 3/(12^2\cdot 13)$, so $1/16+9\cdot 3/(12^2\cdot 13)=1/13$. Under the optimistic prior the corresponding probability is $1/12$.
+
+The two outcomes are independent given $\theta$. After averaging over the posterior, learning that the first patient did not respond lowers the predicted response probability for the second from $9/12$ to $9/13$. Equivalently, the chance of two nonresponses is $(3/12)(4/13)$. Ask which calculation students would use to plan for the possibility that neither patient responds.
+
+Frequentist methods can also account for estimation uncertainty, for example by calibrating prediction intervals for the count in a future sample. Here the posterior gives a probability for each possible future count using the same model and prior as our estimate of $\theta$. [Agresti et al., §§1.6.3 and 2.3.6](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6).
+:::
+
 ## Compare the three perspectives {#clinical-trial-comparison}
 
 | Perspective | Estimate of $\theta$ | Uncertainty about $\theta$ | Next-patient probability |
@@ -654,6 +684,61 @@ We average the conditional response probability over the full posterior distribu
 ::: {.notes}
 Ask students to explain the interpretation of each interval in their own words. The confidence interval comes from a repeated-sampling procedure for fixed $\theta$. The likelihood interval retains parameter values that reach the chosen relative-likelihood cutoff for this observation. The credible intervals summarize probability under two different posteriors. The frequentist and likelihood plug-in predictions agree here because the sample proportion and the MLE coincide.
 :::
+
+## Why Bayesian? {#why-bayesian}
+
+::: {.main-message}
+Eight of ten patients responded. Should we fund a larger trial?
+:::
+
+::: {.columns}
+::: {.column width="47%"}
+<h3>Frequentist</h3>
+
+If the response rate is $60\%$, how often would at least eight of ten patients respond?
+
+$16.7\%$ of repeated trials
+
+::: {.key-point}
+[Control false starts]{.alert} across trials
+
+To keep the chance of funding a treatment with a rate of $60\%$ or less below $5\%$, require at least nine responses
+
+[Wait]{.alert} — We observed eight
+:::
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
+<h3>Bayesian</h3>
+
+Given eight responses, how likely is it that the response rate exceeds $60\%$?
+
+$88.1\%$ with a uniform prior
+
+::: {.key-point}
+[Weigh the costs]{.alert} of this decision
+
+If a false start costs four times as much as missing a promising treatment, require an $80\%$ chance of beating the benchmark
+
+[Proceed]{.alert} — $88.1\%$ clears that threshold
+:::
+:::
+:::
+
+[Agresti et al., §§1.1, 1.4 and 1.6](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5) · [Gelman et al., §1.1](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13)
+
+::: {.notes}
+Ask the class what each percentage describes. Let $\theta$ be the response probability for comparable patients and $X$ the number who respond. Under independent responses given $\theta$, the frequentist calculation is $\Prob_{0.60}(X\ge 8)=0.1673$. This is the one-sided $p$-value for testing $\theta\le 0.60$ against $\theta>0.60$. It also tells us how often a rule that advances at eight or more responses would advance at the benchmark. If we want to limit false starts to 5% across repetitions, we would require at least nine responses. That rule advances only 4.6% of the time at the benchmark.
+
+For a decision about this treatment, we may want the probability that the rate exceeds the benchmark. With a uniform prior on $\theta$, the data give a $\Beta(9,3)$ posterior and $\Prob(\theta>0.60\mid X=8)=0.8811$. The 80% threshold is illustrative. Suppose funding an unpromising treatment costs four units and passing up a promising one costs one. At posterior probability $p$ of exceeding the benchmark, the expected losses are $4(1-p)$ for funding and $p$ for passing. Funding has the smaller expected loss when $p>0.80$. At equality either choice has the same expected loss.
+
+We can use both approaches. Under the uniform prior, seven responses give a posterior probability of 70.4% and eight give 88.1%. The probability increases with the count, so the 80% rule advances at eight or more responses. The frequentist calculation tells us that this Bayesian rule would fund a larger trial 16.7% of the time at the benchmark. If we also need the 5% limit, a 95% posterior threshold would require nine responses and give a 4.6% false-start rate at the benchmark.
+
+What if previous evidence points to a response rate near 50%? A $\Beta(10,10)$ prior gives a $\Beta(18,12)$ posterior and a 51.0% chance of exceeding 60%. That changes the decision. Bayes gives us a way to incorporate earlier evidence and see which assumptions matter. Ask whether the earlier patients and treatments were sufficiently comparable to justify that prior. We will also [check the model](#how-would-you-check-your-prediction) against new observations. [Gelman et al., §1.10](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34).
+:::
+
+{{< include _partials/course-logistics.qmd >}}
 
 # Three Inferential Viewpoints
 
@@ -766,22 +851,6 @@ Use prediction to check the model and decide what to revise
 Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient's outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. For the clinic check, imagine we also have clinic-level counts. Draw a common $\theta$ from the posterior, simulate counts for the same clinic sizes, and compare a measure of between-clinic variation with the observed value. The aggregate response count alone omits the clinic information. Draw the course's learning cycle on the board, from question and model through conditioning, checking, and revision. [Gelman et al., §§1.1 and 6.3](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13).
 :::
 
-# A Flat Prior for a Normal Mean
-
-Take 25 independent measurements from $\Norm(\mu,5^2)$ with known $\sigma=5$ and observed mean $\bar x=12$
-
-- The standard error of the mean is $5/\sqrt{25}=1$
-- The frequentist 95% confidence interval is $\bar x\pm 1.96(1)$
-- The improper flat prior $\pi(\mu)\propto 1$ gives $\mu\mid\bar x\sim\Norm(12,1^2)$
-
-::: {.key-point}
-Both central 95% intervals are $[10.04,\ 13.96]$ to two decimals
-:::
-
-::: {.notes}
-The sampling distribution of the mean is normal with mean $\mu$ and variance $\sigma^2/n$. Viewed as a function of $\mu$ at the observed mean, the normal likelihood has exactly the same width. A constant prior density on the whole real line is improper, but here its posterior is proper. This is also the limit of increasingly diffuse proper normal priors. For example, a $\Norm(0,100^2)$ prior gives posterior mean 11.9988 and standard deviation 0.99995. Ask students to give both readings of the interval. The frequentist procedure covers the fixed mean in 95% of repetitions, and the posterior assigns 95% probability to the observed interval. Both use the same unrounded normal quantile.
-:::
-
 # Bayesian Quadrature
 
 ::: {.key-point}
@@ -794,6 +863,7 @@ Exact values at a few points leave uncertainty about the curve between them
 - [The posterior kernel gives the integral variance](#the-posterior-kernel-gives-the-integral-variance)
 - [Prior and posterior curves](#prior-and-posterior-curves)
 - [Three evaluations give a credible interval](#three-evaluations-give-a-credible-interval)
+- [Why Bayesian for quadrature?](#why-bayesian-for-quadrature)
 
 ## A prior for the unknown curve
 
@@ -1013,41 +1083,76 @@ Check using the error function $\sqrt{\pi}\,\erf(\sqrt{10})/(2\sqrt{10})\approx 
 The function has no elementary antiderivative. The error function is available here to check the result, and was not used to fit the GP or estimate the integral. The interval has 95% posterior probability under the kernel with this fixed scale. Doubling $\sigma$ leaves the trapezoidal estimate unchanged and doubles the interval width. We can return to how to choose the hyperparameter $\sigma$ when discussing prior specification. Ask the class where another evaluation would help most on a grid with unequal gaps. Under this model the largest gap contributes the most variance, and bisecting it replaces $h^3$ by $2(h/2)^3=h^3/4$.
 :::
 
-# The Course Ahead
+## Why Bayesian for quadrature? {#why-bayesian-for-quadrature}
 
-- [Our proposed route through the course](#our-proposed-route-through-the-course)
-- [From this overview to Bayesian foundations](#from-this-overview-to-bayesian-foundations)
-
-## Our proposed route through the course
-
-| Deck | Agresti | Planning hours |
-|:---|:---|---:|
-| [{{< meta decks.d00.short_title >}}]({{< meta decks.d00.file >}}) | {{< meta decks.d00.agresti_chapter >}} | {{< meta decks.d00.planning_hours >}} |
-| [{{< meta decks.d01.short_title >}}]({{< meta decks.d01.file >}}) | {{< meta decks.d01.agresti_chapter >}} | {{< meta decks.d01.planning_hours >}} |
-| [{{< meta decks.d02.short_title >}}]({{< meta decks.d02.file >}}) | {{< meta decks.d02.agresti_chapter >}} | {{< meta decks.d02.planning_hours >}} |
-| [{{< meta decks.d03.short_title >}}]({{< meta decks.d03.file >}}) | {{< meta decks.d03.agresti_chapter >}} | {{< meta decks.d03.planning_hours >}} |
-| [{{< meta decks.d04.short_title >}}]({{< meta decks.d04.file >}}) | {{< meta decks.d04.agresti_chapter >}} | {{< meta decks.d04.planning_hours >}} |
-| [{{< meta decks.d05.short_title >}}]({{< meta decks.d05.file >}}) | {{< meta decks.d05.agresti_chapter >}} | {{< meta decks.d05.planning_hours >}} |
-| [{{< meta decks.d06.short_title >}}]({{< meta decks.d06.file >}}) | {{< meta decks.d06.agresti_chapter >}} | {{< meta decks.d06.planning_hours >}} |
-| [{{< meta decks.d07.short_title >}}]({{< meta decks.d07.file >}}) | {{< meta decks.d07.agresti_chapter >}} | {{< meta decks.d07.planning_hours >}} |
-
-40-hour content sketch; 30 × 75-minute meetings provide 37½ hours
-
-[15-week roadmap and timing adjustments](../pages/schedule.html#teaching-plan)
-
-::: {.notes}
-The Schedule page owns the full proposed teaching-week plan and a 37.5-hour contact allocation. The 40-hour sketch includes 2.5 hours of selectable breadth: trim 0.5 in Means and Normal Models, 0.5 in Posterior Computation, and 1.5 in Model Choice. Assessment or project-presentation time within regular meetings would require further adjustment, not extra assumed contact hours. Budgets include worked examples, discussion, and synthesis. Scope and dated assessment arrangements remain provisional.
+::: {.main-message}
+Both methods give $T\approx 0.291$ from three evaluations. Can we stop if we want $|I-T|\le 0.10$?
 :::
 
-## From this overview to Bayesian foundations
+::: {.columns}
+::: {.column width="47%"}
+<h3>Deterministic bound</h3>
 
-- Derive Bayes' rule, the posterior, and posterior prediction
-- Distinguish a sampling distribution from a likelihood
-- Explore estimation, intervals, decisions, and prior sensitivity
-- Carry one example from exact analysis to computation and model criticism
+If we know $|f''(x)|\le M$ on $[0,1]$, the trapezoidal rule guarantees
+
+\begin{gather*}
+|I-T|\le M/48
+\end{gather*}
+
+For our example $M=20$, so the bound is $5/12\approx 0.417$
 
 ::: {.key-point}
-Next: [{{< meta decks.d01.short_title >}}]({{< meta decks.d01.file >}}), using Agresti chapter 1
+For a [guarantee]{.alert} with $M=20$, use at least seven equally spaced points
+:::
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
+<h3>Bayesian probability</h3>
+
+Under our Gaussian process model, the error has a posterior distribution
+
+\begin{gather*}
+I-T\mid\vY=\vy\sim\Norm(0,1/96)
+\end{gather*}
+
+The [posterior probability]{.alert} of meeting the tolerance is $67.3\%$
+
+::: {.key-point}
+For a [90% target]{.alert}, bisect both panels. With five evaluations the probability rises to about $95\%$
+:::
+:::
 :::
 
-[Required textbook and supporting references](../pages/resources.html)
+::: {.notes}
+The three values alone cannot bound the error. Adding any multiple of $x^2(x-1/2)^2(x-1)^2$ leaves the values unchanged and changes the integral. For $n$ equal panels on $[0,1]$ the trapezoidal error bound is $M/(12n^2)$. With $n=2$, that gives $M/48$. For the check function $f(x)=e^{-10x^2}$, $f''(x)=(400x^2-20)e^{-10x^2}$, with maximum absolute value 20 at zero. The actual absolute error is about 0.0108. To certify the tolerance with this bound we need $n\ge\sqrt{20/(12\cdot 0.10)}$, so six panels and seven nodes suffice. [NIST, DLMF §3.5(i)](https://dlmf.nist.gov/3.5#i).
+
+Under the Gaussian process prior with $\sigma=1/2$, subtracting the posterior mean $T$ gives a centered normal error with standard deviation $1/\sqrt{96}$. The probability of $|I-T|\le 0.10$ is $2\Phi(0.10\sqrt{96})-1\approx 0.6728$. This model lets us assess the benefit of more evaluations in advance. With four equal panels, the standard deviation halves and the probability rises to $2\Phi(0.20\sqrt{96})-1\approx 0.94996$. We would take the two additional evaluations for a 90% target. A strict 95% target would require further refinement.
+
+The probability depends on our model for the curve between evaluations. The scale $\sigma$ controls the width of the posterior. Under this kernel the posterior variance depends on the node spacing and $\sigma$, while the observed function values determine the center. Ask what information we would want about the integrand before trusting the probability or the curvature bound. [Hennig, Osborne, and Kersting, *Probabilistic Numerics*, Chs. 10–11](https://www.robots.ox.ac.uk/~mosb/public/pdf/6691/Hennig%20et%20al.%20-%202022%20-%20Probabilistic%20Numerics%20Computation%20as%20Machine%20Lea.pdf#page=88).
+:::
+
+{{< include _partials/terms-to-know.qmd >}}
+
+# Big Ideas {data-state="goldborder"}
+
+- The [same trial](#clinical-trial-comparison) gives different answers to different questions
+    - [Frequentist](#frequentist-view-of-repeated-trials) · How often would the procedure cover the true response rate?
+    - [Likelihood](#likelihood-perspective) · Which rates do these data support most strongly?
+    - [Bayesian](#bayesian-perspective) · How do the data change what we believe about the rate?
+- [Update again](#combining-two-planned-trials) when new data arrive
+- [Predict](#posterior-prediction-for-the-next-patient) by averaging over the posterior, then [check the model](#how-would-you-check-your-prediction)
+- Use the posterior to decide [whether to fund a larger trial](#why-bayesian) or [whether to evaluate the curve again](#why-bayesian-for-quadrature)
+
+# What Comes Next
+
+What did we need to specify [before seeing the data]{.alert} in the trial and in quadrature?
+
+- How do we turn a sampling model into a [likelihood]({{< meta decks.d01.file >}}#from-a-sampling-model-to-a-likelihood)?
+- What can we predict [before seeing any data]({{< meta decks.d01.file >}}#prior-information-and-prior-prediction)?
+- How do we summarize the [posterior]({{< meta decks.d01.file >}}#the-posterior-and-posterior-summaries) and use it to [predict]({{< meta decks.d01.file >}}#intervals-comparisons-and-predictions)?
+- How much do our conclusions depend on the [prior and model]({{< meta decks.d01.file >}}#check-what-the-prior-and-model-imply)?
+
+::: {.key-point}
+[Next: {{< meta decks.d01.title >}}]({{< meta decks.d01.file >}}) — build a model, update it, and check what it predicts
+:::

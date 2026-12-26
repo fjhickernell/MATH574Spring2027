@@ -1,38 +1,58 @@
 # Course Logistics
 
+- [Diagnostic quiz](#diagnostic-quiz)
+- [What is where?](#what-is-where)
+- [Why participate?](#why-participate)
+- [From calculation aids to AI](#from-calculation-aids-to-ai)
+- [Using AI well](#using-ai-well)
+
+## Diagnostic quiz
+
 ::: {.key-point}
-Start at the [MATH 574 course website]({{< meta course_website >}})
+The [diagnostic quiz]{.alert} will help us decide what to review as we begin the course
 :::
 
-- {{< meta meeting_days >}}, {{< meta meeting_time >}}
-- Room · {{< meta meeting_room >}}
-- Fred J. Hickernell · <hickernell@illinoistech.edu> · [Office hours and staffing]({{< meta course_website >}})
-- [Required textbook](../pages/resources.html#required-textbook) · Agresti et al., *Foundations of Bayesian Statistics for Data Scientists: With R and Python*
+I’ll post the instructions and due date when the quiz is ready
 
-[Where to find course materials](#where-to-find-course-materials)
-
-## Where to find course materials
+## What is where?
 
 ::: {.columns}
 ::: {.column width="47%"}
-<h3>Course website</h3>
+<h3>Navigating these slides</h3>
 
-- [Schedule](../pages/schedule.html) · Meeting dates and topics
-- [Slides](../pages/slides.html) and [Notebooks](../pages/notebooks.html)
-- [Assignments](../pages/homework.html) and [Project](../pages/project.html)
-- [Resources](../pages/resources.html) and [Course policies](../pages/policies.html)
+- The [Course Map](#course-map) links to every deck and the main sections of this deck
+- <span class="controls nav-control-sample" aria-label="Previous section"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-right" aria-label="Next section"><span class="controls-arrow" aria-hidden="true"></span></span> change sections
+- <span class="controls nav-control-sample nav-control-sample-up" aria-label="Previous slide"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-down" aria-label="Next slide"><span class="controls-arrow" aria-hidden="true"></span></span> move within a section
+- <span class="deck-nav-sample" aria-label="Previous deck">«</span> and <span class="deck-nav-sample" aria-label="Next deck">»</span> change decks
+- <span class="slide-menu-button nav-menu-sample" aria-label="Slide menu"><span class="fas fa-bars" aria-hidden="true"></span></span> opens the slide menu · <kbd>Esc</kbd> shows the overview
 :::
 ::: {.column width="6%"}
 :::
 ::: {.column width="47%"}
-<h3>Canvas</h3>
+<h3>Course materials</h3>
 
-- Submissions and grades
-- [Course link pending](../pages/canvas.html)
+- [MATH 574 course website]({{< meta course_website >}})
+    - [Welcome]({{< meta course_website >}}) · [Course outline]({{< meta course_website >}}#course-roadmap)
+    - [Schedule]({{< meta course_website >}}pages/schedule.html) · [Slides]({{< meta course_website >}}pages/slides.html)
+    - [Assignments]({{< meta course_website >}}pages/homework.html) · [Project]({{< meta course_website >}}pages/project.html) · [Tests]({{< meta course_website >}}pages/tests.html)
+    - [Resources]({{< meta course_website >}}pages/resources.html) · [Notebooks]({{< meta course_website >}}pages/notebooks.html)
+    - [Course policies]({{< meta course_website >}}pages/policies.html)
+- [Canvas information]({{< meta course_website >}}pages/canvas.html)
+- [Course repository]({{< meta course_repo >}})
 :::
 :::
 
-<h3>Slide navigation</h3>
+## Why participate? {data-state="goldborder"}
 
-- ←/→ Change sections · ↑/↓ Move within a section
-- Esc for the overview · «/» at the bottom to change decks
+- Ask questions that reveal hidden assumptions or missing steps
+- Hear a question you would never have thought to ask
+- Explain your reasoning and see where a classmate takes a different approach
+- Help shape the discussion by sharing a question in class or online
+
+::: {.key-point}
+If eight of ten patients respond to a treatment, what would you ask before predicting the next patient’s response?
+:::
+
+{{< include ../classlib/classlib/quarto/slides/shared/general/computing-technology-timeline.qmd >}}
+
+{{< include ../classlib/classlib/quarto/slides/shared/general/using-ai-well.qmd >}}

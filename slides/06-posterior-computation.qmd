@@ -5,7 +5,7 @@ deck_title: "{{< meta decks.d06.title >}}"
 deck_short_title: "{{< meta decks.d06.short_title >}}"
 subtitle: |
   <span class="deck-title">{{< meta deck_title >}}</span><br>
-  <span class="deck-meta">Agresti chapter 6 · Outline under construction</span>
+  <span class="deck-meta">Agresti et al., Chapter {{< meta decks.d06.agresti_chapter >}}</span>
 include-after-body:
   - text: |
       <script id="deck-nav-meta" type="application/json">

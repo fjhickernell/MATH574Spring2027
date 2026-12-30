@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-12-26">
+  <meta name="dcterms.date" content="2026-12-30">
   <title>MATH 574 — Spring 2027</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -646,7 +646,7 @@
 
 <section id="title-slide" data-background-color="#f5f7fb" data-background-image="https://fjhickernell.github.io/MATH574Spring2027/classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" style="max-width: 58%;" class="quarto-title-block center">
   <h1 class="title">MATH 574 — Spring 2027</h1>
-  <p class="subtitle"><span class="deck-title">Why Bayesian?</span><br> <span class="deck-meta"><a href="https://hastie.su.domains/CASI/">Efron &amp; Hastie</a>, Chs. 2–4<br> <a href="https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036">Casella &amp; Berger</a>, §§7.2.2 and 9.2.1<br> <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al.</a>, §§2.1–2.3</span></p>
+  <p class="subtitle"><span class="deck-title">Why Bayesian?</span><br> <span class="deck-meta"><a href="https://hastie.su.domains/CASI/">Efron &amp; Hastie</a>, Chs. 2–4<br> <a href="https://www.routledge.com/Statistical-Inference/Casella-Berger/p/book/9781032593036">Casella &amp; Berger</a>, §§7.2.2 and 9.2.1<br> <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al.</a>, §§1.1, 1.5.3 and 2.1–2.3</span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -656,7 +656,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">December 26, 2026</p>
+  <p class="date">December 30, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center">
 <h1>Course Map</h1>
@@ -701,12 +701,12 @@ In this deck
 <h1>Accommodations for the First Few Weeks</h1>
 <p>For personal reasons that I will explain in the first lecture</p>
 <ul>
-<li><span class="alert">Week 1</span> — I’ll prerecord the lectures</li>
-<li><span class="alert">Week 2</span> — I’ll give the lectures online</li>
+<li><span class="alert">Week 1</span> — Watch the recorded lectures in Canvas</li>
+<li><span class="alert">Week 2</span> — Work through the online materials at your own pace</li>
 </ul>
 <div class="key-point">
 <p>All arrangements are <span class="alert">subject to change</span></p>
-<p>I’ll send announcements via <span class="alert">Canvas</span></p>
+<p>I’ll announce any live Q&amp;A sessions in <span class="alert">Canvas</span></p>
 </div>
 </section>
 
@@ -748,6 +748,8 @@ In this deck
 <div class="column" style="width:47%;">
 <ul>
 <li><a href="#/a-model-for-the-response-count">A model for the response count</a></li>
+<li><a href="#/what-gets-a-probability-distribution">What gets a probability distribution?</a></li>
+<li><a href="#/what-does-a-95-interval-mean">What does a 95% interval mean?</a></li>
 <li><a href="#/frequentist-view-of-repeated-trials">Frequentist view of repeated trials</a></li>
 <li><a href="#/likelihood-perspective">Likelihood perspective</a></li>
 <li><a href="#/bayesian-perspective">Bayesian perspective</a></li>
@@ -819,6 +821,108 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
           display:block!important;
       }</style></aside>
 </section>
+<section id="what-gets-a-probability-distribution" class="slide level2">
+<h2>What gets a probability distribution?</h2>
+<p>For each <span class="math inline">\(\theta\)</span>, both approaches use the same binomial probabilities <span class="math inline">\(\varrho(x\mid\theta)\)</span> for the count <span class="math inline">\(X\)</span></p>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Frequentist
+</h3>
+<p>The rate <span class="math inline">\(\theta\)</span> is <span class="alert">fixed and unknown</span></p>
+<p>The count <span class="math inline">\(X\)</span> varies from trial to trial</p>
+<p>If <span class="math inline">\(\theta=0.60\)</span>, how often would at least eight patients respond?</p>
+<p><span class="math display">\[\begin{gather*}
+\Prob_{0.60}(X\ge 8)\approx 0.167
+\end{gather*}\]</span></p>
+<p>The <span class="alert">law of large numbers</span> links this probability to the long-run frequency of the event</p>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Bayesian
+</h3>
+<p>Model <span class="math inline">\(\theta\)</span> as <span class="alert">random</span> with a prior density. Now <span class="math inline">\(X\)</span> and <span class="math inline">\(\theta\)</span> have a joint distribution</p>
+<p><span class="math display">\[\begin{gather*}
+\varrho(x,\theta)=\varrho(x\mid\theta)\,\varrho_{\mathrm{prior}}(\theta)
+\end{gather*}\]</span></p>
+<p>With a uniform prior and eight responses, how likely is it that <span class="math inline">\(\theta&gt;0.60\)</span>?</p>
+<p><span class="math display">\[\begin{gather*}
+\Prob(\theta&gt;0.60\mid X=8)\approx 0.881
+\end{gather*}\]</span></p>
+<p>This <span class="alert">subjective probability</span> expresses our updated degree of belief</p>
+</div></div>
+<div class="key-point">
+<p>What do we hold fixed in each question?</p>
+</div>
+<aside class="notes">
+<p>Start with the two questions. On the left we stipulate the rate and ask about possible data. On the right we know the data and ask about the unknown rate. The first event includes eight, nine, or ten responses. The second uses exactly eight. We will calculate both probabilities in <a href="#/why-bayesian">Why Bayesian?</a>.</p>
+<p>On the frequentist side, <span class="math inline">\(\varrho(x\mid\theta)\)</span> is the sampling distribution indexed by a fixed <span class="math inline">\(\theta\)</span>. It sums to one over the possible counts. Once we observe <span class="math inline">\(x=8\)</span>, the same expression as a function of <span class="math inline">\(\theta\)</span> is the likelihood <span class="math inline">\(L(\theta;8)\)</span>. It compares how well different rates explain the observation. To get a posterior distribution for the rate, we multiply by the prior density and normalize.</p>
+<p>The law of large numbers explains the frequency interpretation. Under the model, in independent repetitions of the ten-patient trial at <span class="math inline">\(\theta=0.60\)</span>, the fraction of trials with at least eight responses converges almost surely to <span class="math inline">\(\Prob_{0.60}(X\ge 8)\approx 0.1673\)</span>. The law starts from a probability model. It also explains why the fraction of independent draws from the posterior above <span class="math inline">\(0.60\)</span> estimates the posterior probability. Here we repeat a calculation with the data held fixed.</p>
+<p>In the subjective interpretation, probability expresses a degree of belief given the information available. Two investigators may have different evidence about comparable treatments and choose different priors. The rate can stay the same while what we know about it changes. Ask what evidence would justify a prior that concentrates near <span class="math inline">\(0.50\)</span>. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al., §§1.1–1.3</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-does-a-95-interval-mean" class="slide level2">
+<h2>What does a <span class="math inline">\(95\%\)</span> interval mean?</h2>
+<p>Suppose two analyses of the same sample <span class="math inline">\(d\)</span> give <span class="math inline">\([8,12]\)</span> for a population mean <span class="math inline">\(\mu\)</span></p>
+<div class="main-message">
+<p>Can we say “There’s a <span class="math inline">\(95\%\)</span> probability that <span class="math inline">\(\mu\)</span> lies in <span class="math inline">\([8,12]\)</span>”?</p>
+</div>
+<div class="columns">
+<div class="column" style="width:47%;">
+<h3>
+Frequentist confidence interval
+</h3>
+<p>The mean <span class="math inline">\(\mu\)</span> is fixed. A random sample <span class="math inline">\(D\)</span> gives a <span class="alert">random interval</span> <span class="math inline">\(C(D)\)</span></p>
+<p><span class="math display">\[\begin{gather*}
+\Prob_\mu\bigl(\mu\in C(D)\bigr)=0.95
+\end{gather*}\]</span></p>
+<p>In repeated sampling, <span class="math inline">\(95\%\)</span> of the intervals cover the same <span class="math inline">\(\mu\)</span> in the long run</p>
+<div class="key-point">
+<p><span class="alert">No</span> — The observed interval <span class="math inline">\(C(d)=[8,12]\)</span> either covers <span class="math inline">\(\mu\)</span> or misses it</p>
+</div>
+</div><div class="column" style="width:6%;">
+
+</div><div class="column" style="width:47%;">
+<h3>
+Bayesian credible interval
+</h3>
+<p>Given the data, the interval <span class="math inline">\([8,12]\)</span> is fixed and <span class="math inline">\(\mu\)</span> has a <span class="alert">posterior distribution</span></p>
+<p><span class="math display">\[\begin{gather*}
+\Prob(8\le\mu\le12\mid D=d)=0.95
+\end{gather*}\]</span></p>
+<p>The posterior assigns <span class="math inline">\(95\%\)</span> of its probability to values of <span class="math inline">\(\mu\)</span> between 8 and 12</p>
+<div class="key-point">
+<p><span class="alert">Yes</span> — Given these data, our model and our prior, that is exactly what we mean</p>
+</div>
+</div></div>
+<aside class="notes">
+<p>Ask students to say the sentence aloud. Many have learned to avoid it when reporting a confidence interval. What changed? The endpoints are identical. The probability statements refer to different sources of uncertainty.</p>
+<p>On the left, imagine drawing a fresh sample each time and applying the same interval procedure. The population mean stays put. For this example, assume the procedure has exactly 95% coverage for each fixed <span class="math inline">\(\mu\)</span>. Once we have our sample, the interval is fixed too. We do not know whether it covers <span class="math inline">\(\mu\)</span>. The coverage guarantee belongs to the procedure.</p>
+<p>On the right, keep the sample we actually observed. We represent our uncertainty about the one unknown mean by a distribution. The posterior probability of the event <span class="math inline">\(8\le\mu\le12\)</span> is 0.95. We can say the sentence because we have specified the model and prior and conditioned on the data. The population mean need not change for our beliefs about it to change.</p>
+<p>Return to the trial. The <a href="#/an-exact-two-sided-95-confidence-interval">confidence interval</a> procedure has at least 95% coverage because the count is discrete. The <a href="#/posterior-estimates-and-credible-intervals">credible interval</a> contains 95% of the posterior probability for the chosen prior. Ask students which statement they can make about the interval in hand. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5">Agresti et al., §1.5.3</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="frequentist-view-of-repeated-trials" class="slide level2">
 <h2>Frequentist view of repeated trials <a href="https://hastie.su.domains/CASI/" class="small">(EH §2.1)</a></h2>
 <div class="columns">
@@ -837,7 +941,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="80d65da1" class="cell" data-execution_count="1">
+<div id="e1320da1" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -884,7 +988,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div><div class="column" style="width:2%;">
 
 </div><div class="column" style="width:52%;">
-<div id="90d70d44" class="cell" data-execution_count="2">
+<div id="672e490b" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -896,6 +1000,7 @@ X=Y_1+\cdots+Y_n, \qquad X\mid\theta\sim\Bin(n,\theta), \qquad n=10
 </div></div>
 <p>For <span class="math inline">\(x=8\)</span>, the shaded <span class="alert">Clopper–Pearson interval</span> is <span class="math inline">\([Q_{8,3}(0.025),\ Q_{9,2}(0.975)]\approx[0.444,\ 0.975]\)</span></p>
 <aside class="notes">
+<p>Return to <a href="#/what-does-a-95-interval-mean">what a 95% interval means</a>. Ask “Is there a 95% probability that the true response rate lies in this shaded interval?” The observed interval either covers the fixed rate or misses it. The probability statement above concerns the random endpoints before we see the count.</p>
 <p>Each plotted tail probability comes from a binomial sampling distribution for the value of <span class="math inline">\(\theta\)</span> on the horizontal axis. The observed count <span class="math inline">\(x=8\)</span> supplies the cutoff in both tails, and <span class="math inline">\(X\)</span> in the tail calculation is the random count in a repeated trial. The vertical axis uses square-root spacing to make small probabilities easier to read, and the tick labels give the probabilities themselves. At the lower endpoint, eight or more responses has probability 0.025. Smaller response probabilities make that upper tail even rarer. At the upper endpoint, eight or fewer responses has probability 0.025. Larger response probabilities make that lower tail even rarer. The band contains the <span class="math inline">\(\theta\)</span> values for which both tails are at least 0.025. Each hypothetical repetition produces its own count and confidence interval. The endpoint calculations use the exact binomial probabilities, and the discreteness of the count can make coverage higher than 95%.</p>
 <p>Let <span class="math inline">\(F_{a,b}\)</span> be the CDF of <span class="math inline">\(\Beta(a,b)\)</span>. For <span class="math inline">\(x&gt;0\)</span>, <span class="math inline">\(\Prob_\theta(X\ge x)=F_{x,n-x+1}(\theta)\)</span>. For <span class="math inline">\(x&lt;n\)</span>, <span class="math inline">\(\Prob_\theta(X\le x)=1-F_{x+1,n-x}(\theta)\)</span>. Inverting the CDFs gives the quantiles for the left and right endpoints. For <span class="math inline">\(x=0\)</span>, the endpoints are <span class="math inline">\(0\)</span> and <span class="math inline">\(Q_{1,n}(0.975)\)</span>. For <span class="math inline">\(x=n\)</span>, they are <span class="math inline">\(Q_{n,1}(0.025)\)</span> and <span class="math inline">\(1\)</span>. The interval extends to the boundary in each case because <span class="math inline">\(X\ge 0\)</span> and <span class="math inline">\(X\le n\)</span> hold with probability one.</p>
 <p>Casella and Berger, second edition, §9.2.1 covers confidence sets by test inversion. Exercise 9.21 derives the two-sided Clopper–Pearson interval. Agresti et al.&nbsp;§2.3.1 reviews frequentist inference for a proportion. <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Clopper%E2%80%93Pearson_interval">Wikipedia, Clopper–Pearson interval</a>.</p>
@@ -956,7 +1061,7 @@ L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:49%;">
-<div id="857ab18c" class="cell" data-execution_count="3">
+<div id="a1127002" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -989,7 +1094,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}
 </section>
 <section class="slide level2">
 
-<h3 id="a-likelihood-support-interval">A likelihood support interval <a href="https://www.sortie-nd.org/lme/Bayesian%20methods%20in%20ecology/Royall_2004_Likelihood_Paradigm.pdf#page=5" class="small">(Royall, Ch. 5)</a></h3>
+<h3 id="a-likelihood-support-interval">A likelihood support interval <a href="https://doi.org/10.7208/chicago/9780226789583.003.0005" class="small">(Royall, Ch. 5)</a></h3>
 <p>The curve shows how quickly support falls as <span class="math inline">\(\theta\)</span> moves away from the MLE</p>
 <div class="columns">
 <div class="column" style="width:37%;">
@@ -1004,7 +1109,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="ec8370ed" class="cell" data-execution_count="4">
+<div id="9f641dcb" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1015,7 +1120,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div>
 </div></div>
 <aside class="notes">
-<p>The entire relative-likelihood curve summarizes how well the observed data distinguish among different response probabilities. The <span class="math inline">\(1/8\)</span> interval is one conventional summary of that curve. A different cutoff gives a different support interval. Here the shaded values give the observed count at least <span class="math inline">\(1/8\)</span> of its likelihood at 0.80. This threshold describes relative evidence for this observation. A coverage claim would require calibration over repeated samples. <a href="https://www.sortie-nd.org/lme/Bayesian%20methods%20in%20ecology/Royall_2004_Likelihood_Paradigm.pdf#page=5">Royall, The Likelihood Paradigm for Statistical Evidence</a>.</p>
+<p>The entire relative-likelihood curve summarizes how well the observed data distinguish among different response probabilities. The <span class="math inline">\(1/8\)</span> interval is one conventional summary of that curve. A different cutoff gives a different support interval. Here the shaded values give the observed count at least <span class="math inline">\(1/8\)</span> of its likelihood at 0.80. This threshold describes relative evidence for this observation. A coverage claim would require calibration over repeated samples. <a href="https://doi.org/10.7208/chicago/9780226789583.003.0005">Royall, The Likelihood Paradigm for Statistical Evidence</a>.</p>
 <p><a href="https://en.wikipedia.org/wiki/Likelihood_function#Relative_likelihood_function">Relative likelihood and support intervals (Wikipedia)</a>.</p>
 <p>For the next patient, plugging <span class="math inline">\(\widehat{\theta}_{\mathrm{MLE}}=0.80\)</span> into the Bernoulli model gives the same prediction as the earlier sample proportion, because the point estimates coincide. Response is the most probable outcome. The 95% prediction set under that fitted model is <span class="math inline">\(\{0,1\}\)</span>. Formal predictive likelihood uses additional constructions to address the future outcome and the unknown parameter. <a href="https://academic.oup.com/jrsssb/article/48/1/1/7027762">Butler, Predictive Likelihood Inference with Applications</a>.</p>
 <style type="text/css">
@@ -1054,7 +1159,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="342af726" class="cell" data-execution_count="5">
+<div id="43fa5c72" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1155,7 +1260,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="299c1c01" class="cell" data-execution_count="6">
+<div id="701f678e" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1201,6 +1306,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <aside class="notes">
 <p>The mean of a Beta distribution is its first shape parameter divided by the sum of its shape parameters. Both posteriors put more mass on high response probabilities than their priors. The optimistic prior starts higher than the flat prior and also puts more weight on its own mean. After seeing the count, the optimistic prior gives the posterior mean 0.733 and the flat prior gives 0.750. Each credible interval contains 95% posterior probability under its own prior and the observed count. <a href="https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6">Agresti et al., §§2.2.1 and 2.3.2</a>.</p>
 <p>For <span class="math inline">\(\Beta(a,b)\)</span> with <span class="math inline">\(a,b&gt;1\)</span>, the mode is <span class="math inline">\((a-1)/(a+b-2)\)</span>. The uniform prior gives a posterior density proportional to <span class="math inline">\(L(\theta)\)</span>, so the MAP estimate and MLE are both 0.80 on the <span class="math inline">\(\theta\)</span> scale.</p>
+<p>Ask the same question again. “Is there a 95% probability that the response rate lies in the shaded interval?” Yes, under the indicated prior and model given eight responses, using the unrounded endpoints. Now ask what posterior probability we would give the earlier confidence interval. Under the uniform prior, the <span class="math inline">\(\Beta(9,3)\)</span> posterior assigns about 98.44% probability to the exact Clopper–Pearson interval. We can ask a Bayesian question about those same endpoints. The answer comes from the posterior, while the 95% confidence level describes the coverage of the procedure.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1409,9 +1515,13 @@ Bayesian
 <section id="diagnostic-quiz" class="slide level2">
 <h2>Diagnostic quiz</h2>
 <div class="key-point">
-<p>The <span class="alert">diagnostic quiz</span> will help us decide what to review as we begin the course</p>
+<p>Complete <a href="https://iit.instructure.com/courses/27964/assignments/113257">Homework 1 — Diagnostic Quiz</a> by Friday, January 15</p>
 </div>
-<p>I’ll post the instructions and due date when the quiz is ready</p>
+<ul>
+<li>Answer individually in Poll Everywhere using the link in Canvas</li>
+<li>Your anonymous responses will help us decide what to review</li>
+<li>Submit the completion statement in Canvas for <span class="alert">10 points</span></li>
+</ul>
 </section>
 <section id="what-is-where" class="slide level2">
 <h2>What is where?</h2>
@@ -2239,7 +2349,7 @@ I\mid\vY=\vy\sim\Norm(T,s_I^2), \qquad s_I^2=\frac{\sigma^2}{6}\sum_{i=1}^n h_i^
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="d5f5842c" class="cell" data-execution_count="7">
+<div id="8b78862c" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -2277,7 +2387,7 @@ s_I=1/\sqrt{96}\approx 0.102
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="23330910" class="cell" data-execution_count="8">
+<div id="6deac38a" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>

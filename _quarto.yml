@@ -51,8 +51,22 @@ website:
     right:
       - href: pages/canvas.qmd
         text: Canvas
+      - text: Related
+        menu:
+          - text: MATH 563 — Mathematical Statistics — Spring 2027
+            href: https://fjhickernell.github.io/MATH563Spring2027/
+          - text: MATH 332 — Linear Algebra — Fall 2026
+            href: https://fjhickernell.github.io/MATH332Fall2026/
+          - text: MATH 565 — Monte Carlo and Quasi-Monte Carlo Methods — Fall 2026
+            href: https://fjhickernell.github.io/MATH565Fall2026/
+          - text: MATH 476 — Statistics — Spring 2026
+            href: https://fjhickernell.github.io/MATH476Spring2026/
+          - text: MATH 563 — Mathematical Statistics — Spring 2026
+            href: https://fjhickernell.github.io/MATH563Spring2026/
+          - text: QMCPy
+            href: https://qmcpy.org/
   page-footer:
-    left: "© 2027 Fred J. Hickernell · Illinois Institute of Technology"
+    left: "© 2027 [Fred J. Hickernell](https://fjhickernell.github.io/) · Illinois Institute of Technology"
 course_repo: "https://github.com/fjhickernell/MATH574Spring2027"
 course_repo_label: "MATH574Spring2027 on GitHub"
 jupyter: qmcpy

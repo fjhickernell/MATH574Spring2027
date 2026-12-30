@@ -43,7 +43,7 @@ Consult the Obsidian vault notes `GitTracked/Workflows/Triannual Maintenance Che
 
 ## Definite Pinned Dependencies
 
-HickernellAcademicLib (`classlib/`), HickernellTestArchive (`assets/tests/archive/`), and QMCSoftware/QMCPy (`qmcpy/`) are required, read-only submodules. The parent repository records their exact commits. Verify that `git submodule status` reports the recorded revisions and initialize recursively for fresh clones and builds.
+HickernellAcademicLib (`classlib/`), HickernellTestArchive (`assets/tests/archive/`), and QMCSoftware/QMCPy (`qmcpy/`) are required submodules. Develop reusable changes in `classlib/` and validate them in the course before library publication. Keep the test archive and QMCPy read-only. The parent repository records their exact commits. Verify that `git submodule status` reports the recorded revisions and initialize recursively for fresh clones and builds.
 
 ## Python Dependency Setup
 

@@ -6,7 +6,7 @@ The canonical public checkout is `~/SoftwareRepositories/MATH574Spring2027`; the
 
 This is the authoritative source skeleton for MATH 574 Spring 2027. Read `README.md`, `PLAN.md`, `STATUS.md`, `AUTHOR_WORKFLOW.md`, and `notes/NEXT.md` before substantive work; inspect Git status and submodule status.
 
-Only MATH563Spring2027 and MATH574Spring2027 are writable for this project. MATH563Spring2026, MATH565Fall2026, earlier courses, SharedConfigs, GitTracked, and canonical libraries are read-only. The `classlib` dependency is pinned and read-only; do not edit it or advance its pointer without explicit authorization.
+Work in MATH563Spring2027 and MATH574Spring2027. During Spring 2027, develop generally applicable improvements directly in the active course's `classlib/` checkout and validate them there. Follow the shared library workflow for publication and deliberate pin updates. Keep course-specific changes in the course repository. Prior courses, SharedConfigs, GitTracked, and other canonical libraries are read-only for course work.
 
 Use `563` and `574` as this workspace's current-course shorthand. Identify references by semester and year. Do not adopt Fall 2026 shorthand, Canvas IDs, staffing, deadlines, lecture ledgers, or Dashboard-edit requirements into this project.
 
@@ -41,7 +41,9 @@ Validate adoption with `python3 classlib/tools/bootstrap_consumer.py check .`; r
 
 ## Checkpoint Scope
 
-A Checkpoint in this Spring 2027 teaching project includes both Spring repositories when both have eligible changes, and no reference or infrastructure repository. Apply the global workflow independently to each repository. Do not synchronize or edit the Dashboard or managed registry merely because of a course Checkpoint.
+A Spring 2027 Checkpoint includes both course repositories when both have eligible changes. Apply the global workflow independently to each. Keep reference and infrastructure repositories outside this scope.
+
+For reusable `classlib` changes, follow the shared library workflow. Transfer the validated changes from the active course checkout to the canonical `HickernellAcademicLib` checkout, validate them there, and commit and push to its configured GitHub upstream. Verify the published commit before updating the affected course pins. Validate the courses with the new pins, then commit and push the course repositories. Preserve unrelated library work. Do not synchronize or edit the Dashboard or managed registry merely because of a course Checkpoint.
 
 <!-- classlib-consumer-contract:start -->
 ## Shared classlib guidance

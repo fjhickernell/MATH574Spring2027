@@ -4,13 +4,13 @@
 
 Build a coherent Bayesian Computational Statistics course using the current HickernellAcademicLib course-site family. MATH 563 Spring 2026 supplies the MATH 563 content model; MATH 565 Fall 2026 supplies the more recent infrastructure and teaching workflow model.
 
-Prior courses, SharedConfigs, GitTracked, and canonical shared-library repositories serve as read-only references for Spring course work. Only the two Spring 2027 repositories may be changed.
+Develop general teaching improvements in the active course's `classlib/` checkout. Keep course-specific work in the two Spring 2027 repositories. At Checkpoint, publish reusable changes through the canonical HickernellAcademicLib checkout before advancing course pins. Prior courses, SharedConfigs, GitTracked, and other canonical libraries serve as read-only references.
 
 ## Architecture
 
 Use a root Quarto website, an independent RevealJS slide project, course-specific pages and assets, and the pinned `classlib` dependency. Render both projects and assemble slides beneath the website output. Keep schedules and assessment policies semester-specific; never carry forward old Canvas identifiers, staffing, deadlines, or private assessments.
 
-HickernellAcademicLib at `classlib/`, HickernellTestArchive at `assets/tests/archive/`, and QMCSoftware/QMCPy at `qmcpy/` are read-only dependencies. Use `git submodule status` to check their initialized revisions against the recorded Git pins.
+HickernellAcademicLib at `classlib/`, HickernellTestArchive at `assets/tests/archive/`, and QMCSoftware/QMCPy at `qmcpy/` are pinned dependencies. Keep the test archive and QMCPy read-only. Use `git submodule status` to check their initialized revisions against the recorded Git pins.
 
 ## Development Direction
 

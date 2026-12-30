@@ -1,3 +1,12 @@
+canvas:
+  course: https://iit.instructure.com/courses/27964
+  assignment_1: https://iit.instructure.com/courses/27964/assignments/113257
+
+office_hours:
+  january_teams: "https://bookings.cloud.microsoft/bookwithme/user/037b70c376b1407ea8aa7e57c242da0e@illinoistech.edu/meetingtype/al-lFaIMh0ubbPke5lcyfA2?anonymous&ismsaljsauthenabled"
+  monday_teams: "https://bookings.cloud.microsoft/bookwithme/user/037b70c376b1407ea8aa7e57c242da0e@illinoistech.edu/meetingtype/q4nBN7B4t0Wfb6SxqRQS-w2?anonymous&ismsaljsauthenabled"
+  thursday_in_person: "https://bookings.cloud.microsoft/bookwithme/user/037b70c376b1407ea8aa7e57c242da0e@illinoistech.edu/meetingtype/JdiVLo3QX0qH38r83lT6Ug2?anonymous&ismsaljsauthenabled"
+
 course_number: "MATH 574"
 course_name: "Bayesian Computational Statistics"
 semester: "Spring 2027"

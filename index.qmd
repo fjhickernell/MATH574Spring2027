@@ -8,8 +8,12 @@ title-block-banner: false
 
 This is the course website for **MATH 574 — Spring 2027** at Illinois Institute of Technology.
 
-- **Classes:** {{< meta meeting_days >}}, {{< meta meeting_time >}}.
+- **Classes:** {{< meta meeting_days >}}, {{< meta meeting_time >}} Central.
 - **Room:** {{< meta meeting_room >}}.
+
+::: {.key-point}
+Week 1 lectures will be recorded. In Week 2, work through the materials online. Check [Canvas](pages/canvas.qmd) for class announcements.
+:::
 
 ## Course Description
 
@@ -28,7 +32,12 @@ How can we learn from data, express what remains uncertain, and make useful pred
 
 - *Institution:* Illinois Institute of Technology
 - *Email:* <hickernell@illinoistech.edu>
-- *Office hours:* To be announced
+- *Office hours:* Book a 30-minute appointment. All times are Central.
+
+  - [Thursday, January 14 or 21 on Teams]({{< meta office_hours.january_teams >}}), 2:30–5:30 PM
+  - [Mondays on Teams]({{< meta office_hours.monday_teams >}}), January 25–April 26, 9 AM–noon
+  - [Thursdays in Galvin Tower 18C3-1]({{< meta office_hours.thursday_in_person >}}), January 28–April 29, 2:30–5:30 PM
+
 - *Teaching assistant:* Details to be announced
 
 </details>
@@ -71,7 +80,7 @@ By the end of this course, students should be able to:
 - [Project](pages/project.qmd): project requirements and peer assessment.
 - [Resources](pages/resources.qmd): textbook, references, software, and access instructions.
 - [Course policies](pages/policies.qmd): policies pending instructor review.
-- [Canvas](pages/canvas.qmd): course link pending.
+- [Canvas](pages/canvas.qmd): assignments, submissions, and grades.
 
 </details>
 
@@ -181,9 +190,13 @@ By the end of this course, students should be able to:
 
 </details>
 
-## Assessment
+## Assessment {#assessment}
 
-- [**Assignments:**](pages/homework.qmd) instructions and submission arrangements will be posted as they are confirmed.
-- [**Project:**](pages/project.qmd) article review or computational study, with a presentation, handout, and assessment of two peers' presentations.
-- [**Tests and final examination:**](pages/tests.qmd) dates, coverage, and allowed materials await confirmation.
-- **Grading weights and course policies:** pending instructor review; see [Course Policies](pages/policies.qmd).
+| Component | Course grade |
+|:---|---:|
+| [Homework](pages/homework.qmd) | 15% |
+| [Midterm tests](pages/tests.qmd) | 25% |
+| [Project](pages/project.qmd) | 20% |
+| [Final exam](pages/tests.qmd) | 40% |
+
+The [project](pages/project.qmd) includes a presentation, a handout, and feedback on two peers’ presentations. See [Course Policies](pages/policies.qmd) for grading details.

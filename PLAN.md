@@ -22,9 +22,9 @@ Use the opener to orient students to the course website, explain what a posterio
 
 The proposed course outline combines the historical syllabus with Agresti: foundations → 00/01; single-parameter inference → 01/02; multiparameter normal models and asymptotics → 03/04; hierarchical models → 05; posterior computation → 06 with an earlier software primer; regression → 04/05; mixtures and selected multivariate topics → 07 supplements. Promote appropriate starred sections on exchangeability, large-sample behavior, matrix formulations, and hierarchies to core course material.
 
-Use the Welcome page for the course overview and collapsible unit outlines, following the MATH 565 Fall 2026 model. Maintain the proposed 15-teaching-week plan and detailed timing budgets on Schedule, with deck identities and hour allocations in `course-metadata.yml`; maintain book and software details on Resources. The approximate content budget totals 40 hours; its 37.5-hour version fits 30 Tuesday/Thursday 75-minute meetings. In-class assessments or project presentations reduce that budget further. Preserve the balance of Bayesian inference, modeling, interpretation, computation, and criticism; do not turn the course into a predominantly Monte Carlo course. Further Gaussian process applications compete with the other optional extensions.
+Use the Welcome page for the course overview and collapsible unit outlines, following the MATH 565 Fall 2026 model. Maintain the proposed 15-teaching-week plan and detailed timing budgets on Schedule, with deck identities and hour allocations in `course-metadata.yml`; maintain book and software details on Resources. The approximate content budget totals 40 hours; its 37.5-hour version fits 30 Tuesday/Thursday 75-minute meetings. In-class assessments reduce that budget further. Preserve the balance of Bayesian inference, modeling, interpretation, computation, and criticism; do not turn the course into a predominantly Monte Carlo course. Further Gaussian process applications compete with the other optional extensions.
 
-Next review the proposed roadmap and develop a representative chapter deck and Python notebook, retaining placeholders for the unconfirmed room, Canvas, staffing, and assessment arrangements. The chapter decks are scope outlines, not finished lessons.
+Next review the proposed roadmap and develop a representative chapter deck and Python notebook. The chapter decks are scope outlines. The Canvas course and January 15 diagnostic deadline are confirmed. The classroom, staffing, and remaining assessment arrangements are pending.
 
 Private assessments use the shared fh-exam workflow in a separate private workspace. Public assessment release follows the global grading-complete boundary.
 
@@ -38,7 +38,7 @@ MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM; the room will be annou
 
 ## Course Projects
 
-Both courses retain the Spring 2026 MATH 563 project structure and assessment form. Keep new course-specific submission forms, approval lists, and presentation schedules separate. Confirm dates and links before release.
+Both courses retain the Spring 2026 MATH 563 project structure and assessment form. Topics are due February 12 and sign-ups March 26. Separate presentation sessions run April 19–21 outside regular meetings. Verify the course-specific submission forms, approval lists, and presentation schedules before release.
 
 ## End-of-Fall Transition
 

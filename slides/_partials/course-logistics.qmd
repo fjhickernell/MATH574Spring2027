@@ -9,10 +9,12 @@
 ## Diagnostic quiz
 
 ::: {.key-point}
-The [diagnostic quiz]{.alert} will help us decide what to review as we begin the course
+Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) by Friday, January 15
 :::
 
-I’ll post the instructions and due date when the quiz is ready
+- Answer individually in Poll Everywhere using the link in Canvas
+- Your anonymous responses will help us decide what to review
+- Submit the completion statement in Canvas for [10 points]{.alert}
 
 ## What is where?
 

@@ -2,4 +2,6 @@
 title: "Canvas"
 ---
 
-The Illinois Tech Canvas course link for Spring 2027 has not yet been confirmed. Grades and submissions will be managed in Canvas once the course is available.
+Use [MATH 574-01 in Canvas]({{< meta canvas.course >}}) for announcements, assignments, submissions, and grades. Enrolled students will have access when the course opens.
+
+The [Canvas syllabus]({{< meta canvas.course >}}/assignments/syllabus) lists assignment due dates. Look in Panopto Video for Week 1 recordings and check Announcements for Week 2 study instructions.

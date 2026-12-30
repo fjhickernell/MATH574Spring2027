@@ -7,7 +7,7 @@ subtitle: |
   <span class="deck-title">{{< meta deck_title >}}</span><br>
   <span class="deck-meta"><a href="{{< meta references.eh.url >}}">{{< meta references.eh.short >}}</a>, Chs. 2–4<br>
   <a href="{{< meta texts.cb.url >}}">{{< meta texts.cb.short >}}</a>, §§7.2.2 and 9.2.1<br>
-  [Agresti et al.](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6), §§2.1–2.3</span>
+  [Agresti et al.](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5), §§1.1, 1.5.3 and 2.1–2.3</span>
 format:
   revealjs:
     fig-format: svg
@@ -62,13 +62,13 @@ Update uncertainty about an unknown, then carry it into a prediction or calculat
 
 For personal reasons that I will explain in the first lecture
 
-- [Week 1]{.alert} — I’ll prerecord the lectures
-- [Week 2]{.alert} — I’ll give the lectures online
+- [Week 1]{.alert} — Watch the recorded lectures in Canvas
+- [Week 2]{.alert} — Work through the online materials at your own pace
 
 ::: {.key-point}
 All arrangements are [subject to change]{.alert}
 
-I’ll send announcements via [Canvas]{.alert}
+I’ll announce any live Q&A sessions in [Canvas]{.alert}
 :::
 
 # {{< meta course_name >}} {#bayesian-computational-statistics}
@@ -97,6 +97,8 @@ In our small trial we can calculate this probability directly. For a more compli
 ::: {.columns}
 ::: {.column width="47%"}
 - [A model for the response count](#a-model-for-the-response-count)
+- [What gets a probability distribution?](#what-gets-a-probability-distribution)
+- [What does a 95% interval mean?](#what-does-a-95-interval-mean)
 - [Frequentist view of repeated trials](#frequentist-view-of-repeated-trials)
 - [Likelihood perspective](#likelihood-perspective)
 - [Bayesian perspective](#bayesian-perspective)
@@ -153,6 +155,114 @@ The random count $X$ took the observed value $x=8$
 
 ::: {.notes}
 Ten is the planned sample size. Check whether these patients and the next patient are comparable enough to share the same response probability. The binomial model follows from ten independent Bernoulli outcomes at a common probability. The coefficient counts the ways to choose the $x$ patients who respond. The PMF is zero outside $\{0,\ldots,n\}$. We use $\varrho$ for probability mass functions in discrete models and for probability density functions in continuous models.
+:::
+
+## What gets a probability distribution? {#what-gets-a-probability-distribution}
+
+For each $\theta$, both approaches use the same binomial probabilities $\varrho(x\mid\theta)$ for the count $X$
+
+::: {.columns}
+::: {.column width="47%"}
+<h3>Frequentist</h3>
+
+The rate $\theta$ is [fixed and unknown]{.alert}
+
+The count $X$ varies from trial to trial
+
+If $\theta=0.60$, how often would at least eight patients respond?
+
+\begin{gather*}
+\Prob_{0.60}(X\ge 8)\approx 0.167
+\end{gather*}
+
+The [law of large numbers]{.alert} links this probability to the long-run frequency of the event
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
+<h3>Bayesian</h3>
+
+Model $\theta$ as [random]{.alert} with a prior density. Now $X$ and $\theta$ have a joint distribution
+
+\begin{gather*}
+\varrho(x,\theta)=\varrho(x\mid\theta)\,\varrho_{\mathrm{prior}}(\theta)
+\end{gather*}
+
+With a uniform prior and eight responses, how likely is it that $\theta>0.60$?
+
+\begin{gather*}
+\Prob(\theta>0.60\mid X=8)\approx 0.881
+\end{gather*}
+
+This [subjective probability]{.alert} expresses our updated degree of belief
+:::
+:::
+
+::: {.key-point}
+What do we hold fixed in each question?
+:::
+
+::: {.notes}
+Start with the two questions. On the left we stipulate the rate and ask about possible data. On the right we know the data and ask about the unknown rate. The first event includes eight, nine, or ten responses. The second uses exactly eight. We will calculate both probabilities in [Why Bayesian?](#why-bayesian).
+
+On the frequentist side, $\varrho(x\mid\theta)$ is the sampling distribution indexed by a fixed $\theta$. It sums to one over the possible counts. Once we observe $x=8$, the same expression as a function of $\theta$ is the likelihood $L(\theta;8)$. It compares how well different rates explain the observation. To get a posterior distribution for the rate, we multiply by the prior density and normalize.
+
+The law of large numbers explains the frequency interpretation. Under the model, in independent repetitions of the ten-patient trial at $\theta=0.60$, the fraction of trials with at least eight responses converges almost surely to $\Prob_{0.60}(X\ge 8)\approx 0.1673$. The law starts from a probability model. It also explains why the fraction of independent draws from the posterior above $0.60$ estimates the posterior probability. Here we repeat a calculation with the data held fixed.
+
+In the subjective interpretation, probability expresses a degree of belief given the information available. Two investigators may have different evidence about comparable treatments and choose different priors. The rate can stay the same while what we know about it changes. Ask what evidence would justify a prior that concentrates near $0.50$. [Agresti et al., §§1.1–1.3](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
+:::
+
+## What does a $95\%$ interval mean? {#what-does-a-95-interval-mean}
+
+Suppose two analyses of the same sample $d$ give $[8,12]$ for a population mean $\mu$
+
+::: {.main-message}
+Can we say “There’s a $95\%$ probability that $\mu$ lies in $[8,12]$”?
+:::
+
+::: {.columns}
+::: {.column width="47%"}
+<h3>Frequentist confidence interval</h3>
+
+The mean $\mu$ is fixed. A random sample $D$ gives a [random interval]{.alert} $C(D)$
+
+\begin{gather*}
+\Prob_\mu\bigl(\mu\in C(D)\bigr)=0.95
+\end{gather*}
+
+In repeated sampling, $95\%$ of the intervals cover the same $\mu$ in the long run
+
+::: {.key-point}
+[No]{.alert} — The observed interval $C(d)=[8,12]$ either covers $\mu$ or misses it
+:::
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
+<h3>Bayesian credible interval</h3>
+
+Given the data, the interval $[8,12]$ is fixed and $\mu$ has a [posterior distribution]{.alert}
+
+\begin{gather*}
+\Prob(8\le\mu\le12\mid D=d)=0.95
+\end{gather*}
+
+The posterior assigns $95\%$ of its probability to values of $\mu$ between 8 and 12
+
+::: {.key-point}
+[Yes]{.alert} — Given these data, our model and our prior, that is exactly what we mean
+:::
+:::
+:::
+
+::: {.notes}
+Ask students to say the sentence aloud. Many have learned to avoid it when reporting a confidence interval. What changed? The endpoints are identical. The probability statements refer to different sources of uncertainty.
+
+On the left, imagine drawing a fresh sample each time and applying the same interval procedure. The population mean stays put. For this example, assume the procedure has exactly 95% coverage for each fixed $\mu$. Once we have our sample, the interval is fixed too. We do not know whether it covers $\mu$. The coverage guarantee belongs to the procedure.
+
+On the right, keep the sample we actually observed. We represent our uncertainty about the one unknown mean by a distribution. The posterior probability of the event $8\le\mu\le12$ is 0.95. We can say the sentence because we have specified the model and prior and conditioned on the data. The population mean need not change for our beliefs about it to change.
+
+Return to the trial. The [confidence interval](#an-exact-two-sided-95-confidence-interval) procedure has at least 95% coverage because the count is discrete. The [credible interval](#posterior-estimates-and-credible-intervals) contains 95% of the posterior probability for the chosen prior. Ask students which statement they can make about the interval in hand. [Agresti et al., §1.5.3](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
 :::
 
 ## Frequentist view of repeated trials [({{< meta references.eh.initials >}} §2.1)]({{< meta references.eh.url >}}){.small} {#frequentist-view-of-repeated-trials}
@@ -284,6 +394,8 @@ with plt.rc_context({"font.size": 18, "axes.labelsize": 20, "mathtext.fontset": 
 For $x=8$, the shaded [Clopper–Pearson interval]{.alert} is $[Q_{8,3}(0.025),\ Q_{9,2}(0.975)]\approx[0.444,\ 0.975]$
 
 ::: {.notes}
+Return to [what a 95% interval means](#what-does-a-95-interval-mean). Ask “Is there a 95% probability that the true response rate lies in this shaded interval?” The observed interval either covers the fixed rate or misses it. The probability statement above concerns the random endpoints before we see the count.
+
 Each plotted tail probability comes from a binomial sampling distribution for the value of $\theta$ on the horizontal axis. The observed count $x=8$ supplies the cutoff in both tails, and $X$ in the tail calculation is the random count in a repeated trial. The vertical axis uses square-root spacing to make small probabilities easier to read, and the tick labels give the probabilities themselves. At the lower endpoint, eight or more responses has probability 0.025. Smaller response probabilities make that upper tail even rarer. At the upper endpoint, eight or fewer responses has probability 0.025. Larger response probabilities make that lower tail even rarer. The band contains the $\theta$ values for which both tails are at least 0.025. Each hypothetical repetition produces its own count and confidence interval. The endpoint calculations use the exact binomial probabilities, and the discreteness of the count can make coverage higher than 95%.
 
 Let $F_{a,b}$ be the CDF of $\Beta(a,b)$. For $x>0$, $\Prob_\theta(X\ge x)=F_{x,n-x+1}(\theta)$. For $x<n$, $\Prob_\theta(X\le x)=1-F_{x+1,n-x}(\theta)$. Inverting the CDFs gives the quantiles for the left and right endpoints. For $x=0$, the endpoints are $0$ and $Q_{1,n}(0.975)$. For $x=n$, they are $Q_{n,1}(0.025)$ and $1$. The interval extends to the boundary in each case because $X\ge 0$ and $X\le n$ hold with probability one.
@@ -389,7 +501,7 @@ Casella and Berger, second edition, §7.2.2 and Example 7.2.7 give the maximum l
 
 ---
 
-### A likelihood support interval [(Royall, Ch. 5)](https://www.sortie-nd.org/lme/Bayesian%20methods%20in%20ecology/Royall_2004_Likelihood_Paradigm.pdf#page=5){.small} {#a-likelihood-support-interval}
+### A likelihood support interval [(Royall, Ch. 5)](https://doi.org/10.7208/chicago/9780226789583.003.0005){.small} {#a-likelihood-support-interval}
 
 The curve shows how quickly support falls as $\theta$ moves away from the MLE
 
@@ -439,7 +551,7 @@ with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
 :::
 
 ::: {.notes}
-The entire relative-likelihood curve summarizes how well the observed data distinguish among different response probabilities. The $1/8$ interval is one conventional summary of that curve. A different cutoff gives a different support interval. Here the shaded values give the observed count at least $1/8$ of its likelihood at 0.80. This threshold describes relative evidence for this observation. A coverage claim would require calibration over repeated samples. [Royall, The Likelihood Paradigm for Statistical Evidence](https://www.sortie-nd.org/lme/Bayesian%20methods%20in%20ecology/Royall_2004_Likelihood_Paradigm.pdf#page=5).
+The entire relative-likelihood curve summarizes how well the observed data distinguish among different response probabilities. The $1/8$ interval is one conventional summary of that curve. A different cutoff gives a different support interval. Here the shaded values give the observed count at least $1/8$ of its likelihood at 0.80. This threshold describes relative evidence for this observation. A coverage claim would require calibration over repeated samples. [Royall, The Likelihood Paradigm for Statistical Evidence](https://doi.org/10.7208/chicago/9780226789583.003.0005).
 
 [Relative likelihood and support intervals (Wikipedia)](https://en.wikipedia.org/wiki/Likelihood_function#Relative_likelihood_function).
 
@@ -621,6 +733,8 @@ Dashed curves are priors • Dots mark the MAP estimates • Shading leaves $2.5
 The mean of a Beta distribution is its first shape parameter divided by the sum of its shape parameters. Both posteriors put more mass on high response probabilities than their priors. The optimistic prior starts higher than the flat prior and also puts more weight on its own mean. After seeing the count, the optimistic prior gives the posterior mean 0.733 and the flat prior gives 0.750. Each credible interval contains 95% posterior probability under its own prior and the observed count. [Agresti et al., §§2.2.1 and 2.3.2](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6).
 
 For $\Beta(a,b)$ with $a,b>1$, the mode is $(a-1)/(a+b-2)$. The uniform prior gives a posterior density proportional to $L(\theta)$, so the MAP estimate and MLE are both 0.80 on the $\theta$ scale.
+
+Ask the same question again. “Is there a 95% probability that the response rate lies in the shaded interval?” Yes, under the indicated prior and model given eight responses, using the unrounded endpoints. Now ask what posterior probability we would give the earlier confidence interval. Under the uniform prior, the $\Beta(9,3)$ posterior assigns about 98.44% probability to the exact Clopper–Pearson interval. We can ask a Bayesian question about those same endpoints. The answer comes from the posterior, while the 95% confidence level describes the coverage of the procedure.
 :::
 
 ---

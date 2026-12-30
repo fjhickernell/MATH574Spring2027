@@ -21,7 +21,8 @@
 - [x] Confirm MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM.
 - [ ] Confirm the room and final examination slot.
 - [x] Select Agresti et al. as the required textbook, with Gelman et al., Reich–Ghosh, and Efron–Hastie as additional references.
-- [ ] Confirm Canvas course, staffing, and assessment policies.
+- [x] Confirm the Spring 2027 MATH 574 Canvas course and set up the grade weights and first homework draft.
+- [ ] Confirm staffing and remaining assessment policies.
 - [x] Carry forward the Spring 2026 MATH 563 project requirements and peer assessment form for both Spring courses.
 - [x] Sketch a 15-teaching-week roadmap blending Agresti and the earlier syllabus, with 40-hour and 37.5-hour budgets on Schedule and collapsible unit outlines on Welcome.
 - [x] Draft the clinical-trial opening and its frequentist and likelihood slides, with linked readings for all three perspectives.

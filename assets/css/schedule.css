@@ -3,3 +3,32 @@
 .dated-meetings table td:nth-child(2) {
   white-space: nowrap;
 }
+
+@media (max-width: 575px) {
+  .dated-meetings table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 15.5rem;
+    font-size: 0.875rem;
+  }
+
+  .dated-meetings table th:first-child {
+    width: 2.7rem;
+  }
+
+  .dated-meetings table th:nth-child(2) {
+    width: 3.4rem;
+  }
+
+  .dated-meetings table th:nth-child(2),
+  .dated-meetings table td:nth-child(2),
+  .dated-meetings table td:nth-child(4) {
+    white-space: normal;
+  }
+
+  .dated-meetings table th,
+  .dated-meetings table td {
+    padding-inline: 0.2rem;
+    overflow-wrap: anywhere;
+  }
+}

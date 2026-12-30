@@ -3,12 +3,12 @@ title: "Schedule"
 css: ../assets/css/schedule.css
 ---
 
-- **MATH 574 meetings:** Tuesdays and Thursdays, **11:25 AM–12:40 PM**.
-- **Room:** to be announced.
+- **MATH 574 meetings:** {{< meta meeting_days >}}, **{{< meta meeting_time >}} Central**.
+- **Room:** {{< meta meeting_room >}}.
 - See the [course outline](../index.qmd#course-roadmap), [proposed teaching plan](#teaching-plan), and [hour budgets](#hour-budgets) for the planned sequence.
-- Date-by-date topic coverage and assessment arrangements are still to be finalized.
+- I’ll add lecture topics and materials as we go.
 
-Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar/academic-calendar), checked September 18, 2026. Week numbers count semester calendar weeks, including Spring Break. Topic and materials cells are intentionally blank.
+Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar/academic-calendar). Week numbers count semester calendar weeks, including Spring Break.
 
 ## January
 
@@ -16,10 +16,11 @@ Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar
 
 | Week | Date | Topic | Slides / Materials |
 |---:|:---|:---|:---|
-| 1 | Tue Jan 12 |  | |
-| 1 | Thu Jan 14 |  | |
-| 2 | Tue Jan 19 |  | |
-| 2 | Thu Jan 21 |  | |
+| 1 | Tue Jan 12 | Recorded lecture | [Why Bayesian?](../slides/00-why-bayesian.html) |
+| 1 | Thu Jan 14 | Recorded lecture | |
+| 1 | Fri Jan 15 | **Homework 1 due** | [Diagnostic quiz](homework.qmd#diagnostic-quiz) |
+| 2 | Tue Jan 19 | Online study | |
+| 2 | Thu Jan 21 | Online study | |
 | 3 | Tue Jan 26 |  | |
 | 3 | Thu Jan 28 |  | |
 
@@ -35,6 +36,7 @@ Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar
 | 4 | Thu Feb 4 |  | |
 | 5 | Tue Feb 9 |  | |
 | 5 | Thu Feb 11 |  | |
+| 5 | Fri Feb 12 | **Project topic due** | [Submit your topic](project.qmd#submission) |
 | 6 | Tue Feb 16 |  | |
 | 6 | Thu Feb 18 |  | |
 | 7 | Tue Feb 23 |  | |
@@ -56,6 +58,7 @@ Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar
 | 10 | Thu Mar 18 | **No class — Spring Break** | |
 | 11 | Tue Mar 23 |  | |
 | 11 | Thu Mar 25 |  | |
+| 11 | Fri Mar 26 | **Presenter and observer sign-ups due** | [Project sign-ups](project.qmd#presentations-and-observations) |
 | 12 | Tue Mar 30 |  | |
 
 :::
@@ -71,6 +74,7 @@ Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar
 | 13 | Thu Apr 8 |  | |
 | 14 | Tue Apr 13 |  | |
 | 14 | Thu Apr 15 |  | |
+| 15 | Mon–Wed Apr 19–21 | **Project presentations** | [Separate sessions](project.qmd#presentations-and-observations) |
 | 15 | Tue Apr 20 |  | |
 | 15 | Thu Apr 22 |  | |
 | 16 | Tue Apr 27 |  | |
@@ -96,7 +100,7 @@ The university examination period is May 3–8. MATH 574's exact examination slo
 
 - Teaching-week numbers below exclude Spring Break.
 - The dated schedule above counts calendar weeks, including the break.
-- This sequence is proposed; assessment dates have not been assigned.
+- This sequence is tentative. We’ll adjust it as we see how much we cover in each lecture.
 
 <details>
 <summary><strong>Fifteen teaching weeks</strong></summary>
@@ -125,7 +129,7 @@ The university examination period is May 3–8. MATH 574's exact examination slo
 - **Sketch:** a 40-hour planning sketch of possible content.
 - **Plan:** fits the meeting pattern by trimming half an hour each from approximation detail and advanced computation, and 1½ hours from optional extensions.
 - **Included:** worked examples, discussion, and synthesis.
-- **Further adjustment:** examinations or project presentations held in regular class time reduce the content budget.
+- **Further adjustment:** in-class examinations reduce the content budget. Project presentations will take place in separate sessions.
 
 <details>
 <summary><strong>Hours by deck</strong></summary>

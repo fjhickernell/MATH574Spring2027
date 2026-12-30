@@ -2,4 +2,10 @@
 title: "Assignments"
 ---
 
-Assignment instructions, due dates, grading policies, and submission links will be posted after confirmation. No assignments have been released for Spring 2027.
+## Homework 1 — Diagnostic quiz {#diagnostic-quiz}
+
+Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) individually by **Friday, January 15 at 11:59 PM Central**.
+
+Open the Poll Everywhere link in the Canvas assignment. This anonymous self-assessment will help me decide what to review. After finishing the quiz, return to Canvas and submit the completion statement for **10 points**.
+
+See the [Schedule](schedule.qmd) for other deadlines.

@@ -6,13 +6,17 @@ MATH 574 Spring 2027 has its canonical public checkout in SoftwareRepositories w
 
 The opener uses two examples. The clinical trial compares frequentist, likelihood, and Bayesian answers to the same three questions. It contrasts plug-in prediction with averaging over the posterior for two new patients. [Why Bayesian?](../slides/00-why-bayesian.qmd#why-bayesian) closes the trial by weighing the costs of a larger study and checking the decision rule’s false-positive rate. [Why Bayesian for quadrature?](../slides/00-why-bayesian.qmd#why-bayesian-for-quadrature) contrasts a curvature bound with a posterior probability of meeting an error tolerance. The linked terms index follows quadrature, then Big Ideas and What Comes Next.
 
+[MATH 574-01 in Canvas](https://iit.instructure.com/courses/27964) and [Homework 1](https://iit.instructure.com/courses/27964/assignments/113257) are unpublished. The grade weights and January 15 diagnostic deadline are set. Wait until after recording for the instructor’s publication decision. Verify student access to Homework 1 after publication.
+
+The Canvas Welcome page and the local course site link to the same 30-minute office-hour appointments. Teams appointments run January 14 and 21, then Mondays January 25–April 26. In-person Thursdays in Galvin Tower 18C3-1 run January 28–April 29. Assignments is enabled in course navigation.
+
 ## Immediate Next Task
 
-Rehearse the opener against the proposed introductory hour. Check the first-week arrangements and the Course Logistics links before recording. The quadrature example uses the shared notebook’s absolute-distance kernel to derive the trapezoidal rule and an integral credible interval for three evaluations of $e^{-10x^2}$ on $[0,1]$.
+Rehearse and record the opener. The trial now includes [two probability slides](../slides/00-why-bayesian.qmd#what-gets-a-probability-distribution) on the meaning of probability and the interpretation of confidence and credible intervals. After recording, add a highlighted “Start here for the first lecture (recorded)” link in Canvas, Welcome, and Schedule. Check playback and student access. Prepare Week 2 online study materials.
 
 Review the complete clinical trial sequence with the instructor, including the comparisons of the three perspectives, the second trial, and the stopping-rule example. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
-Review the Welcome outline and proposed teaching weeks, then develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the assessment approach and assign dated topic coverage. Confirm the room, Canvas, staffing, and final examination slot when available.
+Use actual lecture pacing to update the Schedule. Develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the room, staffing, remaining assessment policies, and final examination slot. [Assessment](../index.qmd#assessment) gives the four grade weights.
 
 ## Clinical Trial Opener
 
@@ -61,10 +65,10 @@ the whole stopping procedure.
 
 ## Questions to Resolve
 
-- What are the confirmed Canvas course, room, staffing, and assessment policies?
+- What are the confirmed room, staffing, and remaining assessment policies?
 - Which optional extensions should use the limited time: mixtures and multivariate models, selected Agresti chapter 7 applications, or further Gaussian process applications?
 - When discussing prior specification, consider returning to the quadrature example to show how to choose the kernel scale $\sigma$.
-- How much regular class time will examinations and project presentations require? Reduce the content budget accordingly.
+- How much regular class time will examinations require? Reduce the content budget accordingly.
 
 ## Definition of Done for the Head Start
 
@@ -72,7 +76,7 @@ Both local website and slide projects render; assembled navigation and library a
 
 ## Confirmed Project Requirements
 
-MATH 574 uses the Spring 2026 MATH 563 article-review or computational-study project, presentation and handout requirements, and two-peer assessment requirement. Prepare the Spring 2027 forms and scheduling links. Dates remain TBD.
+MATH 574 uses the Spring 2026 MATH 563 article-review or computational-study project, presentation and handout requirements, and two-peer assessment requirement. Topics are due February 12, presenter and observer sign-ups March 26, and separate presentation sessions run April 19–21. Confirm the times and location and verify the Spring 2027 course-specific forms and scheduling links before posting them.
 
 ## End-of-Fall Preparation
 

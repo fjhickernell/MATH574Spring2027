@@ -4,14 +4,14 @@
     "href": "pages/tests.html",
     "title": "Tests and Examinations",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\n\n\n\n\nTest dates, coverage, and allowed materials are pending confirmation. See Assessment for grading weights. Released worked answers will appear here only after grading is complete."
+    "text": "Check back for updates.\n\n\n\n\nAll tests and exams, including the final exam, are in class. AI is prohibited on all tests and exams. See Course Policies for the AI rules.\nI’ll post test dates on the Schedule. For each test, I’ll list the topics it covers and the materials you may use on this page. See Assessment for grading weights. I’ll post worked answers after grading is complete."
   },
   {
     "objectID": "pages/schedule.html",
     "href": "pages/schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\nDates follow the Illinois Tech academic calendar. Week numbers count semester calendar weeks, including Spring Break."
+    "text": "Check back for updates.\nDates follow the Illinois Tech academic calendar. Week numbers count semester calendar weeks, including Spring Break."
   },
   {
     "objectID": "pages/schedule.html#january",
@@ -67,7 +67,7 @@
     "href": "pages/project.html",
     "title": "Project",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\nYou are required to complete a course project. The goal is to practice communicating statistical ideas clearly and critically—like you are reporting to colleagues whether a line of work is worth pursuing."
+    "text": "Check back for updates.\nYou are required to complete a course project. The goal is to practice communicating statistical ideas clearly and critically—like you are reporting to colleagues whether a line of work is worth pursuing."
   },
   {
     "objectID": "pages/project.html#types",
@@ -95,7 +95,7 @@
     "href": "pages/project.html#important-to-keep-in-mind",
     "title": "Project",
     "section": "Important to keep in mind",
-    "text": "Important to keep in mind\nYour presentation should be from the perspective that you are reporting to your colleagues why this article/method/result is or is not worth pursuing further.\n\nYour audience is smart, but not specialized in your exact topic. Provide background, definitions, and motivation.\nBe critical: clearly state strengths and weaknesses, and what assumptions matter.\nYou have access to tools (including AI) that were not commonly available a few years ago—so I will expect more polish and deeper checking.\nI may not be an expert in what you present, but I expect you to be, and I will ask probing questions.\nYour grade will depend on both:\n\nhow clearly you present, and\nhow well you answer questions."
+    "text": "Important to keep in mind\nYour presentation should be from the perspective that you are reporting to your colleagues why this article/method/result is or is not worth pursuing further.\n\nYour audience is smart, but not specialized in your exact topic. Provide background, definitions, and motivation.\nBe critical: clearly state strengths and weaknesses, and what assumptions matter.\nYou may use AI tools on your project. Check the results carefully, explain your reasoning, and acknowledge meaningful assistance.\nI may not be an expert in what you present, but I expect you to be, and I will ask probing questions.\nYour grade will depend on both:\n\nhow clearly you present, and\nhow well you answer questions."
   },
   {
     "objectID": "pages/project.html#guidelines",
@@ -109,14 +109,21 @@
     "href": "pages/policies.html",
     "title": "Course Policies",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\n\n\n\n\nSee Assessment for the course grade weights and Assignments for submission instructions.\nI’ll post the rules for homework and test scores, collaboration, and use of AI here."
+    "text": "Check back for updates.\nSee Assessment for the course grade weights and Assignments for submission instructions."
+  },
+  {
+    "objectID": "pages/policies.html#academic-integrity-technology-and-ai-usage",
+    "href": "pages/policies.html#academic-integrity-technology-and-ai-usage",
+    "title": "Course Policies",
+    "section": "Academic integrity, technology, and AI usage",
+    "text": "Academic integrity, technology, and AI usage\n\nYou may use AI on assignments and projects. AI is prohibited on all tests and exams, including the final exam.\n\nUse AI to help you understand a problem, test an argument, or check a computation. You are responsible for the reasoning and results you present. Be ready to explain each step, including the assumptions behind your model. Follow the instructions for each assignment and project.\n\nHow I use AI in preparing this course\nI use ChatGPT and Codex to explore explanations, critique drafts, write and test code, and maintain the course website, slides, and notebooks. I check the mathematics, run the code, consult original sources, and review the finished materials. I choose the course objectives, assignments, and grading standards. I take responsibility for the teaching and grading decisions.\n\n\nHow to use AI well\n\nTutor. Ask for a question that probes your understanding. For example, “How would a different prior change my prediction for the next patient?”\nCritic. Ask which step in your argument needs justification. Check the assumptions of any theorem you use.\nCollaborator. Compare two approaches to an analysis. Explain which assumptions suit your data and why.\nImplementation assistant. Specify what the code should compute. Run it and compare its output with a case you can check by hand.\n\n\n\nCheck the prediction against the trial\nSuppose an AI tool says, “Eight of ten patients responded, so the next patient has an 80% chance of responding.” What assumptions went into that number?\nIn the clinical trial example, 80% is the sample proportion. We can use it as a plug-in prediction. With a uniform prior on the response probability, eight responses and two nonresponses give a \\(\\mathrm{Beta}(9,3)\\) posterior. Averaging over that posterior gives a response probability of \\(9/12 = 75\\%\\) for the next comparable patient.\n\n\nAcknowledge meaningful help\nName the tool, describe what it contributed, and say how you checked its work. For example, “ChatGPT suggested comparing two priors. I checked each posterior by adding the observed counts to the prior parameters and calculated the two predictions by hand.”"
   },
   {
     "objectID": "pages/homework.html",
     "href": "pages/homework.html",
     "title": "Assignments",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional."
+    "text": "Check back for updates.\nYou may use AI tools on assignments. Check the results, explain your reasoning, and acknowledge meaningful assistance."
   },
   {
     "objectID": "pages/homework.html#diagnostic-quiz",
@@ -128,44 +135,44 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Welcome to MATH 574",
+    "title": "MATH 574: Bayesian Computational Statistics",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional."
+    "text": "Check back for updates."
   },
   {
-    "objectID": "index.html#bayesian-computational-statistics",
-    "href": "index.html#bayesian-computational-statistics",
-    "title": "Welcome to MATH 574",
-    "section": "Bayesian Computational Statistics",
-    "text": "Bayesian Computational Statistics\nThis is the course website for MATH 574 — Spring 2027 at Illinois Institute of Technology.\n\nClasses: Tuesdays and Thursdays, 11:25 AM–12:40 PM Central.\nRoom: To be announced.\n\n\nWeek 1 lectures will be recorded. In Week 2, work through the materials online. Check Canvas for class announcements."
+    "objectID": "index.html#course-overview",
+    "href": "index.html#course-overview",
+    "title": "MATH 574: Bayesian Computational Statistics",
+    "section": "Course Overview",
+    "text": "Course Overview\nHow can we learn from data, express what remains uncertain, and make useful predictions? This course develops:\n\nBayesian inference, including posterior summaries, decisions, and prediction.\nStatistical modeling, from simple examples to regression and hierarchical models.\nComputation and practical implementation using Python.\nModel criticism, prior sensitivity, and interpretation of uncertainty.\nBayesian, frequentist, and Fisherian perspectives on statistical inference."
   },
   {
-    "objectID": "index.html#course-description",
-    "href": "index.html#course-description",
-    "title": "Welcome to MATH 574",
-    "section": "Course Description",
-    "text": "Course Description\nHow can we learn from data, express what remains uncertain, and make useful predictions? This course develops:\n\nBayesian inference, including posterior summaries, decisions, and prediction.\nStatistical modeling, from simple examples to regression and hierarchical models.\nComputation and practical implementation using Python.\nModel criticism, prior sensitivity, and interpretation of uncertainty.\nBayesian, frequentist, and Fisherian perspectives on statistical inference.\n\n\n\nInstructor: Fred J. Hickernell\n\n\n\nInstitution: Illinois Institute of Technology\nEmail: hickernell@illinoistech.edu\nOffice hours: Book a 30-minute appointment. All times are Central.\n\nThursday, January 14 or 21 on Teams, 2:30–5:30 PM\nMondays on Teams, January 25–April 26, 9 AM–noon\nThursdays in Galvin Tower 18C3-1, January 28–April 29, 2:30–5:30 PM\n\nTeaching assistant: Details to be announced\n\n\nTextbook: Agresti et al., Foundations of Bayesian Statistics for Data Scientists: With R and Python. See Resources for book details and access links.\n\n\nRecommended resources\n\n\nGelman et al., Bayesian Data Analysis (BDA).\nReich–Ghosh, Bayesian Statistical Methods: With Applications to Machine Learning.\nEfron–Hastie, Computer Age Statistical Inference; chapters 2–4 supply the three-perspective framing.\nResources: reference details, software, and access instructions.\nCourse repository.\n\n\n\n\nObjectives\n\nBy the end of this course, students should be able to:\n\nFormulate a Bayesian model and explain its likelihood, prior, and posterior.\nSummarize posterior uncertainty and make predictions and decisions.\nBuild and interpret regression and hierarchical models.\nUse Python for posterior computation and assess the quality of a simulation.\nCheck model assumptions, assess prior sensitivity, and communicate limitations.\nDistinguish Bayesian, frequentist, and Fisherian interpretations of an analysis.\n\n\n\n\nWhere to Find It\n\n\nSchedule: meeting dates, proposed teaching plan, and hour budgets.\nSlides: introductory draft and seven chapter-aligned outlines.\nNotebooks: computational materials as they become available.\nAssignments: released assignments and submission instructions.\nTests: assessment information when confirmed.\nProject: project requirements and peer assessment.\nResources: textbook, references, software, and access instructions.\nCourse policies: policies pending instructor review.\nCanvas: assignments, submissions, and grades."
+    "objectID": "index.html#course-information",
+    "href": "index.html#course-information",
+    "title": "MATH 574: Bayesian Computational Statistics",
+    "section": "Course Information",
+    "text": "Course Information\n\n\nInstructor and office hours — Fred J. Hickernell\n\n\n\nInstitution: Illinois Institute of Technology\nEmail: hickernell@illinoistech.edu\nOffice hours: Book a 30-minute appointment. All times are Central.\n\nThursday, January 14 or 21 on Teams, 2:30–5:30 PM\nMondays on Teams, January 25–April 26, 9 AM–noon\nThursdays in Galvin Tower 18C3-1, January 28–April 29, 2:30–5:30 PM\n\nTeaching assistant: Details to be announced\n\n\nTextbook: Agresti et al., Foundations of Bayesian Statistics for Data Scientists: With R and Python. See Resources for book details and access links.\n\n\nRecommended resources\n\n\nGelman et al., Bayesian Data Analysis (BDA).\nReich–Ghosh, Bayesian Statistical Methods: With Applications to Machine Learning.\nEfron–Hastie, Computer Age Statistical Inference; chapters 2–4 supply the three-perspective framing.\nBig Statistics Questions connects the clinical trial and quadrature examples.\nResources: reference details, software, and access instructions.\nCourse repository.\n\n\n\n\nObjectives\n\nBy the end of this course, you should be able to\n\nFormulate a Bayesian model and explain its likelihood, prior, and posterior.\nSummarize posterior uncertainty and make predictions and decisions.\nBuild and interpret regression and hierarchical models.\nUse Python for posterior computation and assess the quality of a simulation.\nCheck model assumptions, assess prior sensitivity, and communicate limitations.\nDistinguish Bayesian, frequentist, and Fisherian interpretations of an analysis.\n\n\n\n\nWhere to find it\n\n\n\n\nResource\nContents\n\n\n\n\nSchedule\nMeeting dates, teaching plan, and hour budgets\n\n\nSlides\nWhy Bayesian? and seven chapter outlines\n\n\nNotebooks\nComputational examples\n\n\nAssignments\nReleased assignments and submission instructions\n\n\nTests\nTest instructions and released answers\n\n\nCourse Policies\nAcademic integrity, technology, and AI use\n\n\nProject\nProject requirements and peer assessment\n\n\nResources\nTextbook, references, software, and access instructions\n\n\nCanvas\nAnnouncements, assignments, submissions, and grades"
   },
   {
     "objectID": "index.html#course-roadmap",
     "href": "index.html#course-roadmap",
-    "title": "Welcome to MATH 574",
+    "title": "MATH 574: Bayesian Computational Statistics",
     "section": "Course Outline",
-    "text": "Course Outline\n\nBegin with Why Bayesian?, then follow Agresti’s seven chapters.\nApproximate unit times below use 60-minute hours. See the Schedule for the proposed teaching-week sequence and hour budgets.\nDeck 00 is an introductory draft; Decks 01–07 are chapter outlines awaiting development.\n\n\n\n00 · Why Bayesian? — 1 hour\n\nWhy Bayesian? slides · Orientation\n\nCourse logistics and where to find course materials\nLearning from data, expressing uncertainty, and making predictions\nBayesian, frequentist, and Fisherian perspectives\nAssumptions, interpretation, and a cycle of model criticism\nBayesian quadrature with a Gaussian process prior\n\n\n\n\n01 · Foundations — 4 hours\n\nFoundations slides · Agresti chapter 1\n\nProbability models, likelihood, and Bayes’ rule\nPriors, exchangeability, and conditional independence\nPosterior summaries, credible intervals, and decisions\nPrior and posterior prediction; sensitivity and interpretation\n\n\n\n\n02 · Proportions — 4 hours\n\nProportions slides · Agresti chapter 2\n\nBeta–binomial updating and prior choices\nPosterior intervals, comparisons, and predictive counts\nMultinomial models and Dirichlet priors\nEmpirical Bayes and an introduction to partial pooling\n\n\n\n\n03 · Means and Normal Models — 5.5 hours\n\nMeans and Normal Models slides · Agresti chapter 3\n\nNormal models with known and unknown variance\nJoint, marginal, and conditional posterior distributions\nComparing means and introducing multivariate normal structure\nExponential families, large-sample behavior, and normal/Laplace approximations\nExact calculations and a short software and diagnostics primer\n\n\n\n\n04 · Linear Models — 6 hours\n\nLinear Models slides · Agresti chapter 4\n\nBayesian regression, coefficient priors, and predictive distributions\nMatrix formulation, categorical predictors, and interactions\nPrior and posterior predictive checks; cross-validation\nRegularization, uncertainty, and limits of interpretation\n\n\n\n\n05 · GLMs and Hierarchies — 7 hours\n\nGLMs and Hierarchies slides · Agresti chapter 5\n\nGeneralized linear models (GLMs), link functions, and response distributions\nLogistic regression, count models, and overdispersion\nExchangeability, partial pooling, and hyperpriors\nVarying effects, multilevel prediction, and checks at each level\n\n\n\n\n06 · Posterior Computation — 5.5 hours\n\nPosterior Computation slides · Agresti chapter 6\n\nMonte Carlo estimates and Monte Carlo error\nMarkov chain Monte Carlo (MCMC), Metropolis–Hastings, and Gibbs sampling\nHamiltonian methods and approximation methods\nMultiple chains, effective sample size, R-hat, and reparameterization\nComputational diagnostics versus predictive model checks\n\n\n\n\n07 · Model Choice — 4.5 hours\n\nModel Choice slides · Agresti chapter 7\n\nBayes factors, predictive comparison, and model averaging\nRobustness, sensitivity, and identifiable conclusions\nSelected mixtures and multivariate models\nOptional classification, missing-data, network, or further Gaussian process examples\nAn integrative analysis from question to model critique"
+    "text": "Course Outline\n\nBegin with Why Bayesian?, then follow Agresti’s seven chapters.\nApproximate unit times below use 60-minute hours. See the Schedule for the proposed teaching-week sequence and hour budgets.\n\n\n\n00 · Why Bayesian? — 1 hour\n\nWhy Bayesian? slides · Orientation\n\nCourse logistics, using AI well, and where to find course materials\nLearning from data, expressing uncertainty, and making predictions\nBayesian, frequentist, and Fisherian perspectives\nAssumptions, interpretation, and a cycle of model criticism\nBayesian quadrature with a Gaussian process prior\n\n\n\n\n01 · Foundations — 4 hours\n\nFoundations slides · Agresti chapter 1\n\nProbability models, likelihood, and Bayes’ rule\nPriors, exchangeability, and conditional independence\nPosterior summaries, credible intervals, and decisions\nPrior and posterior prediction; sensitivity and interpretation\n\n\n\n\n02 · Proportions — 4 hours\n\nProportions slides · Agresti chapter 2\n\nBeta–binomial updating and prior choices\nPosterior intervals, comparisons, and predictive counts\nMultinomial models and Dirichlet priors\nEmpirical Bayes and an introduction to partial pooling\n\n\n\n\n03 · Means and Normal Models — 5.5 hours\n\nMeans and Normal Models slides · Agresti chapter 3\n\nNormal models with known and unknown variance\nJoint, marginal, and conditional posterior distributions\nComparing means and introducing multivariate normal structure\nExponential families, large-sample behavior, and normal/Laplace approximations\nExact calculations and a short software and diagnostics primer\n\n\n\n\n04 · Linear Models — 6 hours\n\nLinear Models slides · Agresti chapter 4\n\nBayesian regression, coefficient priors, and predictive distributions\nMatrix formulation, categorical predictors, and interactions\nPrior and posterior predictive checks; cross-validation\nRegularization, uncertainty, and limits of interpretation\n\n\n\n\n05 · GLMs and Hierarchies — 7 hours\n\nGLMs and Hierarchies slides · Agresti chapter 5\n\nGeneralized linear models (GLMs), link functions, and response distributions\nLogistic regression, count models, and overdispersion\nExchangeability, partial pooling, and hyperpriors\nVarying effects, multilevel prediction, and checks at each level\n\n\n\n\n06 · Posterior Computation — 5.5 hours\n\nPosterior Computation slides · Agresti chapter 6\n\nMonte Carlo estimates and Monte Carlo error\nMarkov chain Monte Carlo (MCMC), Metropolis–Hastings, and Gibbs sampling\nHamiltonian methods and approximation methods\nMultiple chains, effective sample size, R-hat, and reparameterization\nComputational diagnostics versus predictive model checks\n\n\n\n\n07 · Model Choice — 4.5 hours\n\nModel Choice slides · Agresti chapter 7\n\nBayes factors, predictive comparison, and model averaging\nRobustness, sensitivity, and identifiable conclusions\nSelected mixtures and multivariate models\nOptional classification, missing-data, network, or further Gaussian process examples\nAn integrative analysis from question to model critique"
   },
   {
     "objectID": "index.html#assessment",
     "href": "index.html#assessment",
-    "title": "Welcome to MATH 574",
+    "title": "MATH 574: Bayesian Computational Statistics",
     "section": "Assessment",
-    "text": "Assessment\n\n\n\nComponent\nCourse grade\n\n\n\n\nHomework\n15%\n\n\nMidterm tests\n25%\n\n\nProject\n20%\n\n\nFinal exam\n40%\n\n\n\nThe project includes a presentation, a handout, and feedback on two peers’ presentations. See Course Policies for grading details."
+    "text": "Assessment\n\n\n\nComponent\nCourse grade\n\n\n\n\nHomework\n15%\n\n\nMidterm tests\n25%\n\n\nProject\n20%\n\n\nFinal exam\n40%\n\n\n\nThe project includes a presentation, a handout, and feedback on two peers’ presentations.\nAI use is allowed on assignments and projects. AI is prohibited on tests and exams.\n\nExtra Credit\nBeginning Tuesday, January 19, you can earn extra credit by being the first student to report an error in the textbook or in my lecture slides, Jupyter notebooks, or assignments. For my course materials, wait at least 24 hours after I present or post the material.\nReport each error in a GitHub issue. Identify the page, slide, or notebook cell, explain the error, and suggest a correction.\nEach confirmed error earns 0.5 or 1 percentage point, depending on its severity. I’ll add up to 10 percentage points to your final weighted course grade."
   },
   {
     "objectID": "classlib/classlib/quarto/pages/git-clone-update-with-submodules.html",
     "href": "classlib/classlib/quarto/pages/git-clone-update-with-submodules.html",
     "title": "Git setup: clone the course repository and keep it updated",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\nThis course uses a Git repository that includes submodules (shared libraries pulled in as separate Git repositories). To get everything working, you must clone the course repository and initialize the submodules."
+    "text": "Check back for updates.\nThis course uses a Git repository that includes submodules (shared libraries pulled in as separate Git repositories). To get everything working, you must clone the course repository and initialize the submodules."
   },
   {
     "objectID": "classlib/classlib/quarto/pages/git-clone-update-with-submodules.html#important-do-not-push-to-the-course-repository",
@@ -226,30 +233,86 @@
   {
     "objectID": "classlib/classlib/quarto/pages/stats-qs.html",
     "href": "classlib/classlib/quarto/pages/stats-qs.html",
-    "title": "Big Statistics Questions We Ask",
+    "title": "Big Statistics Questions",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\n\n\n\n\n\nFilter by course\n\n  \n     MATH 476 Statistics\n     MATH 563 Mathematical Statistics\n     MATH 565 Monte Carlo Methods\n  \n  \n\n\n\nModeling\n\n  Course(s)\n  Big question\n\n\n\n  476, 563, 565\n  \n    What is the population?\n    All US adults? All future units from a production line? All students with bachelor's degree? All continuous functions on a given domain?\n  \n\n\n\n  476, 563, 565\n  \n    What features are we interested in?\n    Mean? Variance? Quantiles? Regression function? Entire distribution?\n  \n\n\n\n  476, 563\n  \n    What does the model fail to capture?\n    Explanatory variables? Interactions? Nonlinearities?\n  \n\n\n\n  476, 563\n  \n    Are the distributional assumptions correct?\n    Normality? Skewness? Heavy tails? Independence?\n  \n\n\n\nSampling\n\n  Course(s)\n  Big question\n\n\n\n  476, 563, 565\n  \n    How do we sample from the population?\n    Independent and identically distributed (IID)? Low discrepancy (LD)? Stratified sampling? Designed experiment?\n  \n\n\n\n  476, 563\n  \n    What can go wrong between intended and actual sampling?\n    Nonresponse and missingness? Measurement error? Coverage error?\n  \n\n\n\nPoint Estimation\n\n  Course(s)\n  Big question\n\n\n\n  476, 563\n  \n    What is the estimand?\n    \n      Parameter vs functional of a distribution\n      What does it mean in context?\n      What is random, what is fixed?\n    \n  \n\n\n\n  563\n  \n    What makes an estimator “optimal”?\n    \n      Loss functions and risk\n      Invariance/equivariance (as appropriate)\n      Benchmarks and lower bounds (when assumptions hold)"
+    "text": "Check back for updates.\nIn a simulated poll, 534 of 1,500 adults approve. In a hypothetical clinical trial, 8 of 10 patients respond. What can we learn from each sample, and how uncertain are we?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#filter",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#filter",
+    "title": "Big Statistics Questions",
+    "section": "Filter by course",
+    "text": "Filter by course\n\n   MATH 476 Statistics\n   MATH 563 Mathematical Statistics\n   MATH 565 Monte Carlo Methods\n   MATH 574 Bayesian Computational Statistics"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#modeling",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#modeling",
+    "title": "Big Statistics Questions",
+    "section": "Modeling",
+    "text": "Modeling\n\nWho or what is the population?\nIn the poll, do we mean all US adults or only those who answered? In the trial, which patients are comparable to the ten we observed?\n\n\nWhat feature of the population matters?\nDo we want a mean, a quantile, or the entire distribution? For life expectancy, how does the mean vary with GDP per capita?\n\n\nWhat assumptions connect the model to the data?\nIn the trial, can we treat patients’ responses as independent given a common response probability? What if patients at the same clinic tend to respond alike?\n\n\nWhat might the model miss?\nIf the relationship between life expectancy and GDP is curved, would taking the logarithm of GDP help? Does the spread in life expectancy also change with GDP?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#sampling",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#sampling",
+    "title": "Big Statistics Questions",
+    "section": "Sampling",
+    "text": "Sampling\n\nHow should we collect the data?\nWould a simple random sample or a stratified sample better represent the adults we want to survey? What would random assignment add to a study comparing two treatments?\n\n\nWho might be missing from the sample?\nIf adults who disapprove are less likely to answer, how would that affect the estimate? Would interviewing more people the same way solve the problem?\n\n\nHow should we choose points for numerical integration?\nHow does a low discrepancy sequence cover the domain compared with independent uniform points? What changes when we randomize the sequence?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#point-estimation",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#point-estimation",
+    "title": "Big Statistics Questions",
+    "section": "Point estimation",
+    "text": "Point estimation\n\nWhat are we trying to estimate?\nThe estimand is the quantity we want to learn about. In the poll, it is the population approval probability \\(\\mu\\). The sample proportion \\(\\bar{Y} = 534/1500 = 35.6\\%\\) estimates \\(\\mu\\). Which quantity would change if we drew another sample?\n\n\nWhat makes one estimator better than another?\nHow would we compare two estimators if large errors were especially costly? Would our choice change if overestimating the response rate were more costly than underestimating it?\n\n\nHow much does the prior matter?\nAfter eight responses in ten patients, how does the posterior probability that the response rate exceeds 60% change when we use a \\(\\mathrm{Beta}(3,2)\\) prior instead of a uniform prior?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#uncertainty",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#uncertainty",
+    "title": "Big Statistics Questions",
+    "section": "Uncertainty",
+    "text": "Uncertainty\n\nHow much would the estimate vary across samples?\nIf we polled another 1,500 adults, how different might the approval estimate be? How much would the margin of error shrink if we quadrupled the sample size?\n\n\nWhat does 95% mean for an interval?\nIf we repeated the poll and built a confidence interval each time, how often would the intervals contain the true approval probability? In the simulation, 242 of the first 250 intervals did. How does that 96.8% compare with the nominal 95%?\n\n\nWhat can we say about the interval we have in hand?\nFor the clinical trial, what does a 95% Bayesian credible interval tell us about the response probability given the data, model, and prior? What does a 95% confidence interval tell us about the procedure that produced it?\n\n\nHow accurately have we estimated an integral?\nWhat can we infer from a bound on the curvature of the integrand? What would a probability model for the function tell us about the chance of meeting an error tolerance?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#testing",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#testing",
+    "title": "Big Statistics Questions",
+    "section": "Testing and decisions",
+    "text": "Testing and decisions\n\nHow surprising are the data under a hypothesis?\nIf the response probability were 60%, how often would at least eight of ten patients respond? How does that question differ from asking how likely it is that the response probability exceeds 60% given eight responses?\n\n\nWhen should we fund a larger trial?\nWhat would it cost to fund an unpromising treatment or to pass up a promising one? How would checking the results twice affect the chance of a false positive?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#prediction",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#prediction",
+    "title": "Big Statistics Questions",
+    "section": "Prediction and model checks",
+    "text": "Prediction and model checks\n\nWhat are we predicting?\nAt a given GDP per capita, how does estimating mean life expectancy across countries differ from predicting life expectancy for one country? Which interval should be wider, and why?\n\n\nHow do we predict the next patient’s response?\nWith a uniform prior, the posterior mean response probability is 75%. Why does averaging over the posterior give a higher chance that neither of the next two patients responds than treating 75% as a fixed rate?\n\n\nHow can we check the model?\nIn the GDP data, do residuals show a pattern as GDP changes? If we simulate new trial outcomes from the fitted model, do we see as much variation across clinics as in the data?"
+  },
+  {
+    "objectID": "classlib/classlib/quarto/pages/stats-qs.html#computation",
+    "href": "classlib/classlib/quarto/pages/stats-qs.html#computation",
+    "title": "Big Statistics Questions",
+    "section": "Computation",
+    "text": "Computation\n\nHow much uncertainty comes from the simulation itself?\nSuppose we estimate a probability by counting how often a simulated value exceeds a threshold. How precisely does that fraction estimate the probability? How does dependence among draws affect the answer?"
   },
   {
     "objectID": "pages/canvas.html",
     "href": "pages/canvas.html",
     "title": "Canvas",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\n\n\n\n\nUse MATH 574-01 in Canvas for announcements, assignments, submissions, and grades. Enrolled students will have access when the course opens.\nThe Canvas syllabus lists assignment due dates. Look in Panopto Video for Week 1 recordings and check Announcements for Week 2 study instructions."
+    "text": "Check back for updates.\n\n\n\n\nUse MATH 574-01 in Canvas for announcements, assignments, submissions, and grades. Enrolled students will have access when the course opens.\nThe Canvas syllabus lists assignment due dates. Look in Panopto Video for Week 1 recordings and check Announcements for Week 2 study instructions."
   },
   {
     "objectID": "pages/notebooks.html",
     "href": "pages/notebooks.html",
     "title": "Jupyter Notebooks",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\n\n\n\n\nComputational notebooks will be linked here after local execution validation and instructor review. No notebooks have been released for Spring 2027."
+    "text": "Check back for updates.\n\n\n\n\nI’ll post the course notebooks here. The Why Bayesian? slides introduce the clinical trial and numerical integration examples."
   },
   {
     "objectID": "pages/project-assessment.html",
     "href": "pages/project-assessment.html",
     "title": "Project Assessment",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.\nPlease provide thoughtful, constructive feedback to help your peers improve their communication skills\nPresenter’s name:\nProject title:\nObserver’s name:"
+    "text": "Check back for updates.\nPlease provide thoughtful, constructive feedback to help your peers improve their communication skills\nPresenter’s name:\nProject title:\nObserver’s name:"
   },
   {
     "objectID": "pages/project-assessment.html#what-are-the-main-points-of-the-presentation",
@@ -284,7 +347,7 @@
     "href": "pages/resources.html",
     "title": "Resources",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional."
+    "text": "Check back for updates."
   },
   {
     "objectID": "pages/resources.html#required-textbook",
@@ -305,14 +368,14 @@
     "href": "pages/resources.html#shared-resources",
     "title": "Resources",
     "section": "Shared Resources",
-    "text": "Shared Resources\n\nStatistical questions\nAccessing the repository with submodules\nCourse policies\n\nThe standard computational runtime is the qmcpy environment and Jupyter kernel. Course-specific setup instructions will grow with the notebooks."
+    "text": "Shared Resources\n\nBig Statistics Questions\nAccessing the repository with submodules\nCourse policies\n\nUse the qmcpy environment and Jupyter kernel to run the course notebooks."
   },
   {
     "objectID": "pages/slides.html",
     "href": "pages/slides.html",
     "title": "Lecture Slides",
     "section": "",
-    "text": "UNDER CONSTRUCTIONSpring 2027 preparation is in progress. Schedules, materials, and course policies are provisional."
+    "text": "Check back for updates.\nStart with Why Bayesian? for the clinical trial and quadrature examples. The seven chapter outlines follow Agresti’s textbook."
   },
   {
     "objectID": "pages/slides.html#how-the-topics-fit-together",

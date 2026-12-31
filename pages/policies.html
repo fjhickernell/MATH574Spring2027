@@ -75,6 +75,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../classlib/classlib/quarto/website/hickernell-website.css">
 <link rel="stylesheet" href="../assets/css/construction.css">
@@ -181,7 +210,19 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
-    
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#academic-integrity-technology-and-ai-usage" id="toc-academic-integrity-technology-and-ai-usage" class="nav-link active" data-scroll-target="#academic-integrity-technology-and-ai-usage">Academic integrity, technology, and AI usage</a>
+  <ul class="collapse">
+  <li><a href="#how-i-use-ai-in-preparing-this-course" id="toc-how-i-use-ai-in-preparing-this-course" class="nav-link" data-scroll-target="#how-i-use-ai-in-preparing-this-course">How I use AI in preparing this course</a></li>
+  <li><a href="#how-to-use-ai-well" id="toc-how-to-use-ai-well" class="nav-link" data-scroll-target="#how-to-use-ai-well">How to use AI well</a></li>
+  <li><a href="#check-the-prediction-against-the-trial" id="toc-check-the-prediction-against-the-trial" class="nav-link" data-scroll-target="#check-the-prediction-against-the-trial">Check the prediction against the trial</a></li>
+  <li><a href="#acknowledge-meaningful-help" id="toc-acknowledge-meaningful-help" class="nav-link" data-scroll-target="#acknowledge-meaningful-help">Acknowledge meaningful help</a></li>
+  </ul></li>
+  </ul>
+</nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -189,7 +230,7 @@ ul.task-list li input[type="checkbox"] {
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
-<div class="construction-banner" role="note" aria-label="Under construction"><strong>UNDER CONSTRUCTION</strong><span>Spring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.</span></div>
+<div class="course-update" role="note">Check back for updates.</div>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -211,9 +252,37 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>See <a href="../index.html#assessment">Assessment</a> for the course grade weights and <a href="../pages/homework.html">Assignments</a> for submission instructions.</p>
-<p>I’ll post the rules for homework and test scores, collaboration, and use of AI here.</p>
+<section id="academic-integrity-technology-and-ai-usage" class="level2">
+<h2 class="anchored" data-anchor-id="academic-integrity-technology-and-ai-usage">Academic integrity, technology, and AI usage</h2>
+<div class="key-point">
+<p>You may use AI on assignments and projects. <strong>AI is prohibited on all tests and exams, including the final exam.</strong></p>
+</div>
+<p>Use AI to help you understand a problem, test an argument, or check a computation. You are responsible for the reasoning and results you present. Be ready to explain each step, including the assumptions behind your model. Follow the instructions for each assignment and project.</p>
+<section id="how-i-use-ai-in-preparing-this-course" class="level3">
+<h3 class="anchored" data-anchor-id="how-i-use-ai-in-preparing-this-course">How I use AI in preparing this course</h3>
+<p>I use ChatGPT and Codex to explore explanations, critique drafts, write and test code, and maintain the course website, slides, and notebooks. I check the mathematics, run the code, consult original sources, and review the finished materials. I choose the course objectives, assignments, and grading standards. I take responsibility for the teaching and grading decisions.</p>
+</section>
+<section id="how-to-use-ai-well" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-use-ai-well">How to use AI well</h3>
+<ul>
+<li><strong>Tutor.</strong> Ask for a question that probes your understanding. For example, “How would a different prior change my prediction for the next patient?”</li>
+<li><strong>Critic.</strong> Ask which step in your argument needs justification. Check the assumptions of any theorem you use.</li>
+<li><strong>Collaborator.</strong> Compare two approaches to an analysis. Explain which assumptions suit your data and why.</li>
+<li><strong>Implementation assistant.</strong> Specify what the code should compute. Run it and compare its output with a case you can check by hand.</li>
+</ul>
+</section>
+<section id="check-the-prediction-against-the-trial" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-prediction-against-the-trial">Check the prediction against the trial</h3>
+<p>Suppose an AI tool says, “Eight of ten patients responded, so the next patient has an 80% chance of responding.” What assumptions went into that number?</p>
+<p>In the <a href="../slides/00-why-bayesian.html#/posterior-prediction-for-the-next-patient">clinical trial example</a>, 80% is the sample proportion. We can use it as a plug-in prediction. With a uniform prior on the response probability, eight responses and two nonresponses give a <span class="math inline">\(\mathrm{Beta}(9,3)\)</span> posterior. Averaging over that posterior gives a response probability of <span class="math inline">\(9/12 = 75\%\)</span> for the next comparable patient.</p>
+</section>
+<section id="acknowledge-meaningful-help" class="level3">
+<h3 class="anchored" data-anchor-id="acknowledge-meaningful-help">Acknowledge meaningful help</h3>
+<p>Name the tool, describe what it contributed, and say how you checked its work. For example, “ChatGPT suggested comparing two priors. I checked each posterior by adding the observed counts to the prior parameters and calculated the two predictions by hand.”</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

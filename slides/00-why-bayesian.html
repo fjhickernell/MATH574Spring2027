@@ -710,6 +710,9 @@ In this deck
 <li>Draw many response rates from the updated distribution</li>
 <li>Estimate the probability by the fraction of draws above <span class="math inline">\(60\%\)</span></li>
 </ul>
+<div class="vspace-sm">
+<p>Explore the <a href="../classlib/classlib/quarto/pages/stats-qs.html">Big Statistics Questions</a> for MATH 574</p>
+</div>
 <aside class="notes">
 <p>Start with the last word of the course title. We observe a few patients and want to learn about a larger group of comparable patients receiving the same treatment. Before the trial, how likely do we think it is that more than 60% of that group would respond? After the trial, we can ask the same question using the updated distribution, called the posterior.</p>
 <p>In our small trial we can calculate this probability directly. For a more complicated model, we may need simulation. Each draw represents a possible value of the population response rate. The fraction above 60% estimates the posterior probability that the rate exceeds that benchmark.</p>
@@ -926,7 +929,7 @@ Bayesian credible interval
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="0c967ae1" class="cell" data-execution_count="1">
+<div id="6f90430f" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -973,7 +976,7 @@ Bayesian credible interval
 </div><div class="column" style="width:2%;">
 
 </div><div class="column" style="width:52%;">
-<div id="668b6559" class="cell" data-execution_count="2">
+<div id="0a0c5723" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1046,7 +1049,7 @@ L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:49%;">
-<div id="72cf9341" class="cell" data-execution_count="3">
+<div id="362aa016" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1094,7 +1097,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="c5e8cf4a" class="cell" data-execution_count="4">
+<div id="602219d6" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1144,7 +1147,7 @@ L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}\ge
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:57%;">
-<div id="1bb374b2" class="cell" data-execution_count="5">
+<div id="6a9a19b2" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1245,7 +1248,7 @@ L(\theta; 8)=\varrho(8\mid\theta)
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="5c9c1448" class="cell" data-execution_count="6">
+<div id="65ba7d0d" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1493,6 +1496,8 @@ Bayesian
 <li><a href="#/diagnostic-quiz">Diagnostic quiz</a></li>
 <li><a href="#/what-is-where">What is where?</a></li>
 <li><a href="#/why-participate">Why participate?</a></li>
+<li><a href="#/ai-in-this-course">AI in this course</a></li>
+<li><a href="#/checking-an-ai-prediction">Checking an AI prediction</a></li>
 <li><a href="#/from-calculation-aids-to-ai">From calculation aids to AI</a></li>
 <li><a href="#/using-ai-well">Using AI well</a></li>
 </ul>
@@ -1535,7 +1540,7 @@ Course materials
 <li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/schedule.html">Schedule</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/slides.html">Slides</a></li>
 <li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/homework.html">Assignments</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/project.html">Project</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/tests.html">Tests</a></li>
 <li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/resources.html">Resources</a> · <a href="https://fjhickernell.github.io/MATH574Spring2027/pages/notebooks.html">Notebooks</a></li>
-<li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/policies.html">Course policies</a></li>
+<li><a href="../pages/policies.html#academic-integrity-technology-and-ai-usage">Course policies and AI guidance</a></li>
 </ul></li>
 <li><a href="https://fjhickernell.github.io/MATH574Spring2027/pages/canvas.html">Canvas information</a></li>
 <li><a href="https://github.com/fjhickernell/MATH574Spring2027">Course repository</a></li>
@@ -1553,6 +1558,51 @@ Course materials
 <div class="key-point">
 <p>If eight of ten patients respond to a treatment, what would you ask before predicting the next patient’s response?</p>
 </div>
+</section>
+<section id="ai-in-this-course" class="slide level2">
+<h2>AI in this course</h2>
+<div class="key-point">
+<p><span class="alert">Assignments and projects</span> — You may use AI</p>
+<p><span class="alert">Tests and exams</span> — AI is prohibited, including on the final exam</p>
+</div>
+<div class="h3">
+How I use AI
+</div>
+<ul>
+<li>ChatGPT and Codex help me explore explanations, critique drafts, and write and test code</li>
+<li>I check the mathematics, run the code, and consult the original sources</li>
+<li>I choose what we study, how I assess your work, and how I grade it</li>
+</ul>
+<p>I take responsibility for the course materials and my teaching decisions</p>
+<p><a href="../pages/policies.html#academic-integrity-technology-and-ai-usage">Course policies and AI guidance</a></p>
+</section>
+<section id="checking-an-ai-prediction" class="slide level2">
+<h2>Checking an AI prediction</h2>
+<div class="key-point">
+<p>“Eight of ten patients responded, so the next patient has an 80% chance of responding”</p>
+</div>
+<ul>
+<li><span class="alert">Tutor</span> — Ask “What does the 80% describe?”</li>
+<li><span class="alert">Critic</span> — Ask “How would the prediction change with a uniform prior?”</li>
+<li><span class="alert">Check the computation</span> — What is the posterior distribution of the response probability <span class="math inline">\(\theta\)</span>?</li>
+<li><span class="alert">Explain your prediction</span> — How do you account for uncertainty about <span class="math inline">\(\theta\)</span>?</li>
+</ul>
+<div class="vspace-sm">
+<p>Explain your reasoning in your own words and acknowledge meaningful help</p>
+</div>
+<aside class="notes">
+<p>The sample proportion of 8/10 gives the plug-in prediction of 80%. With a uniform Beta(1,1) prior and the binomial model, the posterior distribution of the response probability is Beta(9,3). The posterior mean is 9/12, so the posterior predictive probability of a response for the next comparable patient is 75%. Ask students which questions the two answers address and how they would check an AI-generated calculation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="from-calculation-aids-to-ai" class="slide level2">
 <h2>From calculation aids to AI</h2>
@@ -2334,7 +2384,7 @@ I\mid\vY=\vy\sim\Norm(T,s_I^2), \qquad s_I^2=\frac{\sigma^2}{6}\sum_{i=1}^n h_i^
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="a7669ae1" class="cell" data-execution_count="7">
+<div id="20c7788c" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -2372,7 +2422,7 @@ s_I=1/\sqrt{96}\approx 0.102
 <div class="column" style="width:5%;">
 
 </div><div class="column" style="width:90%;">
-<div id="e5773f8e" class="cell" data-execution_count="8">
+<div id="bc97a616" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -2995,6 +3045,19 @@ I-T\mid\vY=\vy\sim\Norm(0,1/96)
         el.textContent = "PyPI impact metric unavailable.";
       }
     });
+    </script>
+    <script>
+      // Course sites serve decks under slides/. Standalone previews serve the
+      // companion pages beside the deck instead.
+      if (location.pathname.split("/").at(-2) !== "slides") {
+        for (const link of document.querySelectorAll("a[href]")) {
+          const target = new URL(link.href);
+          const name = target.pathname.split("/").pop();
+          if (name === "stats-qs.html" || name === "policies.html") {
+            link.href = name + target.hash;
+          }
+        }
+      }
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

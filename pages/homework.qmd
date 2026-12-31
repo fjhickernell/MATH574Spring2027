@@ -2,6 +2,8 @@
 title: "Assignments"
 ---
 
+You may use [AI tools](policies.qmd#academic-integrity-technology-and-ai-usage) on assignments. Check the results, explain your reasoning, and acknowledge meaningful assistance.
+
 ## Homework 1 — Diagnostic quiz {#diagnostic-quiz}
 
 Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) individually by **Friday, January 15 at 11:59 PM Central**.

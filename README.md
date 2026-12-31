@@ -1,9 +1,8 @@
 # MATH 574 — Bayesian Computational Statistics (Spring 2027)
 
-> # 🚧 UNDER CONSTRUCTION
-> Spring 2027 preparation is in progress. Schedules, materials, and course policies are provisional.
+> Check back for updates.
 
-Quarto course website and teaching-material skeleton for Illinois Tech, taught by Fred J. Hickernell. The Welcome page uses the established course-site sections and collapsible unit outlines; Schedule holds the proposed 15-teaching-week plan and detailed hour budgets. Slides begin with a short Why Bayesian? introduction followed by seven chapter-aligned outlines using Agresti.
+Quarto course website and teaching materials for MATH 574 at Illinois Tech, taught by Fred J. Hickernell. The Welcome page includes expandable course sections and unit outlines. Schedule holds the 15-teaching-week plan and hour budgets. Slides begin with Why Bayesian? followed by seven chapter outlines using Agresti.
 
 MATH 574 meets Tuesday and Thursday, 11:25 AM–12:40 PM. The room, staffing, and remaining assessment policies await confirmation. The Schedule lists the diagnostic and project dates. Welcome gives the course grade weights.
 

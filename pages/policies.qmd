@@ -4,4 +4,31 @@ title: "Course Policies"
 
 See [Assessment](../index.qmd#assessment) for the course grade weights and [Assignments](homework.qmd) for submission instructions.
 
-I’ll post the rules for homework and test scores, collaboration, and use of AI here.
+## Academic integrity, technology, and AI usage {#academic-integrity-technology-and-ai-usage}
+
+::: {.key-point}
+You may use AI on assignments and projects. **AI is prohibited on all tests and exams, including the final exam.**
+:::
+
+Use AI to help you understand a problem, test an argument, or check a computation. You are responsible for the reasoning and results you present. Be ready to explain each step, including the assumptions behind your model. Follow the instructions for each assignment and project.
+
+### How I use AI in preparing this course
+
+I use ChatGPT and Codex to explore explanations, critique drafts, write and test code, and maintain the course website, slides, and notebooks. I check the mathematics, run the code, consult original sources, and review the finished materials. I choose the course objectives, assignments, and grading standards. I take responsibility for the teaching and grading decisions.
+
+### How to use AI well
+
+- **Tutor.** Ask for a question that probes your understanding. For example, “How would a different prior change my prediction for the next patient?”
+- **Critic.** Ask which step in your argument needs justification. Check the assumptions of any theorem you use.
+- **Collaborator.** Compare two approaches to an analysis. Explain which assumptions suit your data and why.
+- **Implementation assistant.** Specify what the code should compute. Run it and compare its output with a case you can check by hand.
+
+### Check the prediction against the trial
+
+Suppose an AI tool says, “Eight of ten patients responded, so the next patient has an 80% chance of responding.” What assumptions went into that number?
+
+In the [clinical trial example](../slides/00-why-bayesian.html#/posterior-prediction-for-the-next-patient), 80% is the sample proportion. We can use it as a plug-in prediction. With a uniform prior on the response probability, eight responses and two nonresponses give a $\mathrm{Beta}(9,3)$ posterior. Averaging over that posterior gives a response probability of $9/12 = 75\%$ for the next comparable patient.
+
+### Acknowledge meaningful help
+
+Name the tool, describe what it contributed, and say how you checked its work. For example, “ChatGPT suggested comparing two priors. I checked each posterior by adding the observed counts to the prior parameters and calculated the two predictions by hand.”

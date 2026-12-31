@@ -27,7 +27,7 @@ format:
             if (link) link.textContent = "MATH 574 course website";
           });
           </script>
-    footer: "© 2027 Fred J. Hickernell · MATH 574 · Spring 2027 · Outline under construction"
+    footer: "© 2027 Fred J. Hickernell · MATH 574 · Spring 2027 · assisted by ChatGPT and Codex"
 execute:
   warning: false
   message: false

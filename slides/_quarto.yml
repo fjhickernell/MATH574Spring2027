@@ -4,6 +4,7 @@ project:
   render: ["*.qmd"]
   resources:
     - ../classlib/classlib/quarto/**
+  post-render: python3 ../classlib/tools/render_slide_preview_pages.py
 format:
   revealjs: {}
 course_repo: "https://github.com/fjhickernell/MATH574Spring2027"

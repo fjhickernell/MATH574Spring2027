@@ -42,7 +42,7 @@ Your presentation should be from the perspective that you are reporting to your 
 
 - Your audience is smart, but *not specialized in your exact topic*. Provide background, definitions, and motivation.
 - Be critical: clearly state strengths *and* weaknesses, and what assumptions matter.
-- You have access to tools (including AI) that were not commonly available a few years ago—so I will expect more polish and deeper checking.
+- You may use [AI tools](policies.qmd#academic-integrity-technology-and-ai-usage) on your project. Check the results carefully, explain your reasoning, and acknowledge meaningful assistance.
 - I may not be an expert in what you present, but I expect **you** to be, and I will ask probing questions.
 - Your grade will depend on both:
   - how clearly you present, and

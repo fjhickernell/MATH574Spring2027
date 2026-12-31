@@ -2,9 +2,7 @@
 title: "Lecture Slides"
 ---
 
-- The sequence follows Agresti's seven chapters after a short introduction.
-- Deck 00 is an introductory draft; Decks 01–07 are chapter outlines.
-- Derivations, examples, exercises, and validated notebooks remain to develop.
+Start with **Why Bayesian?** for the clinical trial and quadrature examples. The seven chapter outlines follow Agresti’s textbook.
 
 | Deck | Main reading |
 |:---|:---|

@@ -2,4 +2,4 @@
 title: "Jupyter Notebooks"
 ---
 
-Computational notebooks will be linked here after local execution validation and instructor review. No notebooks have been released for Spring 2027.
+I’ll post the course notebooks here. The [Why Bayesian? slides](../slides/00-why-bayesian.html) introduce the clinical trial and numerical integration examples.

@@ -1,21 +1,17 @@
 ---
-title: "Welcome to MATH 574"
+title: "MATH 574: Bayesian Computational Statistics"
 subtitle: "Spring 2027"
 title-block-banner: false
 ---
 
-## Bayesian Computational Statistics
-
-This is the course website for **MATH 574 — Spring 2027** at Illinois Institute of Technology.
+::: {.key-point}
+Week 1 lectures will be recorded. In Week 2, work through the materials online at your own pace. Check [Canvas Announcements](pages/canvas.qmd) for updates.
+:::
 
 - **Classes:** {{< meta meeting_days >}}, {{< meta meeting_time >}} Central.
 - **Room:** {{< meta meeting_room >}}.
 
-::: {.key-point}
-Week 1 lectures will be recorded. In Week 2, work through the materials online. Check [Canvas](pages/canvas.qmd) for class announcements.
-:::
-
-## Course Description
+## Course Overview
 
 How can we learn from data, express what remains uncertain, and make useful predictions? This course develops:
 
@@ -25,8 +21,10 @@ How can we learn from data, express what remains uncertain, and make useful pred
 - Model criticism, prior sensitivity, and interpretation of uncertainty.
 - Bayesian, frequentist, and Fisherian perspectives on statistical inference.
 
+## Course Information
+
 <details class="clearfix">
-<summary><strong>Instructor:</strong> Fred J. Hickernell</summary>
+<summary><strong>Instructor and office hours</strong> — Fred J. Hickernell</summary>
 
 [![]({{< meta instructor_photo >}}){.instructor-photo alt="Fred J. Hickernell"}]({{< meta instructor_photo >}})
 
@@ -50,6 +48,7 @@ How can we learn from data, express what remains uncertain, and make useful pred
 - Gelman et al., *Bayesian Data Analysis* (BDA).
 - Reich–Ghosh, *Bayesian Statistical Methods: With Applications to Machine Learning*.
 - Efron–Hastie, *Computer Age Statistical Inference*; chapters 2–4 supply the three-perspective framing.
+- [Big Statistics Questions](classlib/classlib/quarto/pages/stats-qs.qmd) connects the clinical trial and quadrature examples.
 - [Resources](pages/resources.qmd): reference details, software, and access instructions.
 - [Course repository](https://github.com/fjhickernell/MATH574Spring2027).
 
@@ -58,7 +57,7 @@ How can we learn from data, express what remains uncertain, and make useful pred
 <details>
 <summary><strong>Objectives</strong></summary>
 
-By the end of this course, students should be able to:
+By the end of this course, you should be able to
 
 - Formulate a Bayesian model and explain its likelihood, prior, and posterior.
 - Summarize posterior uncertainty and make predictions and decisions.
@@ -70,17 +69,19 @@ By the end of this course, students should be able to:
 </details>
 
 <details>
-<summary><strong>Where to Find It</strong></summary>
+<summary><strong>Where to find it</strong></summary>
 
-- [Schedule](pages/schedule.qmd): meeting dates, proposed teaching plan, and hour budgets.
-- [Slides](pages/slides.qmd): introductory draft and seven chapter-aligned outlines.
-- [Notebooks](pages/notebooks.qmd): computational materials as they become available.
-- [Assignments](pages/homework.qmd): released assignments and submission instructions.
-- [Tests](pages/tests.qmd): assessment information when confirmed.
-- [Project](pages/project.qmd): project requirements and peer assessment.
-- [Resources](pages/resources.qmd): textbook, references, software, and access instructions.
-- [Course policies](pages/policies.qmd): policies pending instructor review.
-- [Canvas](pages/canvas.qmd): assignments, submissions, and grades.
+| Resource | Contents |
+|:---|:---|
+| [Schedule](pages/schedule.qmd) | Meeting dates, teaching plan, and hour budgets |
+| [Slides](pages/slides.qmd) | Why Bayesian? and seven chapter outlines |
+| [Notebooks](pages/notebooks.qmd) | Computational examples |
+| [Assignments](pages/homework.qmd) | Released assignments and submission instructions |
+| [Tests](pages/tests.qmd) | Test instructions and released answers |
+| [Course Policies](pages/policies.qmd) | Academic integrity, technology, and AI use |
+| [Project](pages/project.qmd) | Project requirements and peer assessment |
+| [Resources](pages/resources.qmd) | Textbook, references, software, and access instructions |
+| [Canvas](pages/canvas.qmd) | Announcements, assignments, submissions, and grades |
 
 </details>
 
@@ -88,14 +89,13 @@ By the end of this course, students should be able to:
 
 - Begin with **Why Bayesian?**, then follow Agresti's seven chapters.
 - Approximate unit times below use **60-minute hours**. See the [Schedule](pages/schedule.qmd#teaching-plan) for the proposed teaching-week sequence and [hour budgets](pages/schedule.qmd#hour-budgets).
-- Deck 00 is an introductory draft; Decks 01–07 are chapter outlines awaiting development.
 
 <details>
 <summary><strong>00 · {{< meta decks.d00.short_title >}}</strong> — {{< meta decks.d00.contact_hours >}} hour</summary>
 
 [Why Bayesian? slides](slides/00-why-bayesian.html) · Orientation
 
-- Course logistics and where to find course materials
+- Course logistics, using AI well, and where to find course materials
 - Learning from data, expressing uncertainty, and making predictions
 - Bayesian, frequentist, and Fisherian perspectives
 - Assumptions, interpretation, and a cycle of model criticism
@@ -199,4 +199,14 @@ By the end of this course, students should be able to:
 | [Project](pages/project.qmd) | 20% |
 | [Final exam](pages/tests.qmd) | 40% |
 
-The [project](pages/project.qmd) includes a presentation, a handout, and feedback on two peers’ presentations. See [Course Policies](pages/policies.qmd) for grading details.
+The [project](pages/project.qmd) includes a presentation, a handout, and feedback on two peers’ presentations.
+
+[AI use](pages/policies.qmd#academic-integrity-technology-and-ai-usage) is allowed on assignments and projects. **AI is prohibited on tests and exams.**
+
+### Extra Credit {#extra-credit}
+
+Beginning **Tuesday, January 19**, you can earn extra credit by being the first student to report an error in the textbook or in my lecture slides, Jupyter notebooks, or assignments. For my course materials, wait at least 24 hours after I present or post the material.
+
+Report each error in a [GitHub issue]({{< meta course_repo >}}/issues). Identify the page, slide, or notebook cell, explain the error, and suggest a correction.
+
+Each confirmed error earns **0.5 or 1 percentage point**, depending on its severity. I’ll add up to **10 percentage points** to your final weighted course grade.

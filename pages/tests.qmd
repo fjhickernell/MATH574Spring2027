@@ -2,4 +2,6 @@
 title: "Tests and Examinations"
 ---
 
-Test dates, coverage, and allowed materials are pending confirmation. See [Assessment](../index.qmd#assessment) for grading weights. Released worked answers will appear here only after grading is complete.
+All tests and exams, including the final exam, are in class. **AI is prohibited on all tests and exams.** See [Course Policies](policies.qmd#academic-integrity-technology-and-ai-usage) for the AI rules.
+
+I’ll post test dates on the [Schedule](schedule.qmd). For each test, I’ll list the topics it covers and the materials you may use on this page. See [Assessment](../index.qmd#assessment) for grading weights. I’ll post worked answers after grading is complete.

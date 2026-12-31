@@ -20,8 +20,8 @@ These books supplement the required textbook:
 
 ## Shared Resources
 
-- [Statistical questions](../classlib/classlib/quarto/pages/stats-qs.qmd)
+- [Big Statistics Questions](../classlib/classlib/quarto/pages/stats-qs.qmd)
 - [Accessing the repository with submodules](../classlib/classlib/quarto/pages/git-clone-update-with-submodules.qmd)
 - [Course policies](policies.qmd)
 
-The standard computational runtime is the `qmcpy` environment and Jupyter kernel. Course-specific setup instructions will grow with the notebooks.
+Use the `qmcpy` environment and Jupyter kernel to run the [course notebooks](notebooks.qmd).

@@ -67,4 +67,4 @@ apparent accidental conflict for review instead of silently resolving it.
 
 ## Construction Notice
 
-Keep the prominent UNDER CONSTRUCTION website banner and README notice until the instructor confirms that the course website is ready for students. The semester preparation banner is a consumer-local presentation exception.
+Use the compact “Check back for updates.” note on MATH 574 website pages. Identify details that still need confirmation where they appear.

@@ -21,6 +21,7 @@ include-after-body:
         "deck_next_title": "{{< meta decks.d01.title >}}"
       }
       </script>
+  - ../classlib/classlib/quarto/slides/preview-page-links.html
 ---
 
 # Course Map {.deck-course-map}
@@ -85,6 +86,10 @@ I’ll announce any live Q&A sessions in [Canvas]{.alert}
 
 - Draw many response rates from the updated distribution
 - Estimate the probability by the fraction of draws above $60\%$
+
+::: {.vspace-sm}
+Explore the [Big Statistics Questions](../classlib/classlib/quarto/pages/stats-qs.html) for MATH 574
+:::
 
 ::: {.notes}
 Start with the last word of the course title. We observe a few patients and want to learn about a larger group of comparable patients receiving the same treatment. Before the trial, how likely do we think it is that more than 60% of that group would respond? After the trial, we can ask the same question using the updated distribution, called the posterior.

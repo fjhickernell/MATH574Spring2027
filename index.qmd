@@ -5,7 +5,9 @@ title-block-banner: false
 ---
 
 ::: {.key-point}
-Week 1 lectures will be recorded. In Week 2, work through the materials online at your own pace. Check [Canvas Announcements](pages/canvas.qmd) for updates.
+**Week 1 (January 12 and 14)** — Watch the recorded lectures in Panopto Video in [Canvas](pages/canvas.qmd).
+
+**Week 2 (January 19 and 21)** — We’ll meet live on Zoom at our regular class time, **{{< meta meeting_time >}} Central**. Select **Zoom** in Canvas to join.
 :::
 
 - **Classes:** {{< meta meeting_days >}}, {{< meta meeting_time >}} Central.
@@ -47,7 +49,7 @@ How can we learn from data, express what remains uncertain, and make useful pred
 
 - Gelman et al., *Bayesian Data Analysis* (BDA).
 - Reich–Ghosh, *Bayesian Statistical Methods: With Applications to Machine Learning*.
-- Efron–Hastie, *Computer Age Statistical Inference*; chapters 2–4 supply the three-perspective framing.
+- [{{< meta references.eh.full >}}]({{< meta references.eh.url >}}) introduces the frequentist, Bayesian, and Fisherian perspectives in Chapters 2–4.
 - [Big Statistics Questions](classlib/classlib/quarto/pages/stats-qs.qmd) connects the clinical trial and quadrature examples.
 - [Resources](pages/resources.qmd): reference details, software, and access instructions.
 - [Course repository](https://github.com/fjhickernell/MATH574Spring2027).

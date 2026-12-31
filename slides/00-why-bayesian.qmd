@@ -61,15 +61,13 @@ Update uncertainty about an unknown, then carry it into a prediction or calculat
 
 # Accommodations for the First Few Weeks {#accommodations-for-the-first-few-weeks}
 
-For personal reasons that I will explain in the first lecture
-
-- [Week 1]{.alert} — Watch the recorded lectures in Canvas
-- [Week 2]{.alert} — Work through the online materials at your own pace
+- [Week 1, January 12 and 14]{.alert} — Watch the recorded lectures in Panopto Video in Canvas
+- [Week 2, January 19 and 21]{.alert} — Join our live lectures on Zoom
 
 ::: {.key-point}
-All arrangements are [subject to change]{.alert}
+We’ll meet at our regular time, [{{< meta meeting_time >}} Central]{.alert}
 
-I’ll announce any live Q&A sessions in [Canvas]{.alert}
+Select [Zoom]{.alert} in Canvas to join us
 :::
 
 # {{< meta course_name >}} {#bayesian-computational-statistics}

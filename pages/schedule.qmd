@@ -12,6 +12,8 @@ Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar
 
 ## January
 
+Watch the Week 1 recordings in **Panopto Video**. For the Week 2 lectures, select **Zoom** in [Canvas](canvas.qmd) and join at our regular class time.
+
 ::: {.table-responsive .dated-meetings}
 
 | Week | Date | Topic | Slides / Materials |
@@ -19,8 +21,8 @@ Dates follow the [Illinois Tech academic calendar](https://www.iit.edu/registrar
 | 1 | Tue Jan 12 | Recorded lecture | [Why Bayesian?](../slides/00-why-bayesian.html) |
 | 1 | Thu Jan 14 | Recorded lecture | |
 | 1 | Fri Jan 15 | **Homework 1 due** | [Diagnostic quiz](homework.qmd#diagnostic-quiz) |
-| 2 | Tue Jan 19 | Online study | |
-| 2 | Thu Jan 21 | Online study | |
+| 2 | Tue Jan 19 | **Live on Zoom** | |
+| 2 | Thu Jan 21 | **Live on Zoom** | |
 | 3 | Tue Jan 26 |  | |
 | 3 | Thu Jan 28 |  | |
 

@@ -2,6 +2,9 @@
 title: "Canvas"
 ---
 
-Use [MATH 574-01 in Canvas]({{< meta canvas.course >}}) for announcements, assignments, submissions, and grades. Enrolled students will have access when the course opens.
+Use [MATH 574-01 in Canvas]({{< meta canvas.course >}}) to read announcements, find assignments, submit your work, and check your grades.
 
-The [Canvas syllabus]({{< meta canvas.course >}}/assignments/syllabus) lists assignment due dates. Look in Panopto Video for Week 1 recordings and check Announcements for Week 2 study instructions.
+The [Canvas syllabus]({{< meta canvas.course >}}/assignments/syllabus) lists assignment due dates.
+
+- **Week 1 (January 12 and 14)** — Watch the recorded lectures in **Panopto Video**.
+- **Week 2 (January 19 and 21)** — Select **Zoom** in Canvas to join the live lectures from **{{< meta meeting_time >}} Central**.

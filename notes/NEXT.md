@@ -2,19 +2,19 @@
 
 ## Current State
 
-MATH 574 Spring 2027 meets Tuesday and Thursday, 11:25 AM–12:40 PM Central. The room will be announced. [Welcome](../index.qmd) puts Week 1 recordings and Week 2 online study above the expandable course information and eight unit outlines. The [Schedule](../pages/schedule.qmd) gives the 15-teaching-week plan and the 37.5-hour budget. Agresti et al. is the required textbook. [Resources](../pages/resources.qmd) lists supporting references and links to Big Statistics Questions.
+MATH 574 Spring 2027 meets Tuesday and Thursday, 11:25 AM–12:40 PM Central. The room will be announced. [Welcome](../index.qmd) puts Week 1 recordings and Week 2 live Zoom lectures above the expandable course information and eight unit outlines. The [Schedule](../pages/schedule.qmd) gives the 15-teaching-week plan and the 37.5-hour budget. Agresti et al. is the required textbook. [Resources](../pages/resources.qmd) lists supporting references and links to Big Statistics Questions.
 
 The instructor allows AI on assignments and projects. All tests and exams are in class and prohibit AI. [Course Policies](../pages/policies.qmd) and the [Course Logistics slides](../slides/_partials/course-logistics.qmd) use the clinical trial to check an AI prediction. The [Extra Credit](../index.qmd#extra-credit) reporting period begins January 19.
 
 The opener uses two examples. The clinical trial compares frequentist, likelihood, and Bayesian answers to the same three questions. It contrasts plug-in prediction with averaging over the posterior for two new patients. [Why Bayesian?](../slides/00-why-bayesian.qmd#why-bayesian) closes the trial by weighing the costs of a larger study and checking the decision rule’s false-positive rate. [Why Bayesian for quadrature?](../slides/00-why-bayesian.qmd#why-bayesian-for-quadrature) contrasts a curvature bound with a posterior probability of meeting an error tolerance. The linked terms index follows quadrature, then Big Ideas and What Comes Next.
 
-[MATH 574-01 in Canvas](https://iit.instructure.com/courses/27964) and [Homework 1](https://iit.instructure.com/courses/27964/assignments/113257) are unpublished. The grade weights and January 15 diagnostic deadline are set. Wait until after recording for the instructor’s publication decision. Verify student access to Homework 1 after publication.
+[MATH 574-01 in Canvas](https://iit.instructure.com/courses/27964) is published. The Welcome page links to the course website and repository directly below the meeting information. The grade weights and January 15 diagnostic deadline are set. Check the publication status and student access for [Homework 1](https://iit.instructure.com/courses/27964/assignments/113257) separately.
 
 The Canvas Welcome page and the local course site link to the same 30-minute office-hour appointments. Teams appointments run January 14 and 21, then Mondays January 25–April 26. In-person Thursdays in Galvin Tower 18C3-1 run January 28–April 29. Assignments is enabled in course navigation.
 
 ## Immediate Next Task
 
-Rehearse and record [Why Bayesian?](../slides/00-why-bayesian.qmd) in short parts. Keep each computation with its example. The trial includes [two probability slides](../slides/00-why-bayesian.qmd#what-gets-a-probability-distribution) on confidence and credible intervals. Check the audio, camera, and screen through each transition. After recording, verify the coverage and student access, then add a highlighted “Start here for the first lecture (recorded)” link in Canvas, Welcome, and Schedule when the instructor approves release. Prepare Week 2 online study materials.
+Rehearse and record [Why Bayesian?](../slides/00-why-bayesian.qmd) in short parts. Keep each computation with its example. The trial includes [two probability slides](../slides/00-why-bayesian.qmd#what-gets-a-probability-distribution) on confidence and credible intervals. Check the audio, camera, and screen through each transition. After recording, verify the coverage and student access, then add a highlighted “Start here for the first lecture (recorded)” link in Canvas, Welcome, and Schedule when the instructor approves release. Prepare the live Zoom lectures on January 19 and 21, 11:25 AM–12:40 PM Central, and verify the meetings in Canvas.
 
 Review the complete clinical trial sequence with the instructor, including the comparisons of the three perspectives, the second trial, and the stopping-rule example. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 

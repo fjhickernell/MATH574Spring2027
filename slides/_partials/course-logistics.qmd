@@ -11,12 +11,12 @@
 ## Diagnostic quiz
 
 ::: {.key-point}
-Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) by Friday, January 15
+Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) by [Friday, January 15 at 11:59 PM Central]{.alert}
 :::
 
 - Answer individually in Poll Everywhere using the link in Canvas
 - Your anonymous responses will help us decide what to review
-- Submit the completion statement in Canvas for [10 points]{.alert}
+- Return to Canvas and submit the separate completion statement for [10 points]{.alert}
 
 ## What is where?
 
@@ -24,11 +24,7 @@ Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) by F
 ::: {.column width="47%"}
 <h3>Navigating these slides</h3>
 
-- The [Course Map](#course-map) links to every deck and the main sections of this deck
-- <span class="controls nav-control-sample" aria-label="Previous section"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-right" aria-label="Next section"><span class="controls-arrow" aria-hidden="true"></span></span> change sections
-- <span class="controls nav-control-sample nav-control-sample-up" aria-label="Previous slide"><span class="controls-arrow" aria-hidden="true"></span></span> and <span class="controls nav-control-sample nav-control-sample-down" aria-label="Next slide"><span class="controls-arrow" aria-hidden="true"></span></span> move within a section
-- <span class="deck-nav-sample" aria-label="Previous deck">«</span> and <span class="deck-nav-sample" aria-label="Next deck">»</span> change decks
-- <span class="slide-menu-button nav-menu-sample" aria-label="Slide menu"><span class="fas fa-bars" aria-hidden="true"></span></span> opens the slide menu · <kbd>Esc</kbd> shows the overview
+{{< include ../classlib/classlib/quarto/slides/shared/general/slide-navigation.qmd >}}
 :::
 ::: {.column width="6%"}
 :::
@@ -41,7 +37,7 @@ Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) by F
     - [Assignments]({{< meta course_website >}}pages/homework.html) · [Project]({{< meta course_website >}}pages/project.html) · [Tests]({{< meta course_website >}}pages/tests.html)
     - [Resources]({{< meta course_website >}}pages/resources.html) · [Notebooks]({{< meta course_website >}}pages/notebooks.html)
     - [Course policies and AI guidance](../pages/policies.html#academic-integrity-technology-and-ai-usage)
-- [Canvas information]({{< meta course_website >}}pages/canvas.html)
+- [Canvas]({{< meta canvas.course >}}) · [Access instructions]({{< meta course_website >}}pages/canvas.html)
 - [Course repository]({{< meta course_repo >}})
 :::
 :::
@@ -51,7 +47,7 @@ Complete [Homework 1 — Diagnostic Quiz]({{< meta canvas.assignment_1 >}}) by F
 - Ask questions that reveal hidden assumptions or missing steps
 - Hear a question you would never have thought to ask
 - Explain your reasoning and see where a classmate takes a different approach
-- Help shape the discussion by sharing a question in class or online
+- While watching a recording, write down a question to bring to our next Zoom meeting
 
 ::: {.key-point}
 If eight of ten patients respond to a treatment, what would you ask before predicting the next patient’s response?
@@ -65,7 +61,7 @@ If eight of ten patients respond to a treatment, what would you ask before predi
 [Tests and exams]{.alert} — AI is prohibited, including on the final exam
 :::
 
-<div class="h3">How I use AI</div>
+<div class="h3">How I use AI in this course</div>
 
 - ChatGPT and Codex help me explore explanations, critique drafts, and write and test code
 - I check the mathematics, run the code, and consult the original sources

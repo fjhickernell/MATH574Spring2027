@@ -6,7 +6,7 @@ MATH 574 Spring 2027 meets Tuesday and Thursday, 11:25 AM–12:40 PM Central. Th
 
 The instructor allows AI on assignments and projects. All tests and exams are in class and prohibit AI. [Course Policies](../pages/policies.qmd) and the [Course Logistics slides](../slides/_partials/course-logistics.qmd) use the clinical trial to check an AI prediction. The [Extra Credit](../index.qmd#extra-credit) reporting period begins January 19.
 
-The opener uses two examples. The clinical trial compares frequentist, likelihood, and Bayesian answers to the same three questions. It contrasts plug-in prediction with averaging over the posterior for two new patients. [Why Bayesian?](../slides/00-why-bayesian.qmd#why-bayesian) closes the trial by weighing the costs of a larger study and checking the decision rule’s false-positive rate. [Why Bayesian for quadrature?](../slides/00-why-bayesian.qmd#why-bayesian-for-quadrature) contrasts a curvature bound with a posterior probability of meeting an error tolerance. The linked terms index follows quadrature, then Big Ideas and What Comes Next.
+The opener uses two examples. The title gives the diagnostic deadline. [Course Logistics](../slides/_partials/course-logistics.qmd) includes illustrated slide navigation, the computing timeline and AI roles. The Welcome page and opening slides explain how to find the latest version. The clinical trial compares frequentist, likelihood, and Bayesian answers to the same three questions. It contrasts plug-in prediction with averaging over the posterior for two new patients. [Why Bayesian?](../slides/00-why-bayesian.qmd#why-bayesian) closes the trial by weighing the costs of a larger study and checking the decision rule’s false-positive rate. [Why Bayesian for quadrature?](../slides/00-why-bayesian.qmd#why-bayesian-for-quadrature) contrasts a curvature bound with a posterior probability of meeting an error tolerance. The linked terms index follows quadrature, then Big Ideas and What Comes Next.
 
 [MATH 574-01 in Canvas](https://iit.instructure.com/courses/27964) is published. The Welcome page links to the course website and repository directly below the meeting information. The grade weights and January 15 diagnostic deadline are set. Check the publication status and student access for [Homework 1](https://iit.instructure.com/courses/27964/assignments/113257) separately.
 
@@ -14,9 +14,9 @@ The Canvas Welcome page and the local course site link to the same 30-minute off
 
 ## Immediate Next Task
 
-Rehearse and record [Why Bayesian?](../slides/00-why-bayesian.qmd) in short parts. Keep each computation with its example. The trial includes [two probability slides](../slides/00-why-bayesian.qmd#what-gets-a-probability-distribution) on confidence and credible intervals. Check the audio, camera, and screen through each transition. After recording, verify the coverage and student access, then add a highlighted “Start here for the first lecture (recorded)” link in Canvas, Welcome, and Schedule when the instructor approves release. Prepare the live Zoom lectures on January 19 and 21, 11:25 AM–12:40 PM Central, and verify the meetings in Canvas.
+Rehearse and record [Why Bayesian?](../slides/00-why-bayesian.qmd) in short parts. Keep each computation with its example. After the three-way comparison, ask [what varies in each calculation](../slides/00-why-bayesian.qmd#what-varied-in-each-calculation), then use [What does a 95% interval mean?](../slides/00-why-bayesian.qmd#what-does-a-95-interval-mean) to distinguish coverage from posterior probability. In [Why Bayesian?](../slides/00-why-bayesian.qmd#why-bayesian), ask what gets a probability distribution in each calculation. Check the audio, camera, and screen through each transition. After recording, verify the coverage and student access, then add a highlighted “Start here for the first lecture (recorded)” link in Canvas, Welcome, and Schedule when the instructor approves release. Prepare the live Zoom lectures on January 19 and 21, 11:25 AM–12:40 PM Central, and verify the meetings in Canvas.
 
-Review the complete clinical trial sequence with the instructor, including the comparisons of the three perspectives, the second trial, and the stopping-rule example. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
+After Course Logistics, [Beyond the First Trial](../slides/00-why-bayesian.qmd#three-inferential-viewpoints) covers the second planned trial, the stopping rule and model checking. Review the pacing of these examples with the instructor. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
 Use actual lecture pacing to update the Schedule. Develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the room, staffing, remaining assessment policies, and final examination slot. [Assessment](../index.qmd#assessment) gives the four grade weights.
 
@@ -56,14 +56,15 @@ Ask the same three questions in each analysis.
 The comparison table brings together each perspective’s point estimate,
 uncertainty summary and interpretation, and next-patient prediction.
 
-The synthesis compares advantages and drawbacks, then adds a second planned
+The first trial ends with the funding decision. After Course Logistics, add a second planned
 trial with six responses in ten patients. With a common response probability
 and conditional independence, pooling gives 14/20, multiplying the likelihoods
 gives the same MLE, and sequential Beta updates give $\operatorname{Beta}(15,7)$
-and $\operatorname{Beta}(17,8)$. A separate two-look example shows why repeated
-testing can use more of the error budget than either look alone. Review the
-distinction between the likelihood for the observed data and calibration of
-the whole stopping procedure.
+and $\operatorname{Beta}(17,8)$. The two-look example shows why stopping
+when results look good can raise the false-positive rate. With nine responses
+in ten patients, compare the fixed and two-look plans. The likelihood ratios
+and uniform-prior posterior agree for the same observed outcomes. The error
+rate depends on the whole plan.
 
 ## Questions to Resolve
 

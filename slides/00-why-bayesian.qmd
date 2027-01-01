@@ -7,7 +7,9 @@ subtitle: |
   <span class="deck-title">{{< meta deck_title >}}</span><br>
   <span class="deck-meta"><a href="{{< meta references.eh.url >}}">{{< meta references.eh.short >}}</a>, Chs. 2–4<br>
   <a href="{{< meta texts.cb.url >}}">{{< meta texts.cb.short >}}</a>, §§7.2.2 and 9.2.1<br>
-  [Agresti et al.](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5), §§1.1, 1.5.3 and 2.1–2.3</span>
+  [Agresti et al.](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5), §§1.1, 1.5.3 and 2.1–2.3</span><br>
+  <span class="deck-meta"><a href="{{< meta canvas.assignment_1 >}}">Homework 1 — Diagnostic Quiz</a><br>
+  Due Fri, Jan 15 at 11:59 PM Central</span>
 format:
   revealjs:
     fig-format: svg
@@ -52,7 +54,7 @@ Update uncertainty about an unknown, then carry it into a prediction or calculat
 - [{{< meta course_name >}}](#bayesian-computational-statistics)
 - [A Small Clinical Trial](#a-small-clinical-trial)
 - [Course Logistics](#course-logistics)
-- [Three Inferential Viewpoints](#three-inferential-viewpoints)
+- [Beyond the First Trial](#three-inferential-viewpoints)
 - [Bayesian Quadrature](#bayesian-quadrature)
 - [Terms to Know](#terms-to-know)
 - [Big Ideas](#big-ideas)
@@ -61,13 +63,21 @@ Update uncertainty about an unknown, then carry it into a prediction or calculat
 
 # Accommodations for the First Few Weeks {#accommodations-for-the-first-few-weeks}
 
-- [Week 1, January 12 and 14]{.alert} — Watch the recorded lectures in Panopto Video in Canvas
+- [Week 1, January 12 and 14]{.alert} — Watch the recorded lectures in Panopto Video in [Canvas]({{< meta canvas.course >}})
 - [Week 2, January 19 and 21]{.alert} — Join our live lectures on Zoom
 
 ::: {.key-point}
 We’ll meet at our regular time, [{{< meta meeting_time >}} Central]{.alert}
 
 Select [Zoom]{.alert} in Canvas to join us
+:::
+
+[Schedule]({{< meta course_website >}}pages/schedule.html) · [Assignments]({{< meta course_website >}}pages/homework.html) · [Tests]({{< meta course_website >}}pages/tests.html) · [Course Logistics](#course-logistics)
+
+The website and slides are [works in progress]{.alert}. Before class, check the Schedule and reopen the slides for the latest version
+
+::: {.notes}
+The slides in a recording may differ from the current slides. Use the section title or the link in the Schedule to find the topic as you watch.
 :::
 
 # {{< meta course_name >}} {#bayesian-computational-statistics}
@@ -78,7 +88,8 @@ Select [Zoom]{.alert} in Canvas to join us
 
 [Bayesian]{.alert} — Use the data to update a prior belief
 
-- How does the trial change the probability we assign to a response rate above $60\%$?
+- If success means a response rate above $60\%$, how does the trial change the probability we assign to success?
+- How is this approach different from a [frequentist]{.alert} or classical approach?
 
 [Computational]{.alert} – Bayesian inference often requires numerical methods
 
@@ -100,12 +111,12 @@ In our small trial we can calculate this probability directly. For a more compli
 ::: {.columns}
 ::: {.column width="47%"}
 - [A model for the response count](#a-model-for-the-response-count)
-- [What gets a probability distribution?](#what-gets-a-probability-distribution)
-- [What does a 95% interval mean?](#what-does-a-95-interval-mean)
 - [Frequentist view of repeated trials](#frequentist-view-of-repeated-trials)
 - [Likelihood perspective](#likelihood-perspective)
 - [Bayesian perspective](#bayesian-perspective)
 - [Compare the three perspectives](#clinical-trial-comparison)
+- [What varies in each calculation?](#what-varied-in-each-calculation)
+- [What does a 95% interval mean?](#what-does-a-95-interval-mean)
 - [Why Bayesian?](#why-bayesian)
 :::
 ::: {.column width="6%"}
@@ -116,7 +127,7 @@ In a hypothetical trial, $n=10$ patients receive the same treatment (limited bud
 Before the trial, we define what counts as a response at two weeks
 
 ::: {.key-point}
-Eight patients [responded]{.alert} and two did not
+Eight patients [responded]{.alert} to treatment and two did not
 :::
 
 <h3>Three questions for each perspective</h3>
@@ -129,6 +140,8 @@ Eight patients [responded]{.alert} and two did not
 
 ::: {.notes}
 Ask for a quick show of hands for a prediction of 80% and for a lower prediction. Keep the reasons on the board. This single-arm example estimates a response probability under treatment. A comparative treatment effect would require additional evidence. Each analysis uses the same data and sampling model and answers all three questions.
+
+Start with the familiar sample proportion and confidence interval. Then ask which response rates make eight responses most likely. Use that same likelihood to update a prior. Come back to the three questions once we have all three sets of answers.
 
 For the Bayesian analysis, Agresti et al. §§2.1.3, 2.2.1, 2.3.2, and 2.3.6 cover the Beta update, posterior mean, credible interval, and prediction. [Agresti et al., Chapter 2 contents](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=6).
 
@@ -158,114 +171,6 @@ The random count $X$ took the observed value $x=8$
 
 ::: {.notes}
 Ten is the planned sample size. Check whether these patients and the next patient are comparable enough to share the same response probability. The binomial model follows from ten independent Bernoulli outcomes at a common probability. The coefficient counts the ways to choose the $x$ patients who respond. The PMF is zero outside $\{0,\ldots,n\}$. We use $\varrho$ for probability mass functions in discrete models and for probability density functions in continuous models.
-:::
-
-## What gets a probability distribution? {#what-gets-a-probability-distribution}
-
-For each $\theta$, both approaches use the same binomial probabilities $\varrho(x\mid\theta)$ for the count $X$
-
-::: {.columns}
-::: {.column width="47%"}
-<h3>Frequentist</h3>
-
-The rate $\theta$ is [fixed and unknown]{.alert}
-
-The count $X$ varies from trial to trial
-
-If $\theta=0.60$, how often would at least eight patients respond?
-
-\begin{gather*}
-\Prob_{0.60}(X\ge 8)\approx 0.167
-\end{gather*}
-
-The [law of large numbers]{.alert} links this probability to the long-run frequency of the event
-:::
-::: {.column width="6%"}
-:::
-::: {.column width="47%"}
-<h3>Bayesian</h3>
-
-Model $\theta$ as [random]{.alert} with a prior density. Now $X$ and $\theta$ have a joint distribution
-
-\begin{gather*}
-\varrho(x,\theta)=\varrho(x\mid\theta)\,\varrho_{\mathrm{prior}}(\theta)
-\end{gather*}
-
-With a uniform prior and eight responses, how likely is it that $\theta>0.60$?
-
-\begin{gather*}
-\Prob(\theta>0.60\mid X=8)\approx 0.881
-\end{gather*}
-
-This [subjective probability]{.alert} expresses our updated degree of belief
-:::
-:::
-
-::: {.key-point}
-What do we hold fixed in each question?
-:::
-
-::: {.notes}
-Start with the two questions. On the left we stipulate the rate and ask about possible data. On the right we know the data and ask about the unknown rate. The first event includes eight, nine, or ten responses. The second uses exactly eight. We will calculate both probabilities in [Why Bayesian?](#why-bayesian).
-
-On the frequentist side, $\varrho(x\mid\theta)$ is the sampling distribution indexed by a fixed $\theta$. It sums to one over the possible counts. Once we observe $x=8$, the same expression as a function of $\theta$ is the likelihood $L(\theta;8)$. It compares how well different rates explain the observation. To get a posterior distribution for the rate, we multiply by the prior density and normalize.
-
-The law of large numbers explains the frequency interpretation. Under the model, in independent repetitions of the ten-patient trial at $\theta=0.60$, the fraction of trials with at least eight responses converges almost surely to $\Prob_{0.60}(X\ge 8)\approx 0.1673$. The law starts from a probability model. It also explains why the fraction of independent draws from the posterior above $0.60$ estimates the posterior probability. Here we repeat a calculation with the data held fixed.
-
-In the subjective interpretation, probability expresses a degree of belief given the information available. Two investigators may have different evidence about comparable treatments and choose different priors. The rate can stay the same while what we know about it changes. Ask what evidence would justify a prior that concentrates near $0.50$. [Agresti et al., §§1.1–1.3](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
-:::
-
-## What does a $95\%$ interval mean? {#what-does-a-95-interval-mean}
-
-Suppose two analyses of the same sample $d$ give $[8,12]$ for a population mean $\mu$
-
-::: {.main-message}
-Can we say “There’s a $95\%$ probability that $\mu$ lies in $[8,12]$”?
-:::
-
-::: {.columns}
-::: {.column width="47%"}
-<h3>Frequentist confidence interval</h3>
-
-The mean $\mu$ is fixed. A random sample $D$ gives a [random interval]{.alert} $C(D)$
-
-\begin{gather*}
-\Prob_\mu\bigl(\mu\in C(D)\bigr)=0.95
-\end{gather*}
-
-In repeated sampling, $95\%$ of the intervals cover the same $\mu$ in the long run
-
-::: {.key-point}
-[No]{.alert} — The observed interval $C(d)=[8,12]$ either covers $\mu$ or misses it
-:::
-:::
-::: {.column width="6%"}
-:::
-::: {.column width="47%"}
-<h3>Bayesian credible interval</h3>
-
-Given the data, the interval $[8,12]$ is fixed and $\mu$ has a [posterior distribution]{.alert}
-
-\begin{gather*}
-\Prob(8\le\mu\le12\mid D=d)=0.95
-\end{gather*}
-
-The posterior assigns $95\%$ of its probability to values of $\mu$ between 8 and 12
-
-::: {.key-point}
-[Yes]{.alert} — Given these data, our model and our prior, that is exactly what we mean
-:::
-:::
-:::
-
-::: {.notes}
-Ask students to say the sentence aloud. Many have learned to avoid it when reporting a confidence interval. What changed? The endpoints are identical. The probability statements refer to different sources of uncertainty.
-
-On the left, imagine drawing a fresh sample each time and applying the same interval procedure. The population mean stays put. For this example, assume the procedure has exactly 95% coverage for each fixed $\mu$. Once we have our sample, the interval is fixed too. We do not know whether it covers $\mu$. The coverage guarantee belongs to the procedure.
-
-On the right, keep the sample we actually observed. We represent our uncertainty about the one unknown mean by a distribution. The posterior probability of the event $8\le\mu\le12$ is 0.95. We can say the sentence because we have specified the model and prior and conditioned on the data. The population mean need not change for our beliefs about it to change.
-
-Return to the trial. The [confidence interval](#an-exact-two-sided-95-confidence-interval) procedure has at least 95% coverage because the count is discrete. The [credible interval](#posterior-estimates-and-credible-intervals) contains 95% of the posterior probability for the chosen prior. Ask students which statement they can make about the interval in hand. [Agresti et al., §1.5.3](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
 :::
 
 ## Frequentist view of repeated trials [({{< meta references.eh.initials >}} §2.1)]({{< meta references.eh.url >}}){.small} {#frequentist-view-of-repeated-trials}
@@ -397,7 +302,7 @@ with plt.rc_context({"font.size": 18, "axes.labelsize": 20, "mathtext.fontset": 
 For $x=8$, the shaded [Clopper–Pearson interval]{.alert} is $[Q_{8,3}(0.025),\ Q_{9,2}(0.975)]\approx[0.444,\ 0.975]$
 
 ::: {.notes}
-Return to [what a 95% interval means](#what-does-a-95-interval-mean). Ask “Is there a 95% probability that the true response rate lies in this shaded interval?” The observed interval either covers the fixed rate or misses it. The probability statement above concerns the random endpoints before we see the count.
+Ask “Is there a 95% probability that the true response rate lies in this shaded interval?” The observed interval either covers the fixed rate or misses it. The probability statement above concerns the random endpoints before we see the count. We will revisit this question after comparing all three approaches.
 
 Each plotted tail probability comes from a binomial sampling distribution for the value of $\theta$ on the horizontal axis. The observed count $x=8$ supplies the cutoff in both tails, and $X$ in the tail calculation is the random count in a repeated trial. The vertical axis uses square-root spacing to make small probabilities easier to read, and the tick labels give the probabilities themselves. At the lower endpoint, eight or more responses has probability 0.025. Smaller response probabilities make that upper tail even rarer. At the upper endpoint, eight or fewer responses has probability 0.025. Larger response probabilities make that lower tail even rarer. The band contains the $\theta$ values for which both tails are at least 0.025. Each hypothetical repetition produces its own count and confidence interval. The endpoint calculations use the exact binomial probabilities, and the discreteness of the count can make coverage higher than 95%.
 
@@ -434,7 +339,7 @@ The Bernoulli model gives the response probability for a comparable patient at t
 
 ## Likelihood perspective [({{< meta references.eh.initials >}} §4.1)]({{< meta references.eh.url >}}){.small} {#likelihood-perspective}
 
-For the [likelihood]{.alert}, evaluate the binomial PMF at the observed count $x=8$ and vary $\theta$
+Which response rate $\theta$ makes the observed count $x=8$ most likely?
 
 ::: {.columns}
 ::: {.column width="45%"}
@@ -442,7 +347,7 @@ For the [likelihood]{.alert}, evaluate the binomial PMF at the observed count $x
 L(\theta;8)=\varrho(8\mid\theta)=\binom{10}{8}\theta^8(1-\theta)^2
 \end{gather*}
 
-With the count fixed, write $L(\theta)$
+For the [likelihood]{.alert} $L(\theta)$, fix $x=8$ and vary $\theta$
 
 [Maximum likelihood estimate (MLE)]{.alert}
 
@@ -492,12 +397,10 @@ Here $\widehat{\theta}_{\mathrm{MLE}}=0.80$. Divide by $L(0.80)$ to get the [rel
 L_{\mathrm{rel}}(\theta)=\frac{L(\theta)}{L(\widehat{\theta}_{\mathrm{MLE}})}
 \end{gather*}
 
-MLEs can be biased. The Gaussian variance MLE is biased downward when the mean is unknown
-
 ::: {.notes}
 The confidence interval used binomial tail probabilities. The likelihood uses the probability of the single observed count under each possible $\theta$. Dividing by the maximum gives a peak of one and preserves every likelihood ratio. For example, $L_{\mathrm{rel}}(\theta)=0.5$ means the observed count is half as likely at that $\theta$ as at the MLE. The binomial MLE is the same numerical value as the sample proportion because it maximizes the probability of the observed count. This is the Fisherian emphasis on likelihood and maximum likelihood estimation discussed in chapter 4. [Efron and Hastie, Computer Age Statistical Inference]({{< meta references.eh.url >}}).
 
-The binomial sample proportion is unbiased. For independent Gaussian observations with unknown mean, the variance MLE divides the sum of squared deviations from the sample mean by $n$. Its expected value is $(n-1)\sigma^2/n$.
+The binomial sample proportion is unbiased. MLEs can be biased. For independent Gaussian observations with unknown mean, the variance MLE divides the sum of squared deviations from the sample mean by $n$. Its expected value is $(n-1)\sigma^2/n$.
 
 Casella and Berger, second edition, §7.2.2 and Example 7.2.7 give the maximum likelihood method and the Bernoulli calculation. [UW–Madison lecture notes on the Bernoulli MLE](https://pages.stat.wisc.edu/~shao/stat610/stat610-01.pdf#page=5).
 :::
@@ -563,7 +466,9 @@ For the next patient, plugging $\widehat{\theta}_{\mathrm{MLE}}=0.80$ into the B
 
 ## Bayesian perspective [({{< meta references.eh.initials >}} Ch. 3)]({{< meta references.eh.url >}}){.small} {#bayesian-perspective}
 
-Model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\mathrm{prior}}(\theta)$ before seeing the trial results
+How will the likelihood update our beliefs about the response rate $\theta$?
+
+Before seeing the data, model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\mathrm{prior}}(\theta)$
 
 ::: {.columns}
 ::: {.column width="37%"}
@@ -582,8 +487,7 @@ Model $\theta$ as a [random variable]{.alert} with prior density $\varrho_{\math
 \theta\sim\Beta(3,2),\qquad \Ex_{\mathrm{prior}}(\theta)=0.60
 \end{gather*}
 
-- Most prior probability lies above $0.50$
-
+- Most prior mass lies above $0.50$
 - Mode is $2/3\approx 0.667$
 
 :::
@@ -613,13 +517,17 @@ with plt.rc_context({"font.size": 15.5, "mathtext.fontset": "stix"}):
     ax.spines[["top", "right"]].set_visible(False)
     plt.show()
 ```
-:::
-:::
 
-$\Ex_{\mathrm{prior}}(\theta)$ averages the response probability under the prior density
+::: {.key-point}
+The prior mean $\Ex_{\mathrm{prior}}(\theta)$ averages the response probability under the prior density
+:::
+:::
+:::
 
 ::: {.notes}
-Each curve integrates to one. The Beta(1,1) prior is uniform, or flat, on the response probability scale. Every interval of length 0.10 within $[0,1]$ has prior probability 0.10. Beta(3,2) assigns about 69% probability above 0.50, compared with 50% under the flat prior. It illustrates modest optimism before seeing the trial results. Beta(2,3) mirrors this prior when evidence from comparable settings points toward lower response rates.
+Bayesian inference may be new to you. In his 1763 essay, Thomas Bayes asked how likely it was that an unknown probability lay between two bounds given the numbers of successes and failures. With our eight responses and two nonresponses, we can ask exactly that question. [MacTutor, Bayes and Bayesian](https://mathshistory.st-andrews.ac.uk/Miller/mathword/b/).
+
+Each curve integrates to one. A prior expresses our degree of belief about the response rate before we see the trial results. Two investigators with different evidence about comparable treatments may choose different priors. The Beta(1,1) prior is uniform, or flat, on the response probability scale. Every interval of length 0.10 within $[0,1]$ has prior probability 0.10. Beta(3,2) assigns about 69% probability above 0.50, compared with 50% under the flat prior. It illustrates modest optimism before seeing the trial results. Beta(2,3) mirrors this prior when evidence from comparable settings points toward lower response rates.
 
 The optimistic prior has mean 0.60. The observed proportion of 0.80 is higher than that prior mean, and the posterior mean of $11/15\approx0.733$ lies between them.
 
@@ -630,7 +538,7 @@ The binomial likelihood adds the number of responses and nonresponses to the two
 
 ### Bayes’ theorem for the response probability {#bayes-theorem-for-the-response-probability}
 
-Combine [data]{.alert} with the prior to a [posterior density]{.alert} $\varrho_{\mathrm{post}}(\theta\mid \text{data})$
+Combine the [likelihood]{.alert} and prior to obtain the [posterior density]{.alert} $\varrho_{\mathrm{post}}(\theta\mid \text{data})$
 
 For $0<\theta<1$, rewrite the [likelihood]{.alert} $L(\theta ; \text{data})$ using the joint term $\varrho(8,\theta)$
 
@@ -652,7 +560,9 @@ Solve for the [posterior density]{.alert} to get Bayes’ theorem in its usual f
 The denominator is constant in $\theta$ and normalizes the posterior density to integrate to one
 
 ::: {.notes}
-The joint term $\varrho(8,\theta)$ gives a density in $\theta$ for the discrete event $X=8$. It is the likelihood times the prior density, or the marginal mass of $X=8$ times the posterior density. The first equation divides by the prior density, which is positive on $0<\theta<1$ for both priors. Bayes’ theorem divides the likelihood times the prior by the marginal probability of the data. Writing that probability as an integral averages the likelihood over the prior. The variable $t$ ranges over all possible response probabilities, so the integral is constant as a function of the $\theta$ in the posterior density. [Agresti et al., §§1.3.1–1.3.4](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
+With a prior on the response probability $\theta$, the count $X$ and $\theta$ have a joint distribution. For each count $x$, the joint term $\varrho(x,\theta)=\varrho(x\mid\theta)\,\varrho_{\mathrm{prior}}(\theta)$ gives a density in $\theta$. At $x=8$, we can write it as the likelihood times the prior density or as the probability of eight responses times the posterior density.
+
+The first equation divides by the prior density, which is positive on $0<\theta<1$ for both priors. Bayes’ theorem divides the likelihood times the prior by the marginal probability of the data. Writing that probability as an integral averages the likelihood over the prior. The variable $t$ ranges over all possible response probabilities, so the integral is constant as a function of the $\theta$ in the posterior density. [Agresti et al., §§1.3.1–1.3.4](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
 :::
 
 ---
@@ -737,7 +647,7 @@ The mean of a Beta distribution is its first shape parameter divided by the sum 
 
 For $\Beta(a,b)$ with $a,b>1$, the mode is $(a-1)/(a+b-2)$. The uniform prior gives a posterior density proportional to $L(\theta)$, so the MAP estimate and MLE are both 0.80 on the $\theta$ scale.
 
-Ask the same question again. “Is there a 95% probability that the response rate lies in the shaded interval?” Yes, under the indicated prior and model given eight responses, using the unrounded endpoints. Now ask what posterior probability we would give the earlier confidence interval. Under the uniform prior, the $\Beta(9,3)$ posterior assigns about 98.44% probability to the exact Clopper–Pearson interval. We can ask a Bayesian question about those same endpoints. The answer comes from the posterior, while the 95% confidence level describes the coverage of the procedure.
+Ask the question from the confidence interval slide again. “Is there a 95% probability that the response rate lies in the shaded interval?” Yes, under the indicated prior and model given eight responses, using the unrounded endpoints.
 :::
 
 ---
@@ -799,7 +709,80 @@ Frequentist methods can also account for estimation uncertainty, for example by 
 | Bayesian | Posterior mean<br>$0.750$ flat<br>$0.733$ optimistic | $95\%$ credible intervals<br>$[0.482,\ 0.940]$ flat<br>$[0.492,\ 0.916]$ optimistic<br>Posterior probability under each prior | $0.750$ flat<br>$0.733$ optimistic |
 
 ::: {.notes}
-Ask students to explain the interpretation of each interval in their own words. The confidence interval comes from a repeated-sampling procedure for fixed $\theta$. The likelihood interval retains parameter values that reach the chosen relative-likelihood cutoff for this observation. The credible intervals summarize probability under two different posteriors. The frequentist and likelihood plug-in predictions agree here because the sample proportion and the MLE coincide.
+Return to the three questions. Which estimates and predictions agree? The frequentist and likelihood plug-in predictions agree here because the sample proportion and the MLE coincide. Under a uniform prior the posterior mode also equals 0.80, yet the posterior mean gives a prediction of 0.75. Ask students to explain why.
+
+What does each interval tell us? The confidence interval comes from a repeated-sampling procedure for fixed $\theta$. The likelihood interval retains parameter values that reach the chosen relative-likelihood cutoff for this observation. The credible intervals summarize probability under two different posteriors. To see why these intervals have different interpretations, ask what stays fixed and what varies in each calculation.
+:::
+
+## What varies in each calculation? {#what-varied-in-each-calculation}
+
+| Perspective | Hold fixed | What varies? | What could change the answer? |
+|:---|:---|:---|:---|
+| Frequentist | The response rate $\theta$ and the sampling plan | The count $X$ and interval across repeated trials | Looking early can change the error rate |
+| Fisherian likelihood | The eight observed responses | Candidate rates $\theta$ along the likelihood curve | A different cutoff changes the support interval |
+| Bayesian | The observed count, model and prior | The rate $\theta$ under its posterior | A different prior can change the prediction |
+
+::: {.key-point}
+Which calculation gives a probability for the unknown rate $\theta$? Which gives a probability for the interval to cover it?
+:::
+
+[Efron and Hastie, *Computer Age Statistical Inference*, chapters 2–4]({{< meta references.eh.url >}})
+
+::: {.notes}
+Ask students to give one advantage and one limitation of each approach. The frequentist can calibrate the procedure’s error rate, provided the repetitions follow the sampling plan. The likelihood compares support for different rates using the data in hand. A cutoff such as $1/8$ needs separate calibration to carry a coverage guarantee. The Bayesian posterior lets us average over uncertainty in the rate when we predict. With only ten observations, the choice of prior can matter.
+
+The likelihood enters all three analyses. A Bayesian interval can be evaluated for repeated-sampling coverage, and a frequentist can use a fitted model to predict the next patient’s response. Efron and Hastie §3.4 compares Bayesian and frequentist approaches. Sections 4.1 and 4.3 develop maximum likelihood and conditional inference.
+
+Two of our intervals are labeled 95%. What does that number mean in each case?
+:::
+
+## What does a $95\%$ interval mean? {#what-does-a-95-interval-mean}
+
+::: {.main-message}
+Can we say “There’s a $95\%$ probability that the response rate $\theta$ lies in this interval”?
+:::
+
+::: {.columns}
+::: {.column width="47%"}
+<h3>Frequentist confidence interval</h3>
+
+The response rate $\theta$ is fixed. The count $X$ gives a [random interval]{.alert} $C(X)$
+
+\begin{gather*}
+\Prob_\theta\bigl(\theta\in C(X)\bigr)\ge 0.95
+\end{gather*}
+
+In repeated trials, at least $95\%$ of the intervals cover $\theta$ in the long run
+
+::: {.key-point}
+[No]{.alert} — The observed interval $C(8)\approx[0.444,\ 0.975]$ either covers $\theta$ or misses it
+:::
+:::
+::: {.column width="6%"}
+:::
+::: {.column width="47%"}
+<h3>Bayesian credible interval</h3>
+
+Given eight responses and a uniform prior, $\theta$ has a [$\Beta(9,3)$ posterior]{.alert}
+
+\begin{gather*}
+\Prob(\theta\in B\mid X=8)=0.95
+\end{gather*}
+
+The credible interval $B\approx[0.482,\ 0.940]$ contains $95\%$ of the posterior probability
+
+::: {.key-point}
+[Yes]{.alert} — Given the data, the model and the uniform prior, that is exactly what we mean
+:::
+:::
+:::
+
+::: {.notes}
+Ask students to read the question aloud for each interval. For the [confidence interval](#an-exact-two-sided-95-confidence-interval), imagine repeating the trial with ten new comparable patients each time. The response rate stays fixed and the endpoints vary with the count. The binomial count is discrete, so the procedure can cover more than 95% of the time.
+
+For the [credible interval](#posterior-estimates-and-credible-intervals), keep the eight responses fixed. The posterior describes our uncertainty about the rate. Its probability between the unrounded endpoints is 0.95.
+
+Now use the same endpoints for both questions. How much posterior probability lies inside the observed confidence interval $C(8)$? Under the uniform prior, the $\Beta(9,3)$ posterior assigns about 98.44% probability to the exact Clopper–Pearson interval. The 95% confidence level describes the coverage of the procedure. [Agresti et al., §1.5.3](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
 :::
 
 ## Why Bayesian? {#why-bayesian}
@@ -810,16 +793,18 @@ Eight of ten patients responded. Should we fund a larger trial?
 
 ::: {.columns}
 ::: {.column width="47%"}
-<h3>Frequentist</h3>
+<h3>Frequentist · Distribution of $X$</h3>
 
 If the response rate is $60\%$, how often would at least eight of ten patients respond?
 
-$16.7\%$ of repeated trials
+\begin{gather*}
+\Prob_{0.60}(X\ge 8)\approx 16.7\%
+\end{gather*}
 
 ::: {.key-point}
 [Control false starts]{.alert} across trials
 
-To keep the chance of funding a treatment with a rate of $60\%$ or less below $5\%$, require at least nine responses
+To keep the chance of funding a treatment with a rate of $60\%$ or less below $5\%$, require at least nine responses to treatment
 
 [Wait]{.alert} — We observed eight
 :::
@@ -827,11 +812,13 @@ To keep the chance of funding a treatment with a rate of $60\%$ or less below $5
 ::: {.column width="6%"}
 :::
 ::: {.column width="47%"}
-<h3>Bayesian</h3>
+<h3>Bayesian · Posterior of $\theta$</h3>
 
-Given eight responses, how likely is it that the response rate exceeds $60\%$?
+With a uniform prior and eight responses, how likely is it that the rate exceeds $60\%$?
 
-$88.1\%$ with a uniform prior
+\begin{gather*}
+\Prob(\theta>0.60\mid X=8)\approx 88.1\%
+\end{gather*}
 
 ::: {.key-point}
 [Weigh the costs]{.alert} of this decision
@@ -846,61 +833,37 @@ If a false start costs four times as much as missing a promising treatment, requ
 [Agresti et al., §§1.1, 1.4 and 1.6](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5) · [Gelman et al., §1.1](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13)
 
 ::: {.notes}
-Ask the class what each percentage describes. Let $\theta$ be the response probability for comparable patients and $X$ the number who respond. Under independent responses given $\theta$, the frequentist calculation is $\Prob_{0.60}(X\ge 8)=0.1673$. This is the one-sided $p$-value for testing $\theta\le 0.60$ against $\theta>0.60$. It also tells us how often a rule that advances at eight or more responses would advance at the benchmark. If we want to limit false starts to 5% across repetitions, we would require at least nine responses. That rule advances only 4.6% of the time at the benchmark.
+Ask “What gets a probability distribution?” On the left, fix the rate at 0.60 and consider the possible counts. On the right, fix the count at eight and use the posterior to describe uncertainty about the rate. The first event includes eight, nine or ten responses. The second conditions on exactly eight.
 
-For a decision about this treatment, we may want the probability that the rate exceeds the benchmark. With a uniform prior on $\theta$, the data give a $\Beta(9,3)$ posterior and $\Prob(\theta>0.60\mid X=8)=0.8811$. The 80% threshold is illustrative. Suppose funding an unpromising treatment costs four units and passing up a promising one costs one. At posterior probability $p$ of exceeding the benchmark, the expected losses are $4(1-p)$ for funding and $p$ for passing. Funding has the smaller expected loss when $p>0.80$. At equality either choice has the same expected loss.
+The law of large numbers connects both calculations to frequencies. In independent repetitions of the trial at $\theta=0.60$, the fraction with at least eight responses converges almost surely to $\Prob_{0.60}(X\ge 8)$. In independent draws from the posterior with the observed data held fixed, the fraction of rates above 0.60 converges almost surely to $\Prob(\theta>0.60\mid X=8)$. [Agresti et al., §§1.1–1.3](https://bayes4ds.rwth-aachen.de/pdf/Bayes4DS-Contents.pdf#page=5).
+
+Let $\theta$ be the response probability for comparable patients and $X$ the number who respond. Under independent responses given $\theta$, the frequentist calculation is $\Prob_{0.60}(X\ge 8)\approx0.1673$. This is the one-sided $p$-value for testing $\theta\le 0.60$ against $\theta>0.60$. It also tells us how often a rule that advances at eight or more responses would advance at the benchmark. If we want to limit false starts to 5% across repetitions, we would require at least nine responses. That rule advances only 4.6% of the time at the benchmark.
+
+For a decision about this treatment, we may want the probability that the rate exceeds the benchmark. This subjective probability expresses our updated degree of belief. With a uniform prior on $\theta$, the data give a $\Beta(9,3)$ posterior and $\Prob(\theta>0.60\mid X=8)\approx0.8811$. The 80% threshold is illustrative. Suppose funding an unpromising treatment costs four units and passing up a promising one costs one. At posterior probability $p$ of exceeding the benchmark, the expected losses are $4(1-p)$ for funding and $p$ for passing. Funding has the smaller expected loss when $p>0.80$. At equality either choice has the same expected loss.
 
 We can use both approaches. Under the uniform prior, seven responses give a posterior probability of 70.4% and eight give 88.1%. The probability increases with the count, so the 80% rule advances at eight or more responses. The frequentist calculation tells us that this Bayesian rule would fund a larger trial 16.7% of the time at the benchmark. If we also need the 5% limit, a 95% posterior threshold would require nine responses and give a 4.6% false-start rate at the benchmark.
+
+Check sensitivity to the prior. The uniform and optimistic priors give posterior probabilities of about 0.881 and 0.876, respectively, that the rate exceeds 0.60. Would either change our funding decision?
 
 What if previous evidence points to a response rate near 50%? A $\Beta(10,10)$ prior gives a $\Beta(18,12)$ posterior and a 51.0% chance of exceeding 60%. That changes the decision. Bayes gives us a way to incorporate earlier evidence and see which assumptions matter. Ask whether the earlier patients and treatments were sufficiently comparable to justify that prior. We will also [check the model](#how-would-you-check-your-prediction) against new observations. [Gelman et al., §1.10](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34).
 :::
 
 {{< include _partials/course-logistics.qmd >}}
 
-# Three Inferential Viewpoints
+# Beyond the First Trial {#three-inferential-viewpoints}
 
-- [What varied in each calculation?](#what-varied-in-each-calculation)
-- [Advantages and drawbacks](#advantages-and-drawbacks)
+::: {.key-point}
+What if we enroll ten more patients, look at the results early or check our predictions against new data?
+:::
+
 - [Combining two planned trials](#combining-two-planned-trials)
-- [What if we stop when the results look good?](#what-if-we-stop-when-the-results-look-good)
+- [Why is it risky to stop when the results look good?](#what-if-we-stop-when-the-results-look-good)
 - [What changes with a stopping rule?](#what-changes-with-a-stopping-rule)
 - [How would you check your prediction?](#how-would-you-check-your-prediction)
 
-## What varied in each calculation?
-
-| Emphasis | Hold fixed | What varies? |
-|:---|:---|:---|
-| Fisherian likelihood | Eight observed responses | Candidate $\theta$ values along the likelihood curve |
-| Frequentist calibration | A candidate $\theta$ and the sampling plan | Counts and intervals across repetitions |
-| Bayesian updating | The observed count, model, and prior | $\theta$ under its posterior and the next patient’s outcome under prediction |
-
-[Efron and Hastie, *Computer Age Statistical Inference*, chapters 2–4]({{< meta references.eh.url >}})
-
-::: {.notes}
-In Efron and Hastie's 2016 edition, chapters 2–4 develop these emphases. Section 3.4 compares Bayesian and frequentist approaches. Sections 4.1 and 4.3 develop maximum likelihood and conditional inference. Fisher also used significance tests and sampling distributions, often conditioning on features of the experiment relevant to precision. The likelihood enters all three analyses. A Bayesian interval can be evaluated for repeated-sampling coverage, and a frequentist can use a fitted model to predict the next patient's response. Ask what target, assumptions, and criterion would justify each student's choice.
-:::
-
-## Advantages and drawbacks
-
-| Perspective | Advantage | Drawback |
-|:---|:---|:---|
-| Frequentist | Calibrate error rates and interval coverage over repeated trials | The guarantees depend on the sampling and stopping plan |
-| Likelihood | Compare how well candidate values of $\theta$ explain the observed data | A support cutoff needs separate calibration to carry a coverage or error-rate guarantee |
-| Bayesian | Carry prior information into the analysis and average over uncertainty when predicting | Conclusions can be sensitive to the prior and model, especially with few observations |
-
-::: {.key-point}
-In this trial, both priors give about an $88\%$ posterior probability that the response rate exceeds $0.60$
-:::
-
-::: {.notes}
-The frequentist confidence interval answers a question about the reliability of a procedure over repetitions. The relative likelihood answers how strongly these data support one parameter value compared with another. It supplies neither a probability distribution for the parameter nor a decision rule on its own. The posterior answers probability questions about the parameter and future observations given the model and prior. Compare the two Beta priors as one check of sensitivity. Formal decisions also require a criterion, such as the relative costs of acting now and collecting more information.
-
-For the benchmark of $0.60$ used in the stopping example, ask for $\Prob(\theta>0.60\mid X=8)$. The two posteriors give about $0.881$ and $0.876$, respectively. These are posterior probabilities about the response rate, distinct from the predictive probabilities for a single patient.
-:::
-
 ## Combining two planned trials
 
-Plan to run both trials. The second has six responses in ten new patients
+Suppose we plan both trials in advance. In the second, six of ten new patients respond
 
 ::: {.key-point}
 With a common $\theta$ and independent responses given $\theta$, pool to get $8+6=14$ responses out of $20$
@@ -918,45 +881,51 @@ The two trials use the same treatment, two-week response definition, and compara
 The first posteriors, $\Beta(9,3)$ and $\Beta(11,4)$, update to $\Beta(15,7)$ and $\Beta(17,8)$ under the original uniform and optimistic priors, respectively. Each prediction for patient 21 equals the corresponding posterior mean. Updating twice gives the same posterior as using the original prior and all 20 observations once. Review differences between trials before imposing a common $\theta$. A model with trial-specific response probabilities can address genuine differences.
 :::
 
-## What if we stop when the results look good?
+## Why is it risky to stop when the results look good? {#what-if-we-stop-when-the-results-look-good}
 
-Suppose we want to detect a response probability above a benchmark of $0.60$
+We plan to test $\theta>0.60$ after 20 patients. What if we also look after 10?
 
-| Rule | Declare above the benchmark when we observe | False-positive probability at $\theta=0.60$ |
-|:---|:---|---:|
+| Rule | Declare success when we observe | False-positive probability at $\theta=0.60$ |
+|:--------|:---------------------|----------:|
 | First look only | At least 9 responses out of 10 | $4.6\%$ |
 | Final look only | At least 17 responses out of 20 | $1.6\%$ |
-| Both looks | At least 9 out of 10, or at least 17 out of 20 after continuing | $5.3\%$ |
+| Both looks | Stop at 9 or more out of 10. Otherwise, require at least 17 out of 20 | $5.3\%$ |
 
 ::: {.key-point}
-Looking twice can push the false-positive rate above $5\%$ even when each look is below $5\%$
+[Don’t stop just because the results look good]{.alert}. Adding an early look raises the false-positive rate from $1.6\%$ to $5.3\%$, above our $5\%$ limit
 :::
 
 ::: {.notes}
-Let the independent group counts be $X_1,X_2\sim\Bin(10,0.60)$ at the benchmark. Enroll the second group whenever $X_1<9$. The last row adds $\Prob(X_1\ge 9)$ and $\Prob(X_1<9,\,X_1+X_2\ge 17)$, the probabilities of declaring above the benchmark at the first and second looks. The continuation rule can also select which trials supply data at the second look. For example, if we extend only promising trials, their first groups already tend to have high response counts. Repeated sampling to assess the error rate must reproduce the whole rule, including what gets reported. [Zhou and Ji, On Bayesian Sequential Clinical Trial Designs, §2](https://nejsds.nestat.org/journal/NEJSDS/article/25/read).
+Imagine seeing nine responses among the first ten patients and deciding on the spot to declare success. If we continue whenever the first group falls short, we give ourselves a second chance to declare success even when the true rate is only 0.60. A trial can have a legitimate early stopping rule. Specify it before seeing the data and check the error rate for the whole plan.
+
+Let the independent group counts be $X_1,X_2\sim\Bin(10,0.60)$ at the benchmark. Enroll the second group whenever $X_1<9$. The last row adds $\Prob(X_1\ge 9)$ and $\Prob(X_1<9,\,X_1+X_2\ge 17)$, the probabilities of declaring above the benchmark at the first and second looks. The first contributes about 4.64 percentage points and the second adds about 0.69, giving 5.33% in total. Repeated sampling to assess the error rate must reproduce the whole rule, including what gets reported. [Zhou and Ji, On Bayesian Sequential Clinical Trial Designs, §2](https://nejsds.nestat.org/journal/NEJSDS/article/25/read).
 :::
 
 ## What changes with a stopping rule?
 
-Assume the stopping decision uses only data in the analysis and the response model stays the same
+Suppose nine of the first ten patients respond. Compare the ten-patient plan with the two-look plan
 
-| Perspective | What changes when we look early? |
-|:---|:---|
-| Frequentist | Recalibrate tests and intervals over repetitions of the whole stopping rule |
-| Likelihood | Relative support for $\theta$ given the observed data uses the same likelihood ratios |
-| Bayesian | The same prior and likelihood give the same posterior and prediction<br>Assess the decision rule’s error rate over repetitions |
+| Perspective | How do the two plans compare? |
+|:--------|:--------------------------|
+| Frequentist | The sampling plan matters. The false-positive rate is $4.6\%$ for the ten-patient plan and $5.3\%$ for the two-look plan |
+| Likelihood | The same likelihood ratios compare candidate response rates $\theta$ in both trials |
+| Bayesian | With a uniform prior, both trials give the same $\Beta(10,2)$ posterior and about a $97\%$ probability that $\theta>0.60$ |
 
 ::: {.key-point}
-Plan the sample size before looking, or specify when to look, how to decide, and how to assess errors across all looks
+For any approach, plan when to look and when to stop. Check the chance of a [false claim of success]{.alert} across all looks
 :::
 
 ::: {.notes}
-In the observed-data likelihood, the probability of stopping as observed, conditional on all recorded outcomes, contributes a factor constant in $\theta$ under the stated assumption. It cancels from likelihood ratios and from the normalization of the posterior under a fixed prior. The sampling distribution of the procedure can still change. Choosing to continue based on unrecorded evidence about $\theta$ can make the stopping decision informative. Reporting only favorable trials distorts the set of results readers see. Record the data and decisions at each look. Bayesian decision rules can weigh the expected benefit of more information against the cost of recruiting more patients. If repeated-trial error rates matter for such a rule, evaluate them over the full procedure. [Zhou and Ji, §§2.6 and 4](https://nejsds.nestat.org/journal/NEJSDS/article/25/read).
+Separate two questions. What do the data tell us about the response rate? How often will our procedure declare success when the rate is only 0.60? The 4.6% and 5.3% refer to the two procedures on the preceding slide. Each procedure can use the same evidence at the first look.
+
+Here the stopping decision uses only the recorded outcomes. Given those outcomes, the chance of stopping contributes a factor independent of $\theta$ to the likelihood. It cancels from likelihood ratios and from the posterior with a fixed prior. In both trials, the likelihood is proportional to $\theta^9(1-\theta)$ and the uniform prior gives $\Prob(\theta>0.60\mid X=9)\approx0.970$. If the decision uses other information about $\theta$, we may need to model it.
+
+Even a Bayesian rule can give more false positives when we add a look. With a uniform prior, requiring at least 95% posterior probability that $\theta>0.60$ means at least nine responses out of ten or at least sixteen out of twenty. Ask students how the false-positive rate changes if we use that cutoff at both looks. At $\theta=0.60$, it rises from about 5.1% with the final look alone to 7.8% with both looks. [Zhou and Ji, §§2.6 and 4](https://nejsds.nestat.org/journal/NEJSDS/article/25/read).
 :::
 
 ## How would you check your prediction?
 
-- Under the uniform prior, we predicted a $0.75$ chance of response for the next comparable patient
+- After the first trial, we predicted a $0.75$ chance of response for the next comparable patient under the uniform prior
 - Among patients with predictions near $0.75$, how often do we observe a response?
 - If we simulate data from the fitted model, do we see as much variation across clinics as in the observed data?
 

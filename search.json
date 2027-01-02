@@ -305,7 +305,14 @@
     "href": "pages/notebooks.html",
     "title": "Jupyter Notebooks",
     "section": "",
-    "text": "Check back for updates.\n\n\n\n\nI’ll post the course notebooks here. The Why Bayesian? slides introduce the clinical trial and numerical integration examples."
+    "text": "Check back for updates."
+  },
+  {
+    "objectID": "pages/notebooks.html#why-bayesian",
+    "href": "pages/notebooks.html#why-bayesian",
+    "title": "Jupyter Notebooks",
+    "section": "Why Bayesian?",
+    "text": "Why Bayesian?\nI’ll post the two introductory notebooks here after review. The slides give you the data and the decisions to explore.\n\nClinical trial — Eight of ten patients responded. How does the choice of prior affect the decision to fund a larger trial?\nBayesian quadrature — How much does adding two evaluations increase the probability of meeting the error tolerance?"
   },
   {
     "objectID": "pages/project-assessment.html",

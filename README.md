@@ -20,7 +20,8 @@ See `AUTHOR_WORKFLOW.md` for the complete website and slide build.
 
 - `index.qmd`, `_quarto.yml`, and `pages/`: student-facing website
 - `slides/`: independent RevealJS project with outline decks
-- `notebooks/`, `assignments/`, and `assets/`: future released materials
+- `notebooks/`: clinical trial and Bayesian quadrature examples for *Why Bayesian?*
+- `assignments/` and `assets/`: assignment materials and course assets
 - `classlib/`: definite, pinned HickernellAcademicLib submodule
 - `qmcpy/`: definite, pinned QMCSoftware/QMCPy submodule
 - `assets/tests/archive/`: definite, pinned HickernellTestArchive submodule

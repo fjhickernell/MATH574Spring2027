@@ -20,7 +20,9 @@ Rehearse and record [Why Bayesian?](../slides/00-why-bayesian.qmd) in short part
 
 [Beyond the First Trial](../slides/00-why-bayesian.qmd#three-inferential-viewpoints) follows the funding decision and covers the second planned trial, the stopping rule and model checking. A recording can pause at the funding decision and resume here. Course Logistics separates the clinical trial from Bayesian Quadrature. Review the pacing with the instructor. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
-Use actual lecture pacing to update the Schedule. Develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the room, staffing, remaining assessment policies, and final examination slot. [Assessment](../index.qmd#assessment) gives the four grade weights.
+Review the two *Why Bayesian?* notebooks with the instructor before linking them from the [Notebooks page](../pages/notebooks.qmd). Both ran end to end in the `qmcpy` kernel with saved plots and timing output. In `notebooks/ClinicalTrial.ipynb`, compare the funding decisions under the three priors. In `notebooks/BayesianQuadrature.ipynb`, compare the 90% and 95% stopping targets. With five nodes and scale 0.5, the probability of meeting the 0.10 tolerance is 94.9956%.
+
+Use actual lecture pacing to update the Schedule. Develop the Foundations deck using the clinical trial notebook’s discrete-grid exercise to introduce normalization and prior sensitivity. Confirm the room, staffing, remaining assessment policies, and final examination slot. [Assessment](../index.qmd#assessment) gives the four grade weights.
 
 ## Clinical Trial Opener
 
@@ -85,4 +87,4 @@ MATH 574 uses the Spring 2026 MATH 563 article-review or computational-study pro
 
 ## End-of-Fall Preparation
 
-The December transition updated the Spring author workflows after reviewing MATH 332 and MATH 565. The initialized `classlib`, `qmcpy`, and `assets/tests/archive` Git links match MATH 565 Fall 2026 as reviewed on December 11. Confirm Spring-specific course destinations, schedules, and policies during the course preparation above.
+The December transition updated the Spring author workflows after reviewing MATH 332 and MATH 565. The course pins `classlib` at `34a0cb6`, with the December 11 pins for `qmcpy` and `assets/tests/archive`. Confirm Spring-specific course destinations, schedules, and policies during the course preparation above.

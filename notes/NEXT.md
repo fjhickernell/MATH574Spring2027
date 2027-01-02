@@ -18,7 +18,7 @@ Rehearse and record [Why Bayesian?](../slides/00-why-bayesian.qmd) in short part
 
 [Issue #3 — Discuss the course project in Week 2](https://github.com/fjhickernell/MATH574Spring2027/issues/3). On January 19 or 21, walk students through the [project options](../pages/project.qmd#types) and remind them that [topics are due February 12](../pages/project.qmd#submission).
 
-After Course Logistics, [Beyond the First Trial](../slides/00-why-bayesian.qmd#three-inferential-viewpoints) covers the second planned trial, the stopping rule and model checking. Review the pacing of these examples with the instructor. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
+[Beyond the First Trial](../slides/00-why-bayesian.qmd#three-inferential-viewpoints) follows the funding decision and covers the second planned trial, the stopping rule and model checking. A recording can pause at the funding decision and resume here. Course Logistics separates the clinical trial from Bayesian Quadrature. Review the pacing with the instructor. [Issue #2 — Revise the opener around a small clinical trial](https://github.com/fjhickernell/MATH574Spring2027/issues/2).
 
 Use actual lecture pacing to update the Schedule. Develop the Foundations deck and validate its Python demonstration of prior sensitivity. Confirm the room, staffing, remaining assessment policies, and final examination slot. [Assessment](../index.qmd#assessment) gives the four grade weights.
 
@@ -58,7 +58,7 @@ Ask the same three questions in each analysis.
 The comparison table brings together each perspective’s point estimate,
 uncertainty summary and interpretation, and next-patient prediction.
 
-The first trial ends with the funding decision. After Course Logistics, add a second planned
+The first trial ends with the funding decision. Next, add a second planned
 trial with six responses in ten patients. With a common response probability
 and conditional independence, pooling gives 14/20, multiplying the likelihoods
 gives the same MLE, and sequential Beta updates give $\operatorname{Beta}(15,7)$

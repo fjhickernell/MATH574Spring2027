@@ -53,8 +53,8 @@ Update uncertainty about an unknown, then carry it into a prediction or calculat
 - [Accommodations for the First Few Weeks](#accommodations-for-the-first-few-weeks)
 - [{{< meta course_name >}}](#bayesian-computational-statistics)
 - [A Small Clinical Trial](#a-small-clinical-trial)
-- [Course Logistics](#course-logistics)
 - [Beyond the First Trial](#three-inferential-viewpoints)
+- [Course Logistics](#course-logistics)
 - [Bayesian Quadrature](#bayesian-quadrature)
 - [Terms to Know](#terms-to-know)
 - [Big Ideas](#big-ideas)
@@ -848,8 +848,6 @@ Check sensitivity to the prior. The uniform and optimistic priors give posterior
 What if previous evidence points to a response rate near 50%? A $\Beta(10,10)$ prior gives a $\Beta(18,12)$ posterior and a 51.0% chance of exceeding 60%. That changes the decision. Bayes gives us a way to incorporate earlier evidence and see which assumptions matter. Ask whether the earlier patients and treatments were sufficiently comparable to justify that prior. We will also [check the model](#how-would-you-check-your-prediction) against new observations. [Gelman et al., §1.10](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=34).
 :::
 
-{{< include _partials/course-logistics.qmd >}}
-
 # Beyond the First Trial {#three-inferential-viewpoints}
 
 ::: {.key-point}
@@ -860,6 +858,10 @@ What if we enroll ten more patients, look at the results early or check our pred
 - [Why is it risky to stop when the results look good?](#what-if-we-stop-when-the-results-look-good)
 - [What changes with a stopping rule?](#what-changes-with-a-stopping-rule)
 - [How would you check your prediction?](#how-would-you-check-your-prediction)
+
+::: {.notes}
+Suppose we fund the larger study. What can we learn from ten more patients, and how should we decide when to stop? Start by planning both groups in advance.
+:::
 
 ## Combining two planned trials
 
@@ -936,6 +938,8 @@ Use prediction to check the model and decide what to revise
 ::: {.notes}
 Predictive calibration brings a repeated-sampling question into a Bayesian analysis. One patient's outcome cannot establish whether 0.75 is well calibrated. Collect predictions and outcomes for many patients and compare the response fraction among patients with similar predictions to those predicted probabilities. For the clinic check, imagine we also have clinic-level counts. Draw a common $\theta$ from the posterior, simulate counts for the same clinic sizes, and compare a measure of between-clinic variation with the observed value. The aggregate response count alone omits the clinic information. Draw the course's learning cycle on the board, from question and model through conditioning, checking, and revision. [Gelman et al., §§1.1 and 6.3](https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=13).
 :::
+
+{{< include _partials/course-logistics.qmd >}}
 
 # Bayesian Quadrature
 
